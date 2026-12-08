@@ -1,0 +1,68 @@
+# SecScan RAG – Offline Agentic Zero-day Tarayıcı
+
+İnternetsiz bir makinede, CPU üzerinde, **Ollama + küçük açık kaynak LLM + RAG** ile kaynak koddaki sıfır gün açıklarını tespit eden agentic bir proje.
+
+| | |
+|---|---|
+| **Ders** | Betik Dilleri / Güvenli Kodlama – SecScrProject2026 |
+| **Grup No** | `<GRUP NO>` |
+| **Lisans** | [MIT](LICENSE) |
+
+## Grup Üyeleri
+
+| Ad Soyad | Öğrenci No | Rol |
+|---|---|---|
+| `<Ad Soyad>` | `<No>` | Grup temsilcisi, bilgi tabanı |
+| `<Ad Soyad>` | `<No>` | Tarayıcı (scan.py) |
+| `<Ad Soyad>` | `<No>` | Test ve dokümantasyon |
+
+## Özet
+
+- **LLM:** `qwen2.5:3b` (Qwen çekirdeği, ~1.9 GB, CPU'da çalışır). Alternatif olarak `llama3.2:3b` kullanılabilir.
+- **Embedding:** `nomic-embed-text` (~274 MB)
+- **Ticari ürün ve internet kullanılmaz.** Bütün çağrılar `localhost:11434` üzerinden yerel Ollama'ya gider.
+- **Bağımlılık:** Python 3.9+ ve `numpy`. Vektör veritabanı yerine tek bir `.npy` dosyası kullanılır.
+- **Agentic akış:** recon (regex aracı) → retrieve (RAG) → analyze (LLM) → verify (LLM ikinci tur) → report
+
+## Teslim İçeriği
+
+```
+rag.zip            ← teslim paketi (aşağıdaki rag/ klasörünün zip'i)
+rag/
+├── INSTALL.md     ← adım adım kurulum, embed ve örnek çalıştırma (How to implement)
+├── Modelfile      ← Open WebUI / ollama create için "secscan" modeli
+├── requirements.txt
+├── ragcore.py     ← Ollama istemcisi, parçalama, vektör arama
+├── build_index.py ← knowledge/*.md → index/ (embed)
+├── scan.py        ← agentic tarayıcı
+├── knowledge/     ← RAG eğitim seti (zafiyet sınıfları, CWE bazlı)
+├── index/         ← hazır embed edilmiş indeks
+└── samples/       ← test kodları ve beklenen çıktılar
+```
+
+## Hızlı Başlangıç
+
+```bash
+ollama pull qwen2.5:3b && ollama pull nomic-embed-text
+unzip rag.zip && cd rag
+pip install -r requirements.txt
+python build_index.py
+python scan.py samples/vuln_app.py
+```
+
+Ayrıntılar, offline kurulum ve Open WebUI entegrasyonu için: **[rag/INSTALL.md](rag/INSTALL.md)**
+
+## Bilgi Tabanı (RAG eğitim seti)
+
+| Dosya | Kapsam |
+|---|---|
+| `00_methodology.md` | Sıfır gün avlama yöntemi (kaynak → hedef), raporlama, yanlış alarm önleme |
+| `01_memory_safety.md` | C/C++: buffer overflow, OOB read, integer overflow, off-by-one, UAF, double free, format string, NULL deref, TOCTOU, race |
+| `02_injection.md` | SQLi, OS command, eval, SSTI, XSS, path traversal / Zip Slip, SSRF, XXE, deserialization, LDAP/XPath, log/CRLF, ReDoS |
+| `03_auth_crypto_logic.md` | Hard-coded secret, IDOR / missing authz, JWT, zayıf kripto, zayıf random, TLS, CSRF, open redirect, mass assignment / prototype pollution, upload, bilgi sızıntısı, DoS, iş mantığı hataları |
+
+Bilgi tabanı CVE imzalarını değil **zafiyet sınıflarını** öğretir. Bu sayede model daha önce görülmemiş kodlardaki yeni zafiyetleri de tanıyabilir.
+
+## Lisans
+
+Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.

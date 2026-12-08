@@ -1,0 +1,14 @@
+[*] Model: qwen2.5:3b | 1 dosya | RAG: 38 parca
+
+[RECON]   samples/safe_app.py  (Python, 42 satir, 0 riskli nokta, 8 girdi kaynagi)
+[HUNT]    satir 1-42: 0 yeni aday (3 sn)
+
+# SecScan RAG Raporu
+
+- Model: `qwen2.5:3b`  
+- Taranan dosya: 1  
+- Bulgu: **0**  
+- Sure: 4 sn
+
+Zafiyet bulunamadi.
+[+] Rapor: samples/expected/safe_app.md

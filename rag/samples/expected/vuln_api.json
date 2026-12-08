@@ -1,0 +1,42 @@
+[
+  {
+    "file": "samples/vuln_api.js",
+    "line": 9,
+    "cwe": "CWE-1321",
+    "title": "Prototype Pollution via Recursive Merge",
+    "severity": "high",
+    "evidence": "The code recursively merges all properties from the `source` object into the `target` object, which can lead to prototype pollution if the `source` object contains properties like `__proto__`.",
+    "fix": "Ensure that the `target` object does not have properties like `__proto__` before merging. Also, validate and sanitize the `source` object to prevent prototype pollution.",
+    "stage": "check"
+  },
+  {
+    "line": 21,
+    "cwe": "CWE-915",
+    "title": "Mass Assignment",
+    "severity": "critical",
+    "evidence": "deepMerge(settings, req.body); attacker can set any property in settings",
+    "fix": "Restrict deepMerge to only allow properties that are known to be safe or use a whitelist of allowed properties.",
+    "file": "samples/vuln_api.js",
+    "stage": "hunt"
+  },
+  {
+    "file": "samples/vuln_api.js",
+    "line": 26,
+    "cwe": "CWE-918",
+    "title": "Server-Side Request Forgery (SSRF)",
+    "severity": "high",
+    "evidence": "The request URL is derived from the attacker-controlled `req.query.url` and can be manipulated to reach internal or external resources.",
+    "fix": "Validate and allow-list the `req.query.url` to ensure it does not contain internal IP addresses or URLs.",
+    "stage": "check"
+  },
+  {
+    "file": "samples/vuln_api.js",
+    "line": 31,
+    "cwe": "CWE-639",
+    "title": "IDOR Vulnerability",
+    "severity": "high",
+    "evidence": "The endpoint '/orders/:id' allows any user to fetch an order by specifying the order ID in the URL, which bypasses any authorization checks. This is a classic IDOR vulnerability where an attacker can exploit the user-supplied ID to fetch orders they are not authorized to access.",
+    "fix": "Implement proper authorization checks to ensure that the user attempting to fetch an order is the same as the user who owns the order. Additionally, consider using a more secure method to identify orders, such as using a token or session-based authentication.",
+    "stage": "check"
+  }
+]

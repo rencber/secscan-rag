@@ -1,0 +1,359 @@
+{
+ "embed_model": "nomic-embed-text",
+ "chunks": [
+  {
+   "source": "00_methodology.md",
+   "doc": "Zero-day Hunting Methodology for Source Code Review",
+   "heading": "How to find an unknown (zero-day) vulnerability",
+   "cwe": [],
+   "text": "## How to find an unknown (zero-day) vulnerability\n\nA zero-day has no CVE and no signature, so matching known CVE text does not work. Instead, reason about data flow:\n\n1. **Identify sources** (attacker-controlled data): HTTP request params, JSON body, headers, cookies, uploaded files and file names, URL path segments, `argv`, environment variables, stdin, network sockets (`recv`, `read`), file contents, deserialized objects, database values that users wrote earlier, message queue payloads.\n2. **Identify sinks** (operations that become dangerous with attacker data): SQL queries, shell commands, `eval`/template engines, file paths, HTML output, outbound URLs, memory copies and allocations, deserializers, redirects, authorization decisions, crypto keys and tokens.\n3. **Trace the path** from source to sink. Note every validation, sanitization, length check, or type conversion on the way. Ask whether it is complete and correct (encoding bypasses, negative numbers, integer wraparound, alternate path separators, case sensitivity, Unicode normalization, NUL bytes).\n4. **Check the error paths.** Many memory bugs (double free, use after free, leaks) and logic bugs hide in `goto cleanup`, `catch`, early `return` branches.\n5. **Check the assumptions.** Size fields trusted from input, \"internal\" endpoints with no auth, a check in one function that another caller skips, state that can change between check and use."
+  },
+  {
+   "source": "00_methodology.md",
+   "doc": "Zero-day Hunting Methodology for Source Code Review",
+   "heading": "Reporting a finding",
+   "cwe": [],
+   "text": "## Reporting a finding\n\nFor every finding report:\n- **line**: the line number of the sink (where the damage happens)\n- **cwe**: the most specific CWE id (e.g. CWE-78)\n- **title**: a short name, e.g. \"OS command injection via host parameter\"\n- **severity**: critical (remote code execution, auth bypass, memory corruption reachable from input), high (SQLi, path traversal, SSRF, stored XSS, deserialization), medium (reflected XSS, open redirect, weak crypto, info leak), low (hardening issues)\n- **evidence**: the exact vulnerable code and the source → sink path in one or two sentences\n- **fix**: the concrete safe replacement"
+  },
+  {
+   "source": "00_methodology.md",
+   "doc": "Zero-day Hunting Methodology for Source Code Review",
+   "heading": "Avoiding false positives",
+   "cwe": [],
+   "text": "## Avoiding false positives\n\n- Parameterized queries (`?`, `%s` passed as a separate argument, `:name`) are **safe**. Only string building into the query is a finding.\n- `subprocess.run([...])` with a list and no `shell=True` is **safe** from shell injection (argument injection is still possible if a value starts with `-`).\n- Escaping templates (Jinja2 `{{ x }}`, React `{x}`) are **safe** unless `|safe`, `Markup`, `dangerouslySetInnerHTML`, `v-html` is used.\n- A buffer copy bounded by `sizeof(dst)` and with room for the terminator is **safe**.\n- Constants and literals are not attacker-controlled. A hard-coded string passed to `os.system(\"ls -l\")` is not injection.\n- `ast.literal_eval`, `yaml.safe_load`, `json.loads` are **safe** deserializers.\n- `secrets`, `os.urandom`, `crypto.randomBytes`, `SecureRandom` are **safe** random sources.\n- If you cannot point at a concrete line and a concrete attacker input, do not report it."
+  },
+  {
+   "source": "01_memory_safety.md",
+   "doc": "Memory Safety Vulnerabilities (C / C++)",
+   "heading": "CWE-787 / CWE-121 / CWE-122: Out-of-bounds Write (Stack and Heap Buffer Overflow)",
+   "cwe": [
+    "CWE-787",
+    "CWE-121",
+    "CWE-122"
+   ],
+   "text": "## CWE-787 / CWE-121 / CWE-122: Out-of-bounds Write (Stack and Heap Buffer Overflow)\n\n**What it is:** Data is copied into a fixed-size buffer without checking that the data fits. Attacker-controlled length or content overwrites adjacent memory (return address, function pointers, heap metadata).\n\n**Dangerous sinks:** `strcpy`, `strcat`, `sprintf`, `vsprintf`, `gets`, `scanf(\"%s\")`, `memcpy`/`memmove` with an attacker-controlled length, manual loops `buf[i] = ...` where `i` is bounded by input length instead of buffer size, `read()`/`recv()` into a buffer with a size larger than the buffer.\n\n**Vulnerable example:**\n```c\nvoid handle(char *input) {\n    char name[32];\n    strcpy(name, input);            // no length check -> stack overflow\n}\n\nvoid parse(const uint8_t *pkt, size_t n) {\n    char buf[64];\n    size_t len = pkt[0];            // length comes from the packet\n    memcpy(buf, pkt + 1, len);      // len may be up to 255 > 64\n}\n```\n\n**Detection hints:**\n- Find every fixed-size array (`char x[N]`, `malloc(N)`), then find every write into it. Ask: is the write size bounded by `N` or by something the attacker controls?\n- Length fields read from files, packets, headers, or `argv` are attacker-controlled.\n- `sizeof(pointer)` used instead of buffer size is a bug.\n- `strncpy(dst, src, strlen(src))` is as bad as `strcpy`.\n\n**Fix:** Bound every copy by the destination size (`snprintf`, `strlcpy`, `memcpy(dst, src, MIN(len, sizeof dst))`), validate length fields before use, reject oversize input."
+  },
+  {
+   "source": "01_memory_safety.md",
+   "doc": "Memory Safety Vulnerabilities (C / C++)",
+   "heading": "CWE-125: Out-of-bounds Read",
+   "cwe": [
+    "CWE-125"
+   ],
+   "text": "## CWE-125: Out-of-bounds Read\n\n**What it is:** Reading past the end of a buffer, leaking memory (Heartbleed-style) or crashing.\n\n**Vulnerable example:**\n```c\nint get(int *arr, int idx) { return arr[idx]; }   // idx unchecked, may be negative\n// echo back \"len\" bytes, but the payload is shorter than len\nmemcpy(reply, payload, claimed_len);\n```\n\n**Detection hints:** an index or length from input used to read memory; signed index checked only for `< max` but not `>= 0`; a claimed length trusted over the real received length.\n\n**Fix:** check `0 <= idx < size`; use the actual received length."
+  },
+  {
+   "source": "01_memory_safety.md",
+   "doc": "Memory Safety Vulnerabilities (C / C++)",
+   "heading": "CWE-190 / CWE-191: Integer Overflow / Underflow leading to buffer overflow",
+   "cwe": [
+    "CWE-190",
+    "CWE-191"
+   ],
+   "text": "## CWE-190 / CWE-191: Integer Overflow / Underflow leading to buffer overflow\n\n**What it is:** Arithmetic on sizes wraps around, so an allocation is too small or a bounds check passes incorrectly.\n\n**Vulnerable example:**\n```c\nuint32_t count = read_u32(f);\nstruct item *items = malloc(count * sizeof(struct item));  // count*size wraps -> tiny allocation\nfor (uint32_t i = 0; i < count; i++) items[i] = read_item(f); // heap overflow\n\nint len = user_len;            // signed\nif (len > MAX) return;         // negative len passes the check\nmemcpy(buf, src, len);         // converted to huge size_t\n```\n\n**Detection hints:** multiplication or addition used in `malloc`/`calloc`/`new[]` size; signed/unsigned mixing in length checks; `len - header` where `len` can be smaller than `header` (underflow).\n\n**Fix:** use `calloc` or check `count > SIZE_MAX / sizeof(T)`; use unsigned `size_t` consistently; check `len >= header` before subtracting."
+  },
+  {
+   "source": "01_memory_safety.md",
+   "doc": "Memory Safety Vulnerabilities (C / C++)",
+   "heading": "CWE-193: Off-by-one Error",
+   "cwe": [
+    "CWE-193"
+   ],
+   "text": "## CWE-193: Off-by-one Error\n\n**Vulnerable example:**\n```c\nchar buf[16];\nfor (int i = 0; i <= 16; i++) buf[i] = src[i];   // writes buf[16]\nstrncpy(buf, src, sizeof buf); buf[sizeof buf] = 0; // index out of range\n```\n\n**Detection hints:** `<=` in loops over arrays, forgetting space for the NUL terminator, `buf[sizeof buf]`."
+  },
+  {
+   "source": "01_memory_safety.md",
+   "doc": "Memory Safety Vulnerabilities (C / C++)",
+   "heading": "CWE-416: Use After Free",
+   "cwe": [
+    "CWE-416"
+   ],
+   "text": "## CWE-416: Use After Free\n\n**What it is:** Memory is used after it was freed. Attacker can often reallocate the freed chunk with controlled data and hijack control flow.\n\n**Vulnerable example:**\n```c\nvoid close_session(struct session *s) {\n    free(s->buf);\n    if (s->error) log_error(s->buf);   // use after free\n}\n\nstruct conn *c = lookup(id);\nremove_conn(id);                       // frees c internally\nc->state = CLOSED;                     // dangling pointer\n```\n\n**Detection hints:** a pointer used after `free`/`delete` on any path (including error paths); objects freed in a callback while a caller still holds a pointer; pointer not set to `NULL` after free; C++ iterators used after container modification; returning pointers/references to local variables (CWE-562).\n\n**Fix:** set pointers to NULL after free, single clear ownership, reference counting, avoid freeing inside callbacks."
+  },
+  {
+   "source": "01_memory_safety.md",
+   "doc": "Memory Safety Vulnerabilities (C / C++)",
+   "heading": "CWE-415: Double Free",
+   "cwe": [
+    "CWE-415"
+   ],
+   "text": "## CWE-415: Double Free\n\n**Vulnerable example:**\n```c\nif (parse_error) { free(buf); goto cleanup; }\n...\ncleanup:\n    free(buf);   // freed twice on the error path\n```\n\n**Detection hints:** cleanup labels that free memory already freed earlier; two owners of the same pointer."
+  },
+  {
+   "source": "01_memory_safety.md",
+   "doc": "Memory Safety Vulnerabilities (C / C++)",
+   "heading": "CWE-134: Uncontrolled Format String",
+   "cwe": [
+    "CWE-134"
+   ],
+   "text": "## CWE-134: Uncontrolled Format String\n\n**Vulnerable example:**\n```c\nprintf(user_input);          // %x leaks stack, %n writes memory\nsyslog(LOG_INFO, msg);\nfprintf(stderr, argv[1]);\n```\n\n**Detection hints:** any `printf`-family call whose *first* format argument is not a string literal.\n\n**Fix:** `printf(\"%s\", user_input);`"
+  },
+  {
+   "source": "01_memory_safety.md",
+   "doc": "Memory Safety Vulnerabilities (C / C++)",
+   "heading": "CWE-476: NULL Pointer Dereference",
+   "cwe": [
+    "CWE-476"
+   ],
+   "text": "## CWE-476: NULL Pointer Dereference\n\n**Vulnerable example:**\n```c\nchar *p = malloc(n);\nmemcpy(p, src, n);            // malloc result not checked\nstruct user *u = find_user(name);\nreturn u->id;                 // find_user may return NULL\n```\n\n**Detection hints:** return values of allocation or lookup functions used without a NULL check."
+  },
+  {
+   "source": "01_memory_safety.md",
+   "doc": "Memory Safety Vulnerabilities (C / C++)",
+   "heading": "CWE-367: Time-of-check Time-of-use (TOCTOU) Race Condition",
+   "cwe": [
+    "CWE-367"
+   ],
+   "text": "## CWE-367: Time-of-check Time-of-use (TOCTOU) Race Condition\n\n**Vulnerable example:**\n```c\nif (access(path, W_OK) == 0) {   // check\n    fd = open(path, O_WRONLY);   // use: path may now be a symlink to /etc/passwd\n}\n```\n\n**Detection hints:** `access()`/`stat()` followed by `open()` on the same path; checking a file and then acting on it by name; shared state checked and then modified without a lock in threaded code.\n\n**Fix:** open first, then `fstat()` the file descriptor; use `O_NOFOLLOW`; use locks."
+  },
+  {
+   "source": "01_memory_safety.md",
+   "doc": "Memory Safety Vulnerabilities (C / C++)",
+   "heading": "CWE-362: Race Condition on Shared Data",
+   "cwe": [
+    "CWE-362"
+   ],
+   "text": "## CWE-362: Race Condition on Shared Data\n\n**Detection hints:** global or static variables modified by multiple threads without a mutex; reference counts incremented non-atomically; check-then-act on shared counters (e.g. balance checks)."
+  },
+  {
+   "source": "02_injection.md",
+   "doc": "Injection Vulnerabilities (all languages)",
+   "heading": "CWE-89: SQL Injection",
+   "cwe": [
+    "CWE-89"
+   ],
+   "text": "## CWE-89: SQL Injection\n\n**Vulnerable examples:**\n```python\ncur.execute(\"SELECT * FROM users WHERE name = '%s'\" % name)\ncur.execute(f\"SELECT * FROM users WHERE id = {request.args['id']}\")\ndb.execute(\"DELETE FROM t WHERE id=\" + str(item_id))\n```\n```javascript\ndb.query(`SELECT * FROM users WHERE email = '${req.body.email}'`);\n```\n```php\n$r = mysqli_query($conn, \"SELECT * FROM users WHERE id = \" . $_GET['id']);\n```\n```java\nstmt.executeQuery(\"SELECT * FROM users WHERE name='\" + name + \"'\");\n```\n\n**Detection hints:** SQL keywords (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `WHERE`, `ORDER BY`) inside a string that is built with user data; ORM raw methods (`raw()`, `extra()`, `text()`, `sequelize.query`, `knex.raw`) with concatenation; `ORDER BY` / table names from input (cannot be parameterized, must be allow-listed); second-order injection where stored data is later concatenated.\n\n**Fix:** parameterized queries (`cur.execute(\"... WHERE id = %s\", (id,))`, `?` placeholders, `PreparedStatement`), allow-lists for identifiers."
+  },
+  {
+   "source": "02_injection.md",
+   "doc": "Injection Vulnerabilities (all languages)",
+   "heading": "CWE-78: OS Command Injection",
+   "cwe": [
+    "CWE-78"
+   ],
+   "text": "## CWE-78: OS Command Injection\n\n**Vulnerable examples:**\n```python\nos.system(\"ping -c 1 \" + host)\nsubprocess.run(f\"convert {filename} out.png\", shell=True)\nsubprocess.Popen(\"tar xf \" + archive, shell=True)\n```\n```javascript\nconst { exec } = require('child_process');\nexec('nslookup ' + req.query.domain);\n```\n```php\nsystem(\"ls \" . $_GET['dir']);   shell_exec(\"whois $domain\");\n```\n```c\nchar cmd[256]; snprintf(cmd, sizeof cmd, \"grep %s log.txt\", user); system(cmd);\n```\n\n**Detection hints:** `os.system`, `os.popen`, `subprocess.*(..., shell=True)`, `commands.getoutput`, `exec`/`execSync` in Node, `system`/`popen` in C, `Runtime.exec` with a single concatenated string, PHP `system`/`exec`/`passthru`/`shell_exec`/backticks. Any user data in the command string is a finding. Also argument injection: user value starting with `-` passed to `git`, `tar`, `curl`, `find -exec`.\n\n**Fix:** pass an argument list without a shell (`subprocess.run([\"ping\", \"-c\", \"1\", host])`), validate against an allow-list, use `--` to end options."
+  },
+  {
+   "source": "02_injection.md",
+   "doc": "Injection Vulnerabilities (all languages)",
+   "heading": "CWE-94 / CWE-95: Code Injection (eval)",
+   "cwe": [
+    "CWE-94",
+    "CWE-95"
+   ],
+   "text": "## CWE-94 / CWE-95: Code Injection (eval)\n\n**Vulnerable examples:**\n```python\nresult = eval(request.args.get(\"expr\"))\nexec(user_code)\n```\n```javascript\nconst fn = new Function(\"return \" + req.body.formula);\nsetTimeout(userString, 100);\nvm.runInThisContext(code);\n```\n```php\neval('$x = ' . $_POST['v'] . ';');\npreg_replace('/.*/e', $_GET['r'], $s);   // /e modifier\n```\n\n**Detection hints:** `eval`, `exec`, `compile`, `Function(...)`, `setTimeout/setInterval` with a string, `vm.run*`, Ruby `instance_eval`/`send` with user method names, `__import__` with user module names. `ast.literal_eval` is safe."
+  },
+  {
+   "source": "02_injection.md",
+   "doc": "Injection Vulnerabilities (all languages)",
+   "heading": "CWE-1336: Server-Side Template Injection (SSTI)",
+   "cwe": [
+    "CWE-1336"
+   ],
+   "text": "## CWE-1336: Server-Side Template Injection (SSTI)\n\n**Vulnerable examples:**\n```python\nfrom flask import render_template_string\nreturn render_template_string(\"Hello \" + request.args[\"name\"])   # {{7*7}} -> RCE\njinja2.Template(user_template).render()\n```\n```javascript\nejs.render(req.body.template, data);\n```\n\n**Detection hints:** user input used as the *template* rather than as template *data*.\n\n**Fix:** pass user data as variables: `render_template_string(\"Hello {{n}}\", n=name)`; sandboxed environments."
+  },
+  {
+   "source": "02_injection.md",
+   "doc": "Injection Vulnerabilities (all languages)",
+   "heading": "CWE-79: Cross-Site Scripting (XSS)",
+   "cwe": [
+    "CWE-79"
+   ],
+   "text": "## CWE-79: Cross-Site Scripting (XSS)\n\n**Vulnerable examples:**\n```python\nreturn f\"<h1>Results for {request.args['q']}</h1>\"           # reflected\nreturn Markup(comment.body)                                     # disables escaping\n```\n```javascript\nelement.innerHTML = location.hash.slice(1);                     // DOM XSS\ndocument.write(params.get(\"msg\"));\nres.send(\"<p>\" + req.query.name + \"</p>\");\n<div dangerouslySetInnerHTML={{__html: userBio}} />             // React\n```\n```php\necho \"Hello \" . $_GET['name'];\n```\nTemplates: `{{ var | safe }}` (Jinja), `{!! $var !!}` (Blade), `<%- var %>` (EJS), `v-html` (Vue), `[innerHTML]` (Angular), `th:utext` (Thymeleaf).\n\n**Detection hints:** user data written into HTML responses without escaping; sinks `innerHTML`, `outerHTML`, `document.write`, `insertAdjacentHTML`, jQuery `.html()`, `eval`; `href`/`src` attributes accepting `javascript:` URLs; stored XSS where user content saved in DB is rendered unescaped.\n\n**Fix:** auto-escaping templates, `textContent`, contextual encoding, sanitizer (DOMPurify) for rich HTML, CSP."
+  },
+  {
+   "source": "02_injection.md",
+   "doc": "Injection Vulnerabilities (all languages)",
+   "heading": "CWE-22: Path Traversal",
+   "cwe": [
+    "CWE-22"
+   ],
+   "text": "## CWE-22: Path Traversal\n\n**Vulnerable examples:**\n```python\nreturn open(\"/var/app/uploads/\" + request.args[\"file\"]).read()     # ../../etc/passwd\nreturn send_file(os.path.join(BASE, filename))   # os.path.join drops BASE if filename is absolute\n```\n```javascript\nres.sendFile(path.join(__dirname, 'public', req.params.name));\nfs.readFile('./data/' + req.query.f, ...)\n```\n```java\nnew File(uploadDir, request.getParameter(\"name\"));\n```\n```c\nsnprintf(p, sizeof p, \"/srv/files/%s\", name); fopen(p, \"r\");\n```\n\n**Detection hints:** a filename or path from input used to open/read/write/delete files; checks like `if \"..\" in name` that can be bypassed by encoding (`%2e%2e`, `..\\`), absolute paths, or symlinks; archive extraction without checking member names (**Zip Slip**, CWE-22): `zipfile.extractall`, `tarfile.extractall` without filter, Java `ZipEntry.getName()` joined to a directory.\n\n**Fix:** resolve the real path (`os.path.realpath`, `Path.resolve()`) and verify it starts with the base directory; use `secure_filename`; use `tarfile` `filter=\"data\"`."
+  },
+  {
+   "source": "02_injection.md",
+   "doc": "Injection Vulnerabilities (all languages)",
+   "heading": "CWE-918: Server-Side Request Forgery (SSRF)",
+   "cwe": [
+    "CWE-918"
+   ],
+   "text": "## CWE-918: Server-Side Request Forgery (SSRF)\n\n**Vulnerable examples:**\n```python\nr = requests.get(request.args[\"url\"])          # can reach http://169.254.169.254/ or localhost admin\nurllib.request.urlopen(user_url)\n```\n```javascript\nconst resp = await fetch(req.body.webhook);\naxios.get(req.query.image_url)\n```\n\n**Detection hints:** outbound HTTP/FTP/file requests where the URL, host or port comes from the user; URL \"validation\" done with string `startswith` (bypass with `http://trusted.com@evil.com`), or validated before DNS resolution (DNS rebinding); following redirects to internal addresses.\n\n**Fix:** allow-list hosts, resolve and block private/link-local IP ranges, disable redirects."
+  },
+  {
+   "source": "02_injection.md",
+   "doc": "Injection Vulnerabilities (all languages)",
+   "heading": "CWE-611: XML External Entity (XXE)",
+   "cwe": [
+    "CWE-611"
+   ],
+   "text": "## CWE-611: XML External Entity (XXE)\n\n**Vulnerable examples:**\n```python\nfrom lxml import etree\netree.fromstring(data, etree.XMLParser(resolve_entities=True))\n```\n```java\nDocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();\ndbf.newDocumentBuilder().parse(userXml);   // external entities enabled by default\n```\n```php\nsimplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NOENT);\n```\n\n**Detection hints:** XML parsing of untrusted data without disabling DTDs / external entities. Python stdlib `xml.etree` is safe against XXE but `xml.dom.minidom`/`xml.sax` with feature external_ges and lxml with `resolve_entities=True` or `load_dtd=True` are not; Java parsers need `disallow-doctype-decl`.\n\n**Fix:** `defusedxml` in Python; disable DOCTYPE in Java; no `LIBXML_NOENT` in PHP."
+  },
+  {
+   "source": "02_injection.md",
+   "doc": "Injection Vulnerabilities (all languages)",
+   "heading": "CWE-502: Insecure Deserialization",
+   "cwe": [
+    "CWE-502"
+   ],
+   "text": "## CWE-502: Insecure Deserialization\n\n**Vulnerable examples:**\n```python\nobj = pickle.loads(request.data)\ndata = yaml.load(body)                       # without SafeLoader\nobj = marshal.loads(blob); shelve / dill / joblib.load(untrusted_file)\ntorch.load(user_model_file)                  # pickle inside\n```\n```java\nObjectInputStream in = new ObjectInputStream(socket.getInputStream());\nObject o = in.readObject();\n```\n```php\n$o = unserialize($_COOKIE['prefs']);\n```\n```javascript\nnode-serialize unserialize(req.cookies.profile)\n```\n\n**Detection hints:** native object deserialization of bytes that come from network, cookies, uploads or files a user can modify.\n\n**Fix:** use JSON; `yaml.safe_load`; HMAC-sign serialized data; Java look-ahead `ObjectInputFilter`."
+  },
+  {
+   "source": "02_injection.md",
+   "doc": "Injection Vulnerabilities (all languages)",
+   "heading": "CWE-90 / CWE-643: LDAP and XPath Injection",
+   "cwe": [
+    "CWE-90",
+    "CWE-643"
+   ],
+   "text": "## CWE-90 / CWE-643: LDAP and XPath Injection\n\n```python\nconn.search_s(base, ldap.SCOPE_SUBTREE, \"(uid=\" + username + \")\")\ntree.xpath(\"//user[name='\" + name + \"']\")\n```\nDetection: filter/query strings built by concatenation. Fix: escape special characters (`ldap.filter.escape_filter_chars`), parameterized XPath."
+  },
+  {
+   "source": "02_injection.md",
+   "doc": "Injection Vulnerabilities (all languages)",
+   "heading": "CWE-117 / CWE-93: Log Injection and CRLF / Header Injection",
+   "cwe": [
+    "CWE-117",
+    "CWE-93"
+   ],
+   "text": "## CWE-117 / CWE-93: Log Injection and CRLF / Header Injection\n\n```python\nlogger.info(\"Login failed for \" + username)        # username contains \\n to forge log lines\nresponse.headers[\"Location\"] = request.args[\"next\"] # \\r\\n splits headers\n```\nDetection: user data in log messages or HTTP headers without stripping `\\r` `\\n`."
+  },
+  {
+   "source": "02_injection.md",
+   "doc": "Injection Vulnerabilities (all languages)",
+   "heading": "CWE-1333: Regular Expression Denial of Service (ReDoS)",
+   "cwe": [
+    "CWE-1333"
+   ],
+   "text": "## CWE-1333: Regular Expression Denial of Service (ReDoS)\n\n```javascript\n/^(a+)+$/.test(userInput);\nnew RegExp(req.query.pattern)          // user-controlled regex\n```\nDetection: nested quantifiers `(x+)+`, `(x*)*`, `(a|aa)+` applied to user input; regex compiled from user input."
+  },
+  {
+   "source": "03_auth_crypto_logic.md",
+   "doc": "Authentication, Authorization, Cryptography and Logic Flaws",
+   "heading": "CWE-798 / CWE-259: Hard-coded Credentials and Secrets",
+   "cwe": [
+    "CWE-798",
+    "CWE-259"
+   ],
+   "text": "## CWE-798 / CWE-259: Hard-coded Credentials and Secrets\n\n**Vulnerable examples:**\n```python\nDB_PASSWORD = \"Sup3rS3cret!\"\nAPI_KEY = \"sk_live_51H...\"\njwt.encode(payload, \"secret\", algorithm=\"HS256\")\n```\n```java\nConnection c = DriverManager.getConnection(url, \"admin\", \"admin123\");\n```\n\n**Detection hints:** string literals assigned to names like `password`, `passwd`, `secret`, `token`, `api_key`, `private_key`; PEM blocks (`-----BEGIN PRIVATE KEY-----`); default admin accounts; backdoor comparisons like `if user == \"debug\" and pw == \"letmein\"`.\n\n**Fix:** environment variables or a secret manager; rotate leaked secrets."
+  },
+  {
+   "source": "03_auth_crypto_logic.md",
+   "doc": "Authentication, Authorization, Cryptography and Logic Flaws",
+   "heading": "CWE-862 / CWE-863 / CWE-639: Missing Authorization and IDOR",
+   "cwe": [
+    "CWE-862",
+    "CWE-863",
+    "CWE-639"
+   ],
+   "text": "## CWE-862 / CWE-863 / CWE-639: Missing Authorization and IDOR\n\n**Vulnerable examples:**\n```python\n@app.route(\"/api/invoice/<int:invoice_id>\")\n@login_required\ndef invoice(invoice_id):\n    return Invoice.query.get(invoice_id).to_json()   # any logged-in user reads any invoice (IDOR)\n\n@app.route(\"/admin/delete_user\", methods=[\"POST\"])\ndef delete_user():                                   # no auth check at all\n    User.query.filter_by(id=request.form[\"id\"]).delete()\n```\n```javascript\napp.get('/orders/:id', auth, async (req, res) => res.json(await Order.findById(req.params.id)));\n```\n\n**Detection hints:** object fetched by an ID from the request without checking it belongs to the current user (`owner_id == current_user.id`); admin or state-changing endpoints with no auth decorator/middleware; role taken from a client-controlled field (`req.body.role`, cookie `isAdmin=true`, hidden form field).\n\n**Fix:** enforce ownership checks on every object access; server-side role checks; deny by default."
+  },
+  {
+   "source": "03_auth_crypto_logic.md",
+   "doc": "Authentication, Authorization, Cryptography and Logic Flaws",
+   "heading": "CWE-287 / CWE-306: Broken or Missing Authentication",
+   "cwe": [
+    "CWE-287",
+    "CWE-306"
+   ],
+   "text": "## CWE-287 / CWE-306: Broken or Missing Authentication\n\n**Vulnerable examples:**\n```python\nif request.headers.get(\"X-Internal\") == \"1\": return admin_panel()   # trust client header\ntoken = jwt.decode(t, options={\"verify_signature\": False})\njwt.decode(t, key, algorithms=[\"HS256\", \"none\"])\nif hmac_given == hmac_expected:      # timing attack (CWE-208); use hmac.compare_digest\n```\n```javascript\njwt.decode(token)   // decode does NOT verify; use jwt.verify\n```\n\n**Detection hints:** JWT without signature verification or allowing `none`; comparing secrets with `==`; password reset tokens that are predictable or never expire; authentication by IP address or client headers; login without rate limiting (CWE-307)."
+  },
+  {
+   "source": "03_auth_crypto_logic.md",
+   "doc": "Authentication, Authorization, Cryptography and Logic Flaws",
+   "heading": "CWE-327 / CWE-328 / CWE-916: Broken or Weak Cryptography",
+   "cwe": [
+    "CWE-327",
+    "CWE-328",
+    "CWE-916"
+   ],
+   "text": "## CWE-327 / CWE-328 / CWE-916: Broken or Weak Cryptography\n\n**Vulnerable examples:**\n```python\nhashlib.md5(password.encode()).hexdigest()          # weak password hashing\nhashlib.sha1(password).hexdigest()\nAES.new(key, AES.MODE_ECB)                          # ECB mode leaks patterns\nDES.new(key, DES.MODE_CBC, iv=b\"\\x00\"*8)            # weak cipher, static IV\n```\n```java\nCipher.getInstance(\"DES/ECB/PKCS5Padding\");\nMessageDigest.getInstance(\"MD5\");\n```\n\n**Detection hints:** MD5/SHA1 for passwords or signatures; DES, 3DES, RC4, ECB mode; fixed/zero IVs or nonces (CWE-329); keys shorter than 128 bits; RSA without OAEP padding; custom crypto.\n\n**Fix:** bcrypt / scrypt / argon2 for passwords; AES-GCM with random nonce; standard libraries."
+  },
+  {
+   "source": "03_auth_crypto_logic.md",
+   "doc": "Authentication, Authorization, Cryptography and Logic Flaws",
+   "heading": "CWE-330 / CWE-338: Insecure Randomness",
+   "cwe": [
+    "CWE-330",
+    "CWE-338"
+   ],
+   "text": "## CWE-330 / CWE-338: Insecure Randomness\n\n**Vulnerable examples:**\n```python\ntoken = str(random.randint(100000, 999999))         # predictable reset code\nsession_id = hashlib.md5(str(time.time()).encode()).hexdigest()\n```\n```javascript\nconst resetToken = Math.random().toString(36).slice(2);\n```\n```c\nsrand(time(NULL)); int key = rand();\n```\n\n**Detection hints:** `random`, `Math.random`, `rand()`, `java.util.Random`, time-based seeds used for tokens, session IDs, passwords, OTPs, or crypto keys.\n\n**Fix:** `secrets`, `crypto.randomBytes`, `SecureRandom`, `/dev/urandom`, `getrandom()`."
+  },
+  {
+   "source": "03_auth_crypto_logic.md",
+   "doc": "Authentication, Authorization, Cryptography and Logic Flaws",
+   "heading": "CWE-295: Improper Certificate Validation",
+   "cwe": [
+    "CWE-295"
+   ],
+   "text": "## CWE-295: Improper Certificate Validation\n\n```python\nrequests.get(url, verify=False)\nssl._create_unverified_context()\n```\n```javascript\nprocess.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';\nnew https.Agent({ rejectUnauthorized: false })\n```\nDetection: TLS verification disabled; hostname verification disabled."
+  },
+  {
+   "source": "03_auth_crypto_logic.md",
+   "doc": "Authentication, Authorization, Cryptography and Logic Flaws",
+   "heading": "CWE-352: Cross-Site Request Forgery (CSRF)",
+   "cwe": [
+    "CWE-352"
+   ],
+   "text": "## CWE-352: Cross-Site Request Forgery (CSRF)\n\nDetection: state-changing endpoints (POST/PUT/DELETE, or GET that changes state) using cookie authentication without CSRF tokens; `@csrf_exempt`; CORS with `Access-Control-Allow-Origin` reflecting the request origin and `Allow-Credentials: true` (CWE-942)."
+  },
+  {
+   "source": "03_auth_crypto_logic.md",
+   "doc": "Authentication, Authorization, Cryptography and Logic Flaws",
+   "heading": "CWE-601: Open Redirect",
+   "cwe": [
+    "CWE-601"
+   ],
+   "text": "## CWE-601: Open Redirect\n\n```python\nreturn redirect(request.args.get(\"next\"))\n```\n```javascript\nres.redirect(req.query.returnUrl);\n```\nDetection: redirect target taken from user input without allow-listing relative paths."
+  },
+  {
+   "source": "03_auth_crypto_logic.md",
+   "doc": "Authentication, Authorization, Cryptography and Logic Flaws",
+   "heading": "CWE-915 / CWE-1321: Mass Assignment and Prototype Pollution",
+   "cwe": [
+    "CWE-915",
+    "CWE-1321"
+   ],
+   "text": "## CWE-915 / CWE-1321: Mass Assignment and Prototype Pollution\n\n```python\nuser = User(**request.json)          # attacker sets is_admin=True\nfor k, v in request.json.items(): setattr(user, k, v)\n```\n```javascript\nObject.assign(user, req.body);\nfunction merge(dst, src) {            // prototype pollution\n  for (const k in src) {\n    if (typeof src[k] === 'object') merge(dst[k] ??= {}, src[k]);\n    else dst[k] = src[k];             // key \"__proto__\" pollutes Object.prototype\n  }\n}\n_.merge({}, JSON.parse(body))         // old lodash\n```\nDetection: copying all request fields into a model; recursive merge/clone/set-by-path without blocking `__proto__`, `constructor`, `prototype`."
+  },
+  {
+   "source": "03_auth_crypto_logic.md",
+   "doc": "Authentication, Authorization, Cryptography and Logic Flaws",
+   "heading": "CWE-434: Unrestricted File Upload",
+   "cwe": [
+    "CWE-434"
+   ],
+   "text": "## CWE-434: Unrestricted File Upload\n\n```python\nf = request.files[\"file\"]; f.save(os.path.join(\"static/uploads\", f.filename))\n```\n```php\nmove_uploaded_file($_FILES['f']['tmp_name'], \"uploads/\" . $_FILES['f']['name']);\n```\nDetection: uploaded files saved with the user's filename, inside the web root, without extension/content checks; `.php`, `.jsp`, `.html`, `.svg` executable/rendered files accepted; checking only the `Content-Type` header."
+  },
+  {
+   "source": "03_auth_crypto_logic.md",
+   "doc": "Authentication, Authorization, Cryptography and Logic Flaws",
+   "heading": "CWE-200 / CWE-209 / CWE-532: Information Exposure",
+   "cwe": [
+    "CWE-200",
+    "CWE-209",
+    "CWE-532"
+   ],
+   "text": "## CWE-200 / CWE-209 / CWE-532: Information Exposure\n\n```python\nexcept Exception as e: return str(e), 500          # stack trace / SQL error to user\napp.run(debug=True)                                # Werkzeug debugger = RCE\nlogger.info(f\"user login {username} password {password}\")\n```\nDetection: debug mode in production, verbose errors returned to clients, secrets or passwords written to logs."
+  },
+  {
+   "source": "03_auth_crypto_logic.md",
+   "doc": "Authentication, Authorization, Cryptography and Logic Flaws",
+   "heading": "CWE-400 / CWE-770: Uncontrolled Resource Consumption",
+   "cwe": [
+    "CWE-400",
+    "CWE-770"
+   ],
+   "text": "## CWE-400 / CWE-770: Uncontrolled Resource Consumption\n\nDetection: reading an entire request/file into memory without size limit; user-controlled loop counts, page sizes, or allocation sizes; zip bombs (decompressing without a size cap); no timeout on outbound requests; unbounded recursion on user-supplied nested JSON/XML."
+  },
+  {
+   "source": "03_auth_crypto_logic.md",
+   "doc": "Authentication, Authorization, Cryptography and Logic Flaws",
+   "heading": "CWE-841 / CWE-840: Business Logic Flaws",
+   "cwe": [
+    "CWE-841",
+    "CWE-840"
+   ],
+   "text": "## CWE-841 / CWE-840: Business Logic Flaws\n\n**Examples:**\n```python\nif amount <= user.balance:            # negative amount increases balance\n    user.balance -= amount\nprice = request.form[\"price\"]         # price taken from client\ncoupon applied multiple times because usage is not recorded atomically\n```\nDetection: client-supplied prices, quantities, discounts or totals trusted by the server; missing checks for negative or zero values; multi-step workflows whose steps can be skipped; check-then-update without a transaction (race condition, double spend)."
+  }
+ ]
+}
