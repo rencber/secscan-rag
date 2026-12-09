@@ -39,6 +39,9 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"\brand\.(New|Seed)\s*\(\s*(rand\.NewSource\s*\(\s*)?time\.Now\(\)|\bsrand\s*\(\s*time\s*\(", "math/rand seeded with the clock (predictable)", "CWE-338"),
+    (r"(?i)\b\w*(key|secret|iv|salt)\w*\s*=\s*(Encoding\.\w+\.GetBytes|\"[^\"]*\"\.(getBytes|toByteArray|encode)|bytes\.fromhex|b)\s*\(?\s*[\"'][^\"']{8,}[\"']", "encryption key/secret written into the source", "CWE-798"),
+    (r"<\?=\s*\$(?!\w*(esc|safe|clean|html))\w+(\[[^\]]+\])*\s*\?>|<\?php\s+echo\s+\$\w+(\[[^\]]+\])*\s*;?\s*\?>", "value echoed into HTML without escaping", "CWE-79"),
     (r"\.(innerHTML|outerHTML)\s*\+?=\s*`[^`]*\$\{(?!\s*(escape\w*|esc\w*|sanitize\w*|DOMPurify\.\w+|encode\w*|String\(\w+\.id\))\s*\()", "HTML built from a template literal with unescaped values", "CWE-79"),
     (r"(?i)\b(md5|sha1)\w*\.(ComputeHash|digest|update|hexdigest)\s*\([^)]*\b(pw|pwd|pass\w*|password\w*)\b|\b(hashlib\.(md5|sha1)|md5|sha1)\s*\(\s*(pw|pwd|pass\w*|password\w*)\b", "password hashed with a fast unsalted hash", "CWE-916"),
     (r"(?i)\b(order\s+by|group\s+by|limit|offset)\s+\$[a-z_]\w*", "SQL fragment taken from a PHP/shell variable", "CWE-89"),
@@ -210,6 +213,16 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
         return True   # freed right before returning
     if cwe in ("CWE-22", "CWE-23", "CWE-73") and re.search(r"BytesIO|StringIO|secure_filename\s*\(", code):
         return True   # in-memory buffer / sanitised file name
+    if cwe in ("CWE-78", "CWE-77") and re.search(r"ProcessBuilder\s*\(\s*\w+\s*\+\s*\w+\s*\)", code) and re.search(r"require\s*\(\s*\w+\.matches|\.matches\(", "\n".join(lines[max(0, n - 4):n])):
+        return True   # argument list + validated value, no shell
+    if cwe == "CWE-918" and not re.search(r"(?i)https?:|url|uri|fetch|get\(|post\(|request|open\(|curl|http", code):
+        return True   # no network call on this line
+    if cwe == "CWE-79" and re.search(r"\$\{", code) and not re.search(r"\$\{(?!\s*(escape\w*|esc\w*|sanitize\w*|encode\w*|title|\w*[Ee]scaped\w*)\b)", code):
+        return True   # every interpolation escaped
+    if cwe == "CWE-601" and re.search(r"\.(has|includes|contains)\s*\(\s*\w+\s*\)\s*\?", code):
+        return True   # allow-listed target
+    if cwe in ("CWE-22", "CWE-23") and not re.search(r"(?i)path|file|open|read|write|dir|join|fs\.|File", code):
+        return True   # no file-system operation on this line
     if cwe == "CWE-129":
         m = re.search(r"\[\s*(\w+)\s*\(", code)
         if m and re.search(r"\b(unsigned(\s+(int|long|char))?|size_t|uint\d*_t)\s+\*?" + re.escape(m.group(1)) + r"\s*\(", "\n".join(lines)):
