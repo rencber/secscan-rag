@@ -44,6 +44,9 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"(?i)Sprintf\s*\(\s*\"[^\"]*\b(select|insert|update|delete|where|order\s+by|group\s+by|limit)\b[^\"]*%[sv]", "SQL text built with Sprintf", "CWE-89"),
+    (r"\.(updateValue|readerForUpdating|convertValue)\s*\(\s*\w+\s*,\s*\w+\s*\)|\bBeanUtils\.populate\s*\(", "request map merged into an entity (mass assignment)", "CWE-915"),
+    (r"(return|echo|print)\s+('[^']*<\w+[^']*'|\"[^\"]*<\w+[^\"]*\")\s*\.\s*\$(?!\w*(safe|html|esc|clean))\w+", "variable concatenated into HTML without escaping", "CWE-79"),
     (r"\bredirect_to\s+(?![\"':])[^,\n]+,\s*allow_other_host:\s*true", "redirect allowed to any host with a computed target", "CWE-601"),
     (r"\b(int16_t|int8_t|short|signed\s+char|Int16|i16)\s+\w*(len|size|count|length|n)\w*\s*=\s*\(?\s*(int16_t|short)?\)?\s*\(?\s*\w+\[", "signed length decoded from input bytes (negative values pass upper-bound checks)", "CWE-195"),
     (r"\.(findUnique|findFirst|findOne|findByPk)\s*\(\s*\{\s*where\s*:\s*\{\s*id\s*:", "record fetched only by id (ownership checked?)", "CWE-639"),
@@ -95,7 +98,7 @@ SINKS = [
     (r"\(\w+=(%s|\{\d*\}|\"\s*\+|\$\{|#\{)|ldap_search\s*\(|\bDirectorySearcher\b[^;]*Filter\s*=", "LDAP filter built from a string", "CWE-90"),
     (r"\b\w*[xX][pP]ath\w*\.(evaluate|compile)\s*\(\s*(?![\"'])|\bselect(Nodes|SingleNode)\s*\(\s*(?![\"'])|\.xpath\s*\(\s*(?![\"'])|\[@\w+='\"\s*[+)]|\.append\(\s*\"'\]", "XPath expression built from a variable", "CWE-643"),
     (r"\b\w+\[(key|k|prop|p|name|attr)\]\s*=\s*\w+\[\1\]|\b(merge|deepAssign|deepMerge|extend|assignDeep|setPath|setIn)\w*\s*\(\s*\w+(\.\w+)*\s*,\s*req\.(body|query)", "recursive merge / dynamic key assignment from user object (prototype pollution)", "CWE-1321"),
-    (r"\b(u?int(8|16|32)?_t|unsigned(\s+int)?|int|long)\s+\w+\s*=\s*[\w>.\-\[\]]+\s*\*\s*[\w>.\-\[\]]+", "size computed as a product in a fixed-width integer (can wrap)", "CWE-190"),
+    (r"\b(u?int(8|16|32)?_t|unsigned(\s+int)?|int|long)\s+\w+\s*=\s*(\(\w+\)\s*)?[\w>.\-\[\]]+\s*\*\s*(\(\w+\)\s*)?[\w>.\-\[\]]+", "size computed as a product in a fixed-width integer (can wrap)", "CWE-190"),
     (r"\b(Try)?UpdateModel(Async)?\s*\(\s*\w+\s*\)|\bBeanUtils\.(copyProperties|populate)\s*\(|\.update\(\s*params\.permit!|\bObject\.assign\s*\(\s*\w+\s*,\s*req\.body", "model updated from all request fields (mass assignment)", "CWE-915"),
     (r"(?i)\b\w*(key|token|secret|signature|sig|hmac|digest|mac)\w*\s*(==|===|!=|!==|\.Equals\s*\(|\.equals\s*\()\s*_?[\w.]*(key|token|secret|signature|sig|hmac|digest|mac|expected)\w*\b", "secret compared with a non-constant-time comparison", "CWE-208"),
     (r"\bstrncat\s*\(\s*(\w+)\s*,[^;]*sizeof\s*\(?\s*\1\b", "strncat bounded by the WHOLE buffer size (must be the remaining space)", "CWE-787"),
@@ -273,6 +276,16 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
             return True   # the argument was validated by a strict pattern before use
     if cwe == "CWE-367" and re.search(r"StartsWith|startsWith|starts_with|NotFound|404", code):
         return True   # existence check is only a containment/404 guard, not a security decision
+    if cwe == "CWE-89":
+        cat = re.findall(r"['\"]\s*\+\s*(\w+)\s*\+", code)
+        prev = "\n".join(lines[max(0, n - 6):n - 1])
+        if cat and all(re.search(rf"\b{v}\s*=\s*[A-Z_]+\.(getOrDefault|get)\s*\(", prev) for v in cat):
+            return True   # column taken from an allow-list map
+    if cwe == "CWE-601" and re.search(r"\.(test|matches)\s*\(\s*\w+\s*\)\s*\?", code):
+        return True   # validated by a strict pattern
+    if cwe == "CWE-88" and re.search(r"execFile|spawn", code) and \
+       re.search(r"startsWith\s*\(|starts_with|\.test\s*\(", "\n".join(lines[max(0, n - 6):n])) and not re.search(r"\b(req|request)\.", code):
+        return True   # path contained / name validated before use
     if cwe == "CWE-129":
         m = re.search(r"\[\s*(\w+)\s*\(", code)
         if m and re.search(r"\b(unsigned(\s+(int|long|char))?|size_t|uint\d*_t)\s+\*?" + re.escape(m.group(1)) + r"\s*\(", "\n".join(lines)):
@@ -321,7 +334,9 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
         if prod:
             # a product stored in a fixed-width int is only dangerous if it later sizes an allocation / copy
             v = prod.group(1)
-            return not re.search(rf"(malloc|realloc|alloca|new\s+\w+\[|memcpy|fread|read)\s*\([^;]*\b{v}\b", "\n".join(lines[n:n + 6]))
+            after = "\n".join(lines[n:n + 15])
+            return not (re.search(rf"(malloc|realloc|alloca|new\s+\w+\[|memcpy|fread|read)\s*\([^;]*\b{v}\b", after) or
+                        re.search(rf"\b(len|size|length|avail|remaining)\w*\b[^;\n]*[<>]=?\s*{v}\b|\b{v}\s*[<>]=?\s*[^;\n]*\b(len|size|length)", after))
         if re.search(r"\bcalloc\s*\(\s*[\w.>-]+\s*,\s*S\s*\)", stripped) or not re.search(r"(malloc|calloc|realloc|alloca)\s*\([^)]*[*+]", stripped):
             return True
     if cwe == "CWE-434" and re.search(r"\.save\s*\(", code):

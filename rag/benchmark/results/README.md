@@ -48,3 +48,5 @@ python benchmark/evaluate.py --suite suite4 --report benchmark/results/report_su
 | `run_s17_s1_v25.log`, `report_s17_s1_v25.json` | v25 (teslimden sonra): suite17 ve suite1 yeniden ölçüm |
 | `run_suite18_heldout.log`, `report_suite18_heldout.json` | suite18 ilk görüş (kör, hold-out, v25): 10/12 |
 | `run_suite18_v26.log`, `report_suite18_v26.json` | v26 (teslimden sonra): suite18 yeniden ölçüm; 1–17. setlerde statik kontrolde kayıp yok |
+| `run_suite19_heldout.log`, `report_suite19_heldout.json` | suite19 ilk görüş (kör, hold-out, v26): 8/12 |
+| `run_suite19_v27.log`, `report_suite19_v27.json` | v27 (teslimden sonra): suite19 yeniden ölçüm; 1–18. setlerde statik kontrolde kayıp yok |

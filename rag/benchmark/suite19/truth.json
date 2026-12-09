@@ -1,0 +1,19 @@
+{
+  "_doc": "Suite 19: HELD-OUT for scanner v26, written blind (author did not read the scanner or other suites).",
+  "bugs": [
+    {"file": "order_resolver.ts", "match": "findOne({ where: { id: args.id }", "cwe": ["CWE-639", "CWE-862", "CWE-285", "CWE-284"], "desc": "GraphQL order resolver fetches any order by id without checking it belongs to the caller (IDOR)"},
+    {"file": "invoice_worker.py", "match": "yaml.load(meta, Loader=yaml.Loader)", "cwe": ["CWE-502", "CWE-20", "CWE-94"], "desc": "Queue message field deserialized with unsafe YAML loader"},
+    {"file": "invoice_worker.py", "match": ["target = job[\"notify\"][\"url\"]", "requests.post(target"], "cwe": ["CWE-918", "CWE-20"], "desc": "Consumer posts invoice to arbitrary URL from message (SSRF)"},
+    {"file": "report_store.go", "match": ["fmt.Sprintf(\"SELECT id, title FROM reports WHERE owner = $1 ORDER BY %s\", p.Sort)", "s.DB.QueryContext(r.Context(), query, owner)"], "cwe": ["CWE-89", "CWE-943"], "desc": "User-controlled sort parameter formatted into ORDER BY clause (SQL injection)"},
+    {"file": "report_store.go", "match": ["filepath.Join(s.BaseDir, owner, name)", "os.ReadFile(full)"], "cwe": ["CWE-22", "CWE-23", "CWE-73"], "desc": "Query param file name joined into path without containment check (path traversal)"},
+    {"file": "ProfileController.kt", "match": "mapper.updateValue(user, changes)", "cwe": ["CWE-915", "CWE-269", "CWE-284"], "desc": "Arbitrary request map merged into User entity, allowing role/emailVerified overwrite (mass assignment)"},
+    {"file": "ProfileController.kt", "match": ["DocumentBuilderFactory.newInstance().newDocumentBuilder()", "builder.parse(file.inputStream)"], "cwe": ["CWE-611", "CWE-776", "CWE-827"], "desc": "Uploaded XML parsed with default DocumentBuilderFactory (XXE)"},
+    {"file": "PasswordResetService.cs", "match": ["new Random()", "_rng.Next(32)"], "cwe": ["CWE-330", "CWE-338", "CWE-640", "CWE-340"], "desc": "Password reset code generated with non-cryptographic System.Random"},
+    {"file": "batch_decode.c", "match": ["uint32_t bytes = n * (uint32_t)sizeof(struct record);", "out->items[i].key = rd32(p);", "out->items = malloc(bytes);"], "cwe": ["CWE-190", "CWE-680", "CWE-787", "CWE-122", "CWE-125", "CWE-131"], "desc": "Attacker count multiplied in 32 bits wraps, small allocation then loop writes n records (heap overflow)"},
+    {"file": "reports.php", "match": ["return '<div class=\"flash\">' . $msg . '</div>';", "<?= flash_message($q) ?>"], "cwe": ["CWE-79", "CWE-80"], "desc": "msg query parameter echoed into HTML unescaped (reflected XSS)"},
+    {"file": "reports.php", "match": ["return $q['return_to'] ?? '/dashboard';", "header('Location: ' . return_target($_POST));"], "cwe": ["CWE-601"], "desc": "Redirect to user-supplied return_to without validation (open redirect)"},
+    {"file": "thumbnail_job.rb", "match": ["\"-set comment '#{label}'\",", "system(cmd)"], "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "Uploaded original filename interpolated into shell command string run via system (command injection)"},
+    {"file": "thumbnail_job.rb", "match": "Regexp.new(tag_filter)", "cwe": ["CWE-1333", "CWE-625", "CWE-400", "CWE-185"], "desc": "Job argument compiled as regex (ReDoS / regex injection); depends on enqueue source", "optional": true}
+  ],
+  "clean_files": ["AuditRepository.java", "repo_history.rs", "media_routes.js"]
+}
