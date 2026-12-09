@@ -33,6 +33,7 @@ Sonuçlar `results/score_<set>.md` ve `results/report_<set>.json|md` dosyaların
 | suite4 (zor) | fonksiyonlar arası akış, allowlist atlatma, işaretli uzunluk, realloc, ECB/IV, Kotlin | 14 | 23 |
 | suite5 (çok zor) | dosyalar arası SQLi, yanlış değişkeni temizleme, race, JWT kid, ReDoS, fonksiyonlar arası UAF | 12 | 14 |
 | suite6 | saklanmış SSRF, str.format enjeksiyonu, autoescape kapalı, negatif hash indeksi, C# XXE, Rails public_send | 11 | 14 |
+| suite7 | **kör yazıldı** (yazar tarayıcıyı ve diğer setleri görmedi): LDAP, XPath, prototype pollution, korumasız admin rotası, 32-bit boyut taşması, mass assignment, sabit-zamanlı olmayan karşılaştırma, Marshal.load, XXE | 13 | 15 |
 
 ## Dürüstlük notu
 

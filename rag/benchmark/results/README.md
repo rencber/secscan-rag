@@ -17,3 +17,5 @@ Var olan bir raporu yeniden puanlamak için (Ollama gerekmez):
 ```bash
 python benchmark/evaluate.py --suite suite4 --report benchmark/results/report_suite4_v9.json
 ```
+| `run_suite7_heldout.log`, `report_suite7_heldout.json` | suite7 ilk görüş (kör, hold-out): 8/15 |
+| `run_all_v11.log`, `run_suite7_v11.log`, `report_all_v11.json`, `score_all_v11.md` | **Son sürüm (v11)**, 7 set: 137/137 |

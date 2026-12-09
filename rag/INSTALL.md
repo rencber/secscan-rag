@@ -289,36 +289,39 @@ Sıfır gün tespiti neden çalışıyor: Bilgi tabanı CVE imzaları yerine **z
 
 ## Sıfır gün benchmark'ı (internetsiz)
 
-`benchmark/` klasöründe 6 test seti var: 77 kaynak dosya, 122 zorunlu açık, 19 temiz kontrol dosyası, 11 dil (C, C++, C#, Go, Java, JavaScript, Kotlin, PHP, Python, Ruby, Rust).
+`benchmark/` klasöründe 7 test seti var: 90 kaynak dosya, 137 zorunlu açık, 23 temiz kontrol dosyası, 12 dil (C, C++, C#, Go, Java, JavaScript, TypeScript, Kotlin, PHP, Python, Ruby, Rust).
 Açıkların hiçbiri gerçek bir CVE değil; hepsi bu proje için yazılmış, modelin eğitiminde görmüş olamayacağı kodlardır. Ayrıntı: `benchmark/README.md`.
 
 ```bash
-python benchmark/evaluate.py --suite suite6
+python benchmark/evaluate.py --suite suite7
 ```
 
 ```
-| ReportsController.cs | 20 | CWE-611 – XXE: resolver enabled | ✅ bulundu |
-| auth.go | 16 | CWE-347 – signing method not checked | ❌ kaçırıldı |
+| DirectoryService.java | 23 | CWE-90 – LDAP injection: uid request param formatted into search filter | ✅ bulundu |
+| DirectoryService.java | 34 | CWE-643 – XPath injection: X-Role header and resource param concatenated into XPath expression | ✅ bulundu |
 ...
-- **Recall (bulunan / zorunlu açık):** 5/14 = 36%
-- **Precision (doğru bulgu / tüm bulgular):** 62%
-- **Temiz dosyada yanlış alarm:** 3
+- **Recall (bulunan / zorunlu açık):** 15/15 = 100%
+- **Precision (doğru bulgu / tüm bulgular):** 94%
+- **Temiz dosyada yanlış alarm:** 0
+
+Kayıtlı bir raporu Ollama olmadan yeniden puanlamak için: `python benchmark/evaluate.py --suite suite7 --report benchmark/results/report_suite7_v11.json`
 ```
 
 **Sonuçlar** (M2, 8 GB RAM, `qwen2.5:3b`, tamamen internetsiz). Her set önce **hiç görülmeden** bir kez çalıştırıldı ("ilk görüş"), sonra eksikleri kapatmak için kullanıldı. Gerçek başarıyı gösteren sütun "ilk görüş"tür; "son sürüm" sütunu o setlere bakılarak geliştirildiği için iyimserdir.
 
-| Set | Zorunlu açık | İlk görüş (hold-out) | Son sürüm (ayarlanmış) |
+| Set | Zorunlu açık | İlk görüş (hold-out) | Son sürüm (v11) |
 |---|---|---|---|
-| suite1 | 20 | %45 | 20/20 (%100) |
-| suite2 | 26 | – (RECON kuralları bu sete bakılarak yazıldı) | 26/26 (%100) |
-| suite3 | 25 | %32 | 24/25 (%96) |
-| suite4 (zor) | 23 | %70 | 22/23 (%96) |
-| suite5 (çok zor) | 14 | %50 | 14/14 (%100) |
-| suite6 (çok zor) | 14 | %36 | 14/14 (%100) |
-| **Toplam** | **122** | | **120/122 (%98)** |
+| suite1 | 20 | %45 | 20/20 |
+| suite2 | 26 | – (RECON kuralları bu sete bakılarak yazıldı) | 26/26 |
+| suite3 | 25 | %32 | 25/25 |
+| suite4 (zor) | 23 | %70 | 23/23 |
+| suite5 (çok zor) | 14 | %50 | 14/14 |
+| suite6 (çok zor) | 14 | %36 | 14/14 |
+| suite7 (kör yazıldı) | 15 | %53 | 15/15 |
+| **Toplam** | **137** | | **137/137 (%100)** |
 
-Son sürümde: bulguların %96'sı doğru (precision), 19 temiz kontrol dosyasında toplam 2 yanlış alarm, 6 set bir arada yaklaşık 70 dakika (M2, 8 GB RAM).
-Kaçırılan 2 açık: `log_format.c` (strncat'e kalan alan yerine buffer boyutu verilmesi) ve `OrderReport.kt` (Kotlin `$` şablonuyla SQL).
+Son sürümde bulguların %97'si doğru (precision); 23 temiz kontrol dosyasında toplam 2 yanlış alarm var. 7 set bir arada yaklaşık 35 dakika sürer (M2, 8 GB RAM, şarjda).
+suite7, tarayıcının kodunu ve diğer setleri hiç görmeyen ayrı bir yazar tarafından "kör" yazıldı; ilk görüş sonucu (%53) tarayıcının gerçekten yeni koddaki başarısının en dürüst ölçüsüdür.
 
 **Dürüst değerlendirme.** Bilinen açık sınıflarının bilinen kalıplarında (SQLi, komut enjeksiyonu, path traversal, deserialization, XXE, SSRF, zayıf kripto) tarayıcı güvenilirdir. Daha önce hiç görmediği kalıplarda başarı %30–70 arasındadır.
 Kaçırılan açıkların neredeyse tamamı RECON'un hiç aday çıkarmadığı satırlardır: 3B model aday satırı doğru değerlendiriyor ama açık uçlu HUNT turunda yeni açık bulması nadirdir.

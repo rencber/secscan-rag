@@ -39,6 +39,13 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"\(\w+=(%s|\{\d*\}|\"\s*\+|\$\{|#\{)|ldap_search\s*\(|\bDirectorySearcher\b[^;]*Filter\s*=", "LDAP filter built from a string", "CWE-90"),
+    (r"\b\w*[xX][pP]ath\w*\.(evaluate|compile)\s*\(\s*(?![\"'])|\bselect(Nodes|SingleNode)\s*\(\s*(?![\"'])|\.xpath\s*\(\s*(?![\"'])|\[@\w+='\"\s*[+)]|\.append\(\s*\"'\]", "XPath expression built from a variable", "CWE-643"),
+    (r"\b\w+\[(key|k|prop|p|name|attr)\]\s*=\s*\w+\[\1\]|\b(merge|deepAssign|deepMerge|extend|assignDeep|setPath|setIn)\w*\s*\(\s*\w+(\.\w+)*\s*,\s*req\.(body|query)", "recursive merge / dynamic key assignment from user object (prototype pollution)", "CWE-1321"),
+    (r"\b(u?int(8|16|32)?_t|unsigned(\s+int)?|int|long)\s+\w+\s*=\s*[\w>.\-\[\]]+\s*\*\s*[\w>.\-\[\]]+", "size computed as a product in a fixed-width integer (can wrap)", "CWE-190"),
+    (r"\b(Try)?UpdateModel(Async)?\s*\(\s*\w+\s*\)|\bBeanUtils\.(copyProperties|populate)\s*\(|\.update\(\s*params\.permit!|\bObject\.assign\s*\(\s*\w+\s*,\s*req\.body", "model updated from all request fields (mass assignment)", "CWE-915"),
+    (r"(?i)\b\w*(key|token|secret|signature|sig|hmac|digest|mac)\w*\s*(==|===|!=|!==|\.Equals\s*\(|\.equals\s*\()\s*_?[\w.]*(key|token|secret|signature|sig|hmac|digest|mac|expected)\w*\b", "secret compared with a non-constant-time comparison", "CWE-208"),
+    (r"\bstrncat\s*\(\s*(\w+)\s*,[^;]*sizeof\s*\(?\s*\1\b", "strncat bounded by the WHOLE buffer size (must be the remaining space)", "CWE-787"),
     (r"\bPath\.Combine\s*\(|\bPhysicalFile\s*\(|\bFile\.(ReadAll\w+|Open\w*)\s*\(\s*[a-z]", "file path built from a variable (path traversal?)", "CWE-22"),
     (r"XmlResolver\s*=\s*new|DtdProcessing\s*=\s*DtdProcessing\.Parse|resolve_entities\s*=\s*True|no_network\s*=\s*False|setExpandEntityReferences\s*\(\s*true|XMLConstants\.ACCESS_EXTERNAL_DTD\s*,\s*\"all\"", "XML parser with external entities enabled (XXE)", "CWE-611"),
     (r"\bjwt\.(Parse|ParseWithClaims)\s*\(|jwt\.decode\s*\([^)]*verify\s*=\s*False|verify_signature[\"']?\s*:\s*False|algorithms\s*=\s*\[[^\]]*[\"']none[\"']", "JWT parsed without pinning the signing algorithm / verification", "CWE-347"),
@@ -115,6 +122,20 @@ SINK_RE = [(re.compile(p), why, cwe) for p, why, cwe in SINKS]
 def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
     """Cheap deterministic filter for C patterns that are safe by construction,
     so the small LLM is not asked about them (fewer false positives)."""
+    if cwe == "CWE-1321":
+        ctx = "\n".join(lines[max(0, n - 12):n + 2])
+        if re.search(r"__proto__|constructor|prototype|hasOwnProperty|hasOwn\(|Object\.create\(\s*null|new Map\(", ctx):
+            return True
+    if cwe == "CWE-208" and re.search(r"(==|===|!=|!==)\s*(null|nil|None|undefined|\"\"|''|0)\b", code) and \
+            not re.search(r"(==|===|!=|!==|Equals\(|equals\()\s*_?[\w.]*(key|token|secret|sig|hmac|digest|mac|expected)", code.split("&&")[-1].split("||")[-1], re.I):
+        return True
+    if cwe in ("CWE-89", "CWE-78", "CWE-88", "CWE-77"):
+        # every variable in the sink was allow-listed / regex-validated just before
+        ctx = "\n".join(lines[max(0, n - 10):n - 1])
+        vars_ = set(re.findall(r"\b([a-z_]\w*)\b", re.sub(r"[\"'`][^\"'`]*[\"'`]", "", code))) - {"const", "let", "var", "return", "text", "sql", "query", "new", "await", "err", "res", "req", "stdout", "execFile", "spawn", "exec", "if", "true", "false", "null"}
+        checked = {v for v in vars_ if re.search(rf"\.has\(\s*\w+\s*\)\s*\?\s*{v}\b|{v}\s*=\s*\w+\.has\(|\b{v}\s+(not\s+)?in\s+[A-Z_]+|/\^[^/]*\$/\.test\(\s*{v}\s*\)|fullmatch\([^)]*{v}\)|{v}\.matches\(\s*\"\^", ctx)}
+        if checked and all(v in checked for v in vars_):
+            return True
     if cwe == "CWE-129":
         m = re.search(r"\[\s*(\w+)\s*\(", code)
         if m and re.search(r"\b(unsigned(\s+(int|long|char))?|size_t|uint\d*_t)\s+\*?" + re.escape(m.group(1)) + r"\s*\(", "\n".join(lines)):
@@ -156,6 +177,11 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
     if cwe == "CWE-190":
         # calloc(n, size) checks n*size itself; "sizeof *p" is a dereference, not a multiplication
         stripped = re.sub(r"sizeof\s*\(?\s*\*?\s*[\w.>-]+\s*\)?", "S", code)
+        prod = re.match(r"\s*(?:u?int(?:8|16|32)?_t|unsigned(?:\s+int)?|int|long)\s+(\w+)\s*=\s*[^;]*\*", stripped)
+        if prod:
+            # a product stored in a fixed-width int is only dangerous if it later sizes an allocation / copy
+            v = prod.group(1)
+            return not re.search(rf"(malloc|realloc|alloca|new\s+\w+\[|memcpy|fread|read)\s*\([^;]*\b{v}\b", "\n".join(lines[n:n + 6]))
         if re.search(r"\bcalloc\s*\(\s*[\w.>-]+\s*,\s*S\s*\)", stripped) or not re.search(r"(malloc|calloc|realloc|alloca)\s*\([^)]*[*+]", stripped):
             return True
     if cwe == "CWE-434" and re.search(r"\.save\s*\(", code):
@@ -369,10 +395,13 @@ def logic_tools(lines: list[str]) -> list[dict]:
                     hits.append({"line": i + 1 + k, "hint": f"'{var}' may already be freed by {f}() (called on line {i}) and is used afterwards", "cwe": "CWE-416"})
                     break
     # routes: some sensitive routes carry an auth middleware, others with the same prefix do not
+    anyroute = re.compile(r"\.(?:get|post|put|delete|patch|Get|Post|Put|Delete|Patch)\s*\(\s*[\"'](/[^\"']*)[\"']\s*,\s*(\w+)\s*,")
+    guarded_any = any(re.search(r"(?i)auth|require|protect|guard|login|ensure|verify|session|user", m.group(2))
+                      for m in map(anyroute.search, lines) if m)
     route = re.compile(r"\.(?:Get|Post|Put|Delete|Patch|get|post|put|delete|patch|route|HandleFunc|Handle)\s*\(\s*[\"'](/(?:admin|internal|manage|api/admin)[^\"']*)[\"']")
     guarded = re.compile(r"(?i)auth|admin\w*\(|require|protect|guard|login_required|isAdmin|With\(|ensure|verify")
     rlines = [(i + 1, l) for i, l in enumerate(lines) if route.search(l)]
-    if any(guarded.search(l.split(route.search(l).group(1))[0] + l[route.search(l).end():]) for _, l in rlines):
+    if guarded_any or any(guarded.search(l.split(route.search(l).group(1))[0] + l[route.search(l).end():]) for _, l in rlines):
         for ln, l in rlines:
             m = route.search(l)
             if not guarded.search(l[:m.start()] + l[m.end():]):
@@ -526,7 +555,11 @@ def scan_file(path: Path, chunks, vectors, args) -> list[dict]:
     hits = recon(lines)
     if lang not in ("C", "C++", "Rust", "Objective-C", "unknown"):
         # strcpy/sprintf/memcpy rules describe C memory; in PHP/Python/JS the same names mean something else
-        hits = [h for h in hits if h["cwe"] not in ("CWE-787", "CWE-134", "CWE-416", "CWE-415")]
+        hits = [h for h in hits if h["cwe"] not in ("CWE-787", "CWE-134", "CWE-416", "CWE-415", "CWE-190")
+                or (h["cwe"] == "CWE-190" and not re.search(r"\b(int|long|unsigned)\s+\w+\s*=", lines[h["line"] - 1]))]
+    if lang not in ("JavaScript", "TypeScript"):
+        # prototype pollution only exists in JavaScript object models
+        hits = [h for h in hits if h["cwe"] != "CWE-1321"]
     sources = taint_sources(lines)
     src_txt = "\n".join(sources) or "(none found by the tool; reason from the code)"
     print(f"\n[RECON]   {path}  ({lang}, {len(lines)} satir, {len(hits)} riskli nokta, {len(sources)} girdi kaynagi)")
@@ -540,6 +573,11 @@ def scan_file(path: Path, chunks, vectors, args) -> list[dict]:
         fn = enclosing_function(lines, h["line"])
         calls = CALLERS.get(fn or "", [])[:4]
         call_txt = (f"\n\nFUNCTION {fn}() IS CALLED FROM OTHER FILES (its parameters may carry attacker input):\n" + "\n".join(calls)) if calls else ""
+        sus = lines[h["line"] - 1]
+        if lang in ("Kotlin", "PHP", "Groovy", "Scala", "Dart", "Perl", "Ruby", "JavaScript", "TypeScript", "Shell") and \
+                re.search(r"[\"`][^\"`]*(\$\{?[A-Za-z_]|#\{)", sus):
+            call_txt += (f"\n\nLANGUAGE NOTE: in {lang}, $name / ${{expr}} / #{{expr}} inside a double-quoted or backtick string "
+                         "is STRING INTERPOLATION (the value is pasted into the text), NOT a bind parameter.")
         user = (f"REFERENCE PATTERNS:\n{ref_txt}\n\nATTACKER INPUT SOURCES IN FILE:\n{src_txt}{call_txt}\n\n"
                 f"CODE ({lang}, {path.name}):\n{numbered(lines, a, b)}\n\n"
                 f"SUSPECT LINE {h['line']}: `{lines[h['line'] - 1].strip()}`  (static tool says: {h['hint']}, {h['cwe']})")
@@ -552,10 +590,21 @@ def scan_file(path: Path, chunks, vectors, args) -> list[dict]:
             vuln = unchecked or not truthy(r.get("safe_pattern"))
         else:
             vuln = unchecked or (truthy(r.get("vulnerable")) and not truthy(r.get("safe_pattern")))
+        if not vuln and h["cwe"] == "CWE-89":
+            # deterministic override: a non-constant variable pasted into SQL text is injectable
+            # whatever the small model thinks (constants are ALL_CAPS and are left alone)
+            m = re.search(r"(SELECT|INSERT|UPDATE|DELETE|WHERE)\b[^\n]*?(\$\{?|#\{|\{)([a-z_]\w*)", sus, re.I)
+            if m and not m.group(3).isupper() and not re.search(r"\?\s*$|%s|:\w+\b", sus.split(m.group(3))[0][-3:]):
+                vuln = True
+                r.setdefault("title", "SQL built by string interpolation")
         print(f"[CHECK]   satir {h['line']:>4} {h['cwe']:<9} RAG={refs[0]['heading'].split(':')[0]:<9} -> "
               f"{'DOGRULANAMADI' if unchecked else 'ZAFIYET' if vuln else 'guvenli'} ({time.time() - t:.0f} sn)")
         if vuln:
-            f = {"file": str(path), "line": h["line"], "cwe": r.get("cwe") or h["cwe"],
+            cwe = str(r.get("cwe") or h["cwe"])
+            if (cwe == "CWE-1321" and lang not in ("JavaScript", "TypeScript")) or \
+               (cwe in ("CWE-787", "CWE-134", "CWE-416", "CWE-415") and lang not in ("C", "C++", "Rust", "Objective-C", "unknown")):
+                cwe = h["cwe"]   # the model picked a class that cannot exist in this language
+            f = {"file": str(path), "line": h["line"], "cwe": cwe,
                  "title": (r.get("title") or h["hint"]) + (" (LLM dogrulayamadi - elle kontrol edin)" if unchecked else ""),
                  "severity": "medium" if unchecked else r.get("severity", "high"),
                  "evidence": r.get("reasoning", ""), "fix": r.get("fix", ""), "stage": "check"}

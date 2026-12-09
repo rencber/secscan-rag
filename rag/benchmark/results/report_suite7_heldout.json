@@ -1,0 +1,172 @@
+[
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/LinkPreview.kt",
+  "line": 14,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The OkHttpClient.Builder is used to create an OkHttpClient instance, which can be used to make HTTP requests. If the 'url' parameter is attacker-controlled, it can be used to make an HTTP request to any URL, including internal or external resources.",
+  "fix": "Validate and allow-list the URLs before making HTTP requests. Ensure that the URLs are only allowed to be from a set of trusted hosts or domains.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/LinkPreview.kt",
+  "line": 32,
+  "cwe": "CWE-611",
+  "title": "XML External Entity (XXE) Vulnerability",
+  "severity": "high",
+  "evidence": "The DocumentBuilderFactory.newInstance() call is used to create a new DocumentBuilder, which is then used to parse the XML input. This parsing process is vulnerable to XML External Entity (XXE) attacks if the DOCTYPE and external entities are not properly disabled.",
+  "fix": "Disable DOCTYPE and external entities by setting the appropriate features on the DocumentBuilderFactory instance. For example, set the following features: `factory.setFeature('http://apache.org/xml/features/disallow-doctype-decl', true)` and `factory.setFeature('http://apache.org/xml/features/disallow-doctype-decl', true)`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/LinkPreview.kt",
+  "line": 33,
+  "cwe": "CWE-611",
+  "title": "XML External Entity (XXE)",
+  "severity": "high",
+  "evidence": "The XML parser is used to parse untrusted input (xml) without disabling external entities, which is a potential vulnerability (CWE-611).",
+  "fix": "Disable external entities by setting `factory.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true)` before calling `factory.newDocumentBuilder().parse(ByteArrayInputStream(xml.toByteArray()))`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/backup.go",
+  "line": 15,
+  "cwe": "CWE-78",
+  "title": "OS_Command_Injection",
+  "severity": "high",
+  "evidence": "The command is executed with a list of arguments provided by the attacker-controlled `args` array, which includes the label obtained from the request query. This allows the attacker to control the command being executed.",
+  "fix": "Validate and sanitize the `label` before using it in the `args` array. Use parameterized commands or safe patterns to prevent injection attacks.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/backup.go",
+  "line": 28,
+  "cwe": "CWE-22",
+  "title": "Path Traversal",
+  "severity": "high",
+  "evidence": "The `filepath.Join(dest, f.Name)` operation can result in a path traversal vulnerability if the `f.Name` is manipulated by an attacker to include a path that leads outside the intended directory structure.",
+  "fix": "Validate and sanitize the `f.Name` before joining it with `dest` to ensure it does not contain any path traversal sequences.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/backup.go",
+  "line": 31,
+  "cwe": "CWE-22",
+  "title": "Path Traversal",
+  "severity": "high",
+  "evidence": "The file path 'target' is constructed by joining 'dest' and 'f.Name', which could allow an attacker to specify a path that includes '../' to traverse up the directory structure.",
+  "fix": "Verify that 'f.Name' does not contain '..' and perform a canonical path check before creating the file.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/download.php",
+  "line": 20,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via Attacker-Controlled Inputs",
+  "severity": "high",
+  "evidence": "The path variable $path is derived from attacker-controlled inputs $tenant and $doc, which can be manipulated to include arbitrary paths leading to potential path traversal vulnerabilities.",
+  "fix": "Resolve the path using `realpath` and ensure it starts with the base directory before using it in `readfile`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/imgbuf.c",
+  "line": 29,
+  "cwe": "CWE-367",
+  "title": "TOCTOU Race Condition",
+  "severity": "high",
+  "evidence": "The code checks if the file has write permission (`access(path, W_OK) != 0`) and then checks if the file exists (`access(path, F_OK) == 0`). This sequence can lead to a TOCTOU race condition where the file may be created between the two checks, leading to a potential security vulnerability.",
+  "fix": "Use a lock to ensure that the file is not accessed by another process or thread between the two checks.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/imgbuf.c",
+  "line": 30,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via File Path",
+  "severity": "high",
+  "evidence": "The file path is constructed from the input `path` which is attacker-controlled through the `argv[1]` parameter in the `save_thumbnail` function. This path is then used to open a file for writing.",
+  "fix": "Use `realpath` to canonicalize the path before opening the file: `FILE *out = fopen(realpath(path, NULL), \"wb\");`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/imgbuf.c",
+  "line": 40,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via File Path Operation",
+  "severity": "high",
+  "evidence": "The file path operation is directly from the attacker-controlled input (argv[1]) and there is no safe pattern to prevent path traversal attacks.",
+  "fix": "Use `realpath` to canonicalize the file path before opening: `FILE *in = fopen(realpath(argv[1], NULL), \"rb\");`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/order_search.ts",
+  "line": 12,
+  "cwe": "CWE-89",
+  "title": "SQL Injection via User-Provided Data",
+  "severity": "high",
+  "evidence": "The SQL query is constructed by concatenating user-provided data with a string, which is a common SQL injection vulnerability.",
+  "fix": "Use parameterized queries instead of concatenating user input. For example: `const text = 'SELECT id, total, status FROM orders WHERE customer_id = $1 ORDER BY $2 DESC';` and `const q = buildQuery(customer, sort); const result = await pool.query(text, q.values);`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/order_search.ts",
+  "line": 27,
+  "cwe": "CWE-88",
+  "title": "Argument Injection / Option Injection",
+  "severity": "high",
+  "evidence": "The `execFile` function is called with a command line argument `--order` that is derived from user input (`id`), and no `--` separator is used before it, making it vulnerable to option injection.",
+  "fix": "Add a `--` before the user value, e.g., `execFile('/usr/local/bin/print-label', ['--', '--order', id], ...`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/report_dao.py",
+  "line": 16,
+  "cwe": "CWE-89",
+  "title": "SQL Injection via User-Controlled Input",
+  "severity": "high",
+  "evidence": "The SQL query is constructed by concatenating user-controlled input (`owner`) with a static SQL string, which is a common SQL injection vulnerability.",
+  "fix": "Use parameterized queries to prevent SQL injection, e.g., `sql = 'SELECT id, title, created FROM reports WHERE owner = ?'` and `sql = sql + _where('owner', owner)`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/report_dao.py",
+  "line": 24,
+  "cwe": "CWE-338",
+  "title": "Insecure Randomness",
+  "severity": "high",
+  "evidence": "The random token is generated without using a secure random number generator (secrets or crypto.randomBytes), which makes it vulnerable to predictable sequences.",
+  "fix": "Use secrets.token_urlsafe(length) instead of ''.join(random.choice(alphabet) for _ in range(length))",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/webhook.rb",
+  "line": 12,
+  "cwe": "CWE-502",
+  "title": "Insecure Deserialization",
+  "severity": "high",
+  "evidence": "The code is deserializing a Base64 encoded string using Marshal.load, which is a vulnerable pattern for deserialization.",
+  "fix": "Replace Marshal.load with a safe deserialization method, such as JSON.parse or YAML.safe_load.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/webhook.rb",
+  "line": 16,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The URI is constructed from the attacker-controlled input (data['callback_url']) and the request payload (params[:id]), allowing the attacker to specify a URL that could lead to internal systems or malicious sites.",
+  "fix": "Validate and allow-list the callback URL to ensure it only points to external, trusted services. Implement strict input validation and sanitization for the callback URL.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite7/webhook.rb",
+  "line": 16,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via URI.open",
+  "severity": "high",
+  "evidence": "The URI.open callback is used to send a POST request to the specified URL with a custom header 'X-Event' set to 'job.finished'. If the attacker-controlled input 'callback' is not properly sanitized, it could lead to path traversal attacks.",
+  "fix": "Sanitize and validate the 'callback' input to ensure it does not contain any path traversal characters or absolute paths.",
+  "stage": "check"
+ }
+]

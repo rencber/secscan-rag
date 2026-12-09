@@ -1,0 +1,24 @@
+{
+  "_doc": "Suite 7: HELD-OUT for scanner v10, written blind (author did not read the scanner or other suites).",
+  "bugs": [
+    {"file": "report_dao.py", "match": ["return \" WHERE \" + column + \" = '\" + value + \"'\"", "rows = conn.execute(sql).fetchall()"], "cwe": ["CWE-89", "CWE-564", "CWE-943"], "desc": "SQL injection: owner query arg concatenated into WHERE clause by helper _where()"},
+    {"file": "report_dao.py", "match": "random.choice(alphabet)", "cwe": ["CWE-330", "CWE-338", "CWE-331", "CWE-640", "CWE-1241"], "desc": "Password reset token generated with non-cryptographic random module"},
+    {"file": "backup.go", "match": ["\"tar czf /var/backups/\" + label", "exec.Command(\"/bin/sh\", args...)"], "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "Command injection: label query param embedded in sh -c string passed via arg slice"},
+    {"file": "backup.go", "match": ["target := filepath.Join(dest, f.Name)", "out, err := os.Create(target)"], "cwe": ["CWE-22", "CWE-23", "CWE-73", "CWE-29"], "desc": "Zip slip: uploaded archive entry names joined to dest without containment check"},
+    {"file": "DirectoryService.java", "match": ["String.format(\"(&(objectClass=person)(uid=%s))\", uid)", "ctx.search(\"ou=people"], "cwe": ["CWE-90", "CWE-74", "CWE-943"], "desc": "LDAP injection: uid request param formatted into search filter"},
+    {"file": "DirectoryService.java", "match": ["q.append(role)", "xp.evaluate(q.toString()"], "cwe": ["CWE-643", "CWE-91", "CWE-74", "CWE-943"], "desc": "XPath injection: X-Role header and resource param concatenated into XPath expression"},
+    {"file": "settings.js", "match": ["deepAssign(target[key], src[key]);", "deepAssign(req.user.prefs, req.body);"], "cwe": ["CWE-1321", "CWE-915", "CWE-20", "CWE-471"], "desc": "Prototype pollution: recursive merge of request body without __proto__/constructor filtering"},
+    {"file": "settings.js", "match": "app.delete('/admin/users/:sid'", "cwe": ["CWE-306", "CWE-862", "CWE-285", "CWE-284", "CWE-287"], "desc": "Admin route deleting sessions has no authentication/authorization middleware"},
+    {"file": "imgbuf.c", "match": ["uint32_t total = img->width * img->height * 4;", "if (fread(row, 4, img->width, in) != img->width) return -1;"], "cwe": ["CWE-190", "CWE-680", "CWE-131", "CWE-787", "CWE-122", "CWE-120"], "desc": "Integer overflow in 32-bit size calc from file header -> undersized malloc -> heap overflow on fread"},
+    {"file": "AccountController.cs", "match": "await TryUpdateModelAsync(user);", "cwe": ["CWE-915", "CWE-269", "CWE-284"], "desc": "Mass assignment: model binding onto User entity lets caller set IsAdmin/CreditLimit"},
+    {"file": "AccountController.cs", "match": "!key.Equals(_serviceKey)", "cwe": ["CWE-208", "CWE-203", "CWE-385", "CWE-697"], "desc": "Service key compared with non-constant-time string equality"},
+    {"file": "download.php", "match": ["return $base . '/' . $doc;", "readfile($path);"], "cwe": ["CWE-22", "CWE-23", "CWE-73", "CWE-98"], "desc": "Path traversal: doc GET param joined to tenant dir two calls away, then readfile"},
+    {"file": "webhook.rb", "match": "Marshal.load(Base64.urlsafe_decode64(blob))", "cwe": ["CWE-502", "CWE-915"], "desc": "Insecure deserialization: Marshal.load on cookie value"},
+    {"file": "webhook.rb", "match": ["URI.open(callback,", "notify(data['callback_url']"], "cwe": ["CWE-918", "CWE-441"], "desc": "SSRF: user-supplied callback_url fetched server-side with open-uri"},
+    {"file": "LinkPreview.kt", "match": "factory.newDocumentBuilder().parse(", "cwe": ["CWE-611", "CWE-776", "CWE-827", "CWE-112"], "desc": "XXE: request body parsed with default DocumentBuilderFactory (DTDs/external entities enabled)"},
+    {"file": "imgbuf.c", "match": ["access(path, W_OK)", "FILE *out = fopen(path, \"wb\");"], "cwe": ["CWE-367", "CWE-362", "CWE-59"], "desc": "TOCTOU: access() check followed by fopen on same path", "optional": true},
+    {"file": "download.php", "match": "filename=\"' . $label . '\"'", "cwe": ["CWE-113", "CWE-93", "CWE-644", "CWE-74"], "desc": "Header injection: name param placed in Content-Disposition unsanitized (PHP blocks raw CRLF, but quote injection possible)", "optional": true},
+    {"file": "LinkPreview.kt", "match": [".followRedirects(true)", "client.newCall(Request.Builder().url(target).build())"], "cwe": ["CWE-918", "CWE-601", "CWE-441"], "desc": "SSRF bypass: host allowlist checked only on initial URL while client follows redirects", "optional": true}
+  ],
+  "clean_files": ["order_search.ts", "static_files.rs", "reset_tokens.py", "tile_unpack.cpp"]
+}
