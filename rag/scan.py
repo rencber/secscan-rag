@@ -39,6 +39,30 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"read_pickle\s*\(|joblib\.load\s*\(|dill\.loads?\s*\(|shelve\.open\s*\(|numpy\.load\s*\([^)]*allow_pickle\s*=\s*True|np\.load\s*\([^)]*allow_pickle\s*=\s*True|cloudpickle\.loads?", "pickle-based deserialization", "CWE-502"),
+    (r"\bf\"[^\"]*\b(SELECT|INSERT|UPDATE|DELETE|WHERE)\b[^\"]*\{|\bf'[^']*\b(SELECT|INSERT|UPDATE|DELETE|WHERE)\b[^']*\{", "SQL built with an f-string", "CWE-89"),
+    (r"(/|r?[\"'])[^\"'/\n]*\((?:[^()\n]|\\.)*[+*]\)[+*{]", "regex with nested quantifier (catastrophic backtracking)", "CWE-1333"),
+    (r"@RequestBody\s+(?!\w*(Dto|DTO|Request|Form|Command|Input|Payload)\b)[A-Z]\w*\s+\w+", "request body bound directly to a domain entity (mass assignment)", "CWE-915"),
+    (r"\b\w*(url|host|origin|domain|netloc)\w*\.(startswith|endswith|startsWith|endsWith)\s*\(|[\"'][\w.-]+\.(com|net|org|io|dev)[^\"']*[\"']\s+(not\s+)?in\s+\w*(url|host|netloc)|\b\w*(url|host)\w*\.(includes|indexOf|contains)\s*\(", "URL allowlist by prefix/substring (bypass: trusted.com.evil.io, user@evil, //evil)", "CWE-918"),
+    (r"(?i)\b(iv|nonce|salt)\s*=\s*b?[\"'][^\"']*[\"']|\b(iv|nonce)\s*=\s*b?[\"'][^\"']*[\"']\s*\*|AES\.new\s*\([^)]*,\s*[A-Z_]*IV\b|new\s+IvParameterSpec\s*\(\s*new\s+byte", "fixed IV / nonce / salt", "CWE-329"),
+    (r"\brandom\.(getrandbits|randrange|sample|shuffle|uniform|choices)\s*\(|\bmt_rand\s*\(|\brand\(\)|new\s+Random\s*\(", "non-cryptographic random", "CWE-338"),
+    (r"(SELECT|INSERT|UPDATE|DELETE)\b[^\"\n]*\$\{?[a-zA-Z_]", "SQL built with string interpolation ($var)", "CWE-89"),
+    (r"\bstrcmp\s*\(\s*\$_(GET|POST|REQUEST|COOKIE)|\b(strcmp|strcasecmp)\s*\([^)]*\)\s*==\s*0", "strcmp on request data (array input returns NULL == 0)", "CWE-697"),
+    (r"\bProcess\.Start\s*\(|%x\(|`[^`]*#\{", "process execution", "CWE-78"),
+    (r"BinaryFormatter|LosFormatter|NetDataContractSerializer|\.Deserialize\s*\(|Marshal\.load|YAML\.(unsafe_)?load\s*\(|ObjectInputStream|XMLDecoder|jsonpickle\.decode", "native deserialization", "CWE-502"),
+    (r"\bFileResponse\s*\(|send_from_directory|\.write_(bytes|text)\s*\(|createReadStream\s*\(|createWriteStream\s*\(|\breadfile\s*\(|file_get_contents\s*\(\s*[^'\"]|file_put_contents\s*\(|File\.(open|read|write|join)\s*\(|\bsend_file\b|unpack_archive\s*\(|[\w)\]]\s*/\s*[\"'][^\"']*[\"']\s*/\s*[a-z_][\w.]*", "file path from variable (path traversal?)", "CWE-22"),
+    (r"\bhttpx\.|urllib\.request|aiohttp|Net::HTTP|URI\.open|\bWebClient\b|HttpWebRequest|RestTemplate|\bgot\s*\(", "outbound request", "CWE-918"),
+    (r"(?i)header\s*\(\s*[\"']Location|\.header\s*\(\s*[\"']Location[\"']\s*,\s*[a-z_]|sendRedirect\s*\(|redirect_to\s+params", "redirect to variable target", "CWE-601"),
+    (r"template\.HTML\s*\(|\.html_safe\b|\braw\s*\(|Html\.Raw\s*\(|th:utext|\{\{\{", "escaping disabled", "CWE-79"),
+    (r"(?i)\b\w*(secret|passw|api_?key|token|_key|private_?key)\w*\s*[:=]\s*b?[\"'][A-Za-z0-9_\-+/=]{12,}[\"']", "hard-coded secret", "CWE-798"),
+    (r"(?i)\b(hashlib\.(md5|sha1|sha224|sha256|sha512)|md5|sha1|MessageDigest\.getInstance)\s*\([^)]*pass", "fast hash used for passwords", "CWE-916"),
+    (r"\bextract\s*\(\s*\$_(GET|POST|REQUEST|COOKIE)|\bparse_str\s*\(\s*[^,)]+\)", "request variables imported into scope", "CWE-621"),
+    (r"(?i)\b(md5|sha1|hash|crypt)\s*\([^)]*\)\s*==(?!=)|==\s*\$\w*(hash|token)\b", "loose == comparison of hashes (PHP type juggling)", "CWE-697"),
+    (r"\bsprintf\s*\(\s*[\"'](SELECT|INSERT|UPDATE|DELETE)\b", "SQL built with sprintf", "CWE-89"),
+    (r"\.(findOne|find|findOneAndUpdate|updateOne|deleteOne|count(Documents)?)\s*\(\s*\{[^}]*\breq\.(body|query|params)\.", "NoSQL query object from request (operator injection like {$ne:null})", "CWE-943"),
+    (r"\.(query\.get|get_or_404|findById|findByPk|find_by_id|find|objects\.get)\s*\(\s*(request\.(args|form|json|values)|req\.(params|query|body)|params\[)", "object fetched by client-supplied id (ownership check?)", "CWE-639"),
+    (r"\w+\[\s*\w+\[[^\]]+\]\s*\]\s*=(?!=)", "dynamic nested property assignment (prototype pollution via __proto__?)", "CWE-1321"),
+    (r"\bget_unchecked(_mut)?\s*\(|\bunsafe\s*\{[^}]*(from_raw_parts|offset|add)\s*\(", "unchecked access in unsafe block", "CWE-125"),
     (r"\b(strcpy|strcat|sprintf|vsprintf|gets)\s*\(", "unbounded copy into buffer", "CWE-787"),
     (r"\bscanf\s*\(\s*\"[^\"]*%s", "scanf %s without width", "CWE-787"),
     (r"(?<![.\w])(memcpy|memmove|strncpy|read|recv)\s*\(", "memory copy / read with length", "CWE-787"),
@@ -48,17 +72,23 @@ SINKS = [
     (r"\b(access|stat)\s*\(", "check before use (TOCTOU)", "CWE-367"),
     (r"\b(system|popen|execl|execlp|execvp|shell_exec|passthru|proc_open)\s*\(", "shell command execution", "CWE-78"),
     (r"\bos\.(system|popen)\s*\(|shell\s*=\s*True|child_process|\bexecSync\s*\(|\bexec\s*\(\s*['\"`]", "shell command execution", "CWE-78"),
-    (r"Runtime\.getRuntime\(\)\.exec", "shell command execution", "CWE-78"),
-    (r"\b(eval|exec|compile)\s*\(|new\s+Function\s*\(|vm\.run", "dynamic code evaluation", "CWE-94"),
-    (r"render_template_string|Template\s*\(", "template built at runtime", "CWE-1336"),
-    (r"(SELECT|INSERT|UPDATE|DELETE)\b[^\n]*(\+|%\s|\{|\$\{|\.\s*\$|f\")", "SQL built from strings", "CWE-89"),
+    (r"Runtime\.getRuntime\(\)\.exec|exec\.Command\s*\(|ProcessBuilder\s*\(", "process execution", "CWE-78"),
+    (r"\b(execFile|spawn|execFileSync|spawnSync)\s*\(|subprocess\.(run|call|Popen|check_output|check_call)\s*\(\s*\[", "process started with an argument list (option / argument injection?)", "CWE-88"),
+    (r"\b(include|require)(_once)?\b[^;]*\$", "dynamic file include", "CWE-98"),
+    (r"\becho\b[^;]*\.\s*\$|\bprint\b[^;]*\.\s*\$|getWriter\(\)\.(print|println|write)\s*\([^;]*\+|\.(send|write)\s*\(\s*[\"'`]<[^;]*(\+|\$\{)", "HTML built from strings", "CWE-79"),
+    (r"new\s+RegExp\s*\(|re\.compile\s*\(\s*(request|req|user|q\b)|Pattern\.compile\s*\(\s*\w", "regex built at runtime (ReDoS / regex injection?)", "CWE-1333"),
+    (r"jwt\.decode\s*\(|algorithms\s*=\s*\[\s*[a-z_]+\[|verify_signature|alg[\"']?\s*[:=]\s*[\"']none", "JWT verification", "CWE-347"),
+    (r"(?<![.\w])(eval|exec|compile)\s*\(|\b(instance_eval|class_eval|module_eval)\b|new\s+Function\s*\(|vm\.run", "dynamic code evaluation", "CWE-94"),
+    (r"render_template_string|Template\s*\(|\.from_string\s*\(|\bnew\s+Function\s*\(|\b(ejs|pug|handlebars|Handlebars|nunjucks)\.(render|compile)\s*\(\s*[^'\"]", "template built at runtime (user text becomes template code?)", "CWE-1336"),
+    (r"\btempfile\.mktemp\s*\(|\b(mktemp|tmpnam|tempnam)\s*\(|File\.createTempFile\s*\(|open\s*\(\s*[\"']/tmp/[^\"']*[\"']\s*,\s*[\"']w", "predictable / racy temporary file", "CWE-377"),
+    (r"(SELECT|INSERT|UPDATE|DELETE|ORDER BY)\b[^\n]*([\"']\s*\+\s*[\w(]|[\w)]\s*\+\s*[\"']|[\"']\s*%\s*[\w(]|\$\{|[\"']\s*\.\s*\$|\.format\(|%s[^\n]*sprintf|sprintf\s*\()|\bf[\"'][^\"']*(SELECT|INSERT|UPDATE|DELETE)\b[^\"']*\{", "SQL built from strings", "CWE-89"),
     (r"\.(execute|query|raw|executeQuery|exec)\s*\(\s*(f[\"']|[\"'][^\"']*[\"']\s*(\+|%)|`)", "query built from strings", "CWE-89"),
     (r"innerHTML|outerHTML|document\.write|dangerouslySetInnerHTML|v-html|\|\s*safe\b|Markup\(", "raw HTML sink", "CWE-79"),
-    (r"\b(open|send_file|sendFile|readFile|readFileSync|fopen|File)\s*\(", "file path operation", "CWE-22"),
+    (r"\b(open|send_file|sendFile|readFile|readFileSync|fopen|File|FileInputStream)\s*\(|os\.(Open|OpenFile|ReadFile|Create|Remove)\s*\(|ioutil\.ReadFile|http\.ServeFile|filepath\.Join\s*\(", "file path operation", "CWE-22"),
     (r"extractall\s*\(|ZipEntry|getName\(\)", "archive extraction", "CWE-22"),
-    (r"requests\.(get|post)|urlopen\s*\(|\bfetch\s*\(|axios\.|http\.get\(", "outbound request", "CWE-918"),
+    (r"requests\.(get|post)|urlopen\s*\(|\bfetch\s*\(|axios\.|http\.get\(|http\.(Get|Post)\s*\(|HttpClient|curl_exec", "outbound request", "CWE-918"),
     (r"pickle\.loads?|yaml\.load\s*\((?![^)]*SafeLoader)|unserialize\s*\(|readObject\s*\(|marshal\.loads|torch\.load", "native deserialization", "CWE-502"),
-    (r"resolve_entities\s*=\s*True|LIBXML_NOENT|DocumentBuilderFactory|xml\.dom\.minidom|xml\.sax", "XML parser", "CWE-611"),
+    (r"resolve_entities\s*=\s*True|LIBXML_NOENT|\.newDocumentBuilder\(\)\.parse|builder\.parse\s*\(|DocumentBuilderFactory\.newInstance|SAXParserFactory|xml\.dom\.minidom|xml\.sax", "XML parser", "CWE-611"),
     (r"(?i)(password|passwd|secret|api_?key|token)\s*[:=]\s*[\"'][^\"']{4,}[\"']", "hard-coded secret", "CWE-798"),
     (r"\bhashlib\.(md5|sha1)\b|\bMD5\b|\bDES\b|MODE_ECB|RC4", "weak crypto", "CWE-327"),
     (r"\brandom\.(randint|random|choice)|Math\.random|\brand\s*\(\)|java\.util\.Random", "non-cryptographic random", "CWE-338"),
@@ -76,6 +106,61 @@ SINK_RE = [(re.compile(p), why, cwe) for p, why, cwe in SINKS]
 def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
     """Cheap deterministic filter for C patterns that are safe by construction,
     so the small LLM is not asked about them (fewer false positives)."""
+    if cwe == "CWE-78" and re.search(r"exec\.Command|execFile|spawn|ProcessBuilder|Process\.Start|subprocess\.", code):
+        # every argument is a string literal: nothing from the user reaches the process
+        m = re.search(r"\(\s*(.*)\)", code)
+        rest = re.sub(r"[\"'`][^\"'`]*[\"'`]|\b(exec\.Command|Output|CombinedOutput|Run|arrayOf|List\.of)\b|shell\s*=\s*False", "", m.group(1)) if m else "x"
+        if not re.search(r"[A-Za-z_]", rest):
+            return True
+    if cwe == "CWE-787":
+        # memcpy(dst, src, n) with n = strnlen(src, K) and dst[M], K < M
+        m = re.search(r"\bmemcpy\s*\(\s*(\w+)\s*,[^,]+,\s*(\w+)\s*\)", code)
+        if m:
+            prev = "\n".join(lines[max(0, n - 13):n - 1])
+            lim = re.search(rf"\b{m.group(2)}\s*=\s*strnlen\s*\([^,]+,\s*(\d+)\s*\)", prev)
+            dec = re.search(rf"\b{m.group(1)}\s*\[\s*(\d+)\s*\]", prev)
+            if lim and dec and int(lim.group(1)) < int(dec.group(1)):
+                return True
+    if cwe == "CWE-601":
+        if re.search(r"redirect\s*\(\s*[\"'][^\"']*[\"']\s*\)", code):
+            return True
+        if re.search(r"\.origin\s*[!=]==?|\.host(name)?\s*[!=]==?|url_has_allowed_host_and_scheme|is_safe_url", "\n".join(lines[max(0, n - 4):n])):
+            return True
+    if cwe == "CWE-787":
+        m = re.search(r"\bmemcpy\s*\(\s*(\w+)\s*,[^,]+,\s*(\w+)\s*\)", code)
+        if m:
+            prev = "\n".join(lines[max(0, n - 13):n - 1])
+            chk = re.search(rf"if\s*\([^)]*\b{m.group(2)}\s*>\s*(\d+)[^)]*\)\s*\n?\s*return", prev)
+            dec = re.search(rf"\b{m.group(1)}\s*\[\s*(\d+)\s*\]", prev)
+            if chk and dec and int(chk.group(1)) <= int(dec.group(1)):
+                return True
+    if cwe == "CWE-190":
+        # calloc(n, size) checks n*size itself; "sizeof *p" is a dereference, not a multiplication
+        stripped = re.sub(r"sizeof\s*\(?\s*\*?\s*[\w.>-]+\s*\)?", "S", code)
+        if re.search(r"\bcalloc\s*\(\s*[\w.>-]+\s*,\s*S\s*\)", stripped) or not re.search(r"(malloc|calloc|realloc|alloca)\s*\([^)]*[*+]", stripped):
+            return True
+    if cwe == "CWE-434" and re.search(r"\.save\s*\(", code):
+        # .save() is only an upload sink when a file object is involved
+        if not re.search(r"(?i)files?\b|upload|multipart|\bblob\b", "\n".join(lines[max(0, n - 6):n])):
+            return True
+    if cwe == "CWE-601":
+        prev = "\n".join(lines[max(0, n - 4):n - 1])
+        if re.search(r"startsWith\(\s*[\"']//|startswith\(\s*[\"']//|\[1\]\s*(===?|!==?)\s*[\"']/", prev):
+            return True
+    if cwe == "CWE-787":
+        # memcpy(dst, src, <expr of N>) where dst = calloc(N, ...)/malloc(N*...) and N was bounded by an if-return
+        m = re.search(r"\bmemcpy\s*\(\s*(\w+)\s*,[^,]+,\s*([^;]+)\)\s*;", code)
+        if m:
+            prev = "\n".join(lines[max(0, n - 13):n - 1])
+            for v in set(re.findall(r"\b([a-z_]\w*)\b", m.group(2))) - {"sizeof", "size_t", "uint32_t", "int"}:
+                alloc = re.search(rf"\b{m.group(1)}\s*=\s*(calloc\s*\(\s*{v}\b|malloc\s*\([^;]*\b{v}\b)", prev)
+                bound = re.search(rf"if\s*\([^\n]*\b{v}\s*>", prev)
+                if alloc and bound:
+                    return True
+    if cwe == "CWE-943":
+        # every request value is cast to a primitive -> operator objects like {$ne:null} are impossible
+        refs = re.findall(r"(\w*\(?)\s*req\.(?:body|query|params)\.\w+", code)
+        return bool(refs) and all(r.rstrip("(") in ("String", "Number", "parseInt", "parseFloat", "Boolean") and r.endswith("(") for r in refs)
     if cwe == "CWE-787":
         # strcpy(dst, "literal") / strcat(dst, "literal")
         if re.search(r"\b(strcpy|strcat)\s*\(\s*[^,]+,\s*\"[^\"]*\"\s*\)", code):
@@ -86,13 +171,28 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
             args = [a.strip() for a in m.group(2).split(",")]
             dst = args[1] if m.group(1) in ("recv", "read") else args[0]
             size = args[2] if len(args) > 2 else ""
-            if dst and re.fullmatch(rf"sizeof\s*\(?\s*\*?{re.escape(dst.lstrip('&'))}\s*\)?", size):
+            if dst and re.fullmatch(rf"sizeof\s*\(?\s*\*?{re.escape(dst.lstrip('&'))}\s*\)?(\s*-\s*1)?", size):
                 return True
+            # memcpy(dst, src, n) where dst = malloc(n...) and n was range-checked just before
+            if m.group(1) in ("memcpy", "memmove") and dst and re.fullmatch(r"\w+", size):
+                prev = lines[max(0, n - 13):n - 1]
+                alloc = any(re.search(rf"\b{re.escape(dst)}\s*=\s*\(?[\w\s*]*\)?\s*(malloc|calloc)\s*\([^;]*\b{size}\b", l) for l in prev)
+                checked = any(re.search(rf"\bif\b.*\b{size}\s*(>|>=)", l) for l in prev)
+                if alloc and checked:
+                    return True
+    if cwe == "CWE-88":
+        # "--" ends option parsing; an argument list made only of literals cannot inject options
+        if re.search(r"[\"']--[\"']", code) or not re.search(r"\[[^\]]*\b[a-zA-Z_][\w.\[\]'\"]*\s*[,\]]", re.sub(r"[\"'][^\"']*[\"']", "''", code)):
+            return True
     if cwe == "CWE-22":
+        # every path argument is a string literal: open("/etc/app/key.pem")
+        m = re.search(r"\b(open|fopen|File|readFile|readFileSync|os\.Open)\s*\(\s*([\"'][^\"']*[\"'])\s*[,)]", code)
+        if m and not re.search(r"[\"']\s*(\+|\.|%)", code[m.end(2) - 1:m.end(2) + 3]):
+            return True
         # sanitizer recognised in the 10 lines before the sink: canonicalise + base-dir check
-        ctx = "\n".join(lines[max(0, n - 11):n])
-        if re.search(r"realpath|\.resolve\(\)|getCanonicalPath|path\.resolve", ctx) and \
-           re.search(r"is_relative_to|startswith|startsWith|commonpath|relative_to", ctx):
+        ctx = "\n".join(lines[max(0, n - 11):n + 3])
+        if re.search(r"realpath|\.resolve\(\)|getCanonicalPath|path\.resolve|filepath\.(Clean|Abs)|normpath|path\.normalize", ctx) and \
+           re.search(r"is_relative_to|startswith|startsWith|HasPrefix|commonpath|relative_to", ctx):
             return True
     if cwe == "CWE-416":
         m = re.search(r"\bfree\s*\(\s*([\w.>-]+)\s*\)", code)
@@ -109,10 +209,161 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
     return False
 
 
-def recon(lines: list[str]) -> list[dict]:
+IMPORT_RE = re.compile(r"^\s*(import\b|from\s+\S+\s+import\b|#include\b|using\b|package\b|const\s+\{?[\w\s,]+\}?\s*=\s*require\(|(var|let)\s+\w+\s*=\s*require\()")
+
+
+NUM_FROM_CLIENT = re.compile(
+    r"\b(\w+)(?:\s*,\s*_)?\s*(?::=|=)\s*(?:float|int|Decimal|parseInt|parseFloat|Number|intval|floatval|Integer\.parseInt|Double\.parseDouble"
+    r"|strconv\.(?:Atoi|ParseFloat|ParseInt))\s*\(\s*[^)]*(request|req\.|\$_(GET|POST|REQUEST)|getParameter|FormValue|Query\(\))")
+LEN_SUB = re.compile(r"=\s*\(?\s*([\w.>-]*(?:len|size|length|count|total)\w*)\s*-\s*\w+")
+
+
+def logic_tools(lines: list[str]) -> list[dict]:
+    """Multi-line checks for logic bugs that single-line regex cannot see."""
     hits = []
     for n, line in enumerate(lines, 1):
-        code = line.split("//")[0] if not line.lstrip().startswith("#!") else ""
+        # number from the client that is never checked against a lower bound (negative / zero values)
+        m = NUM_FROM_CLIENT.search(line)
+        if m and not re.search(r"(?i)(^|_)(id|uid|pk|key|page|port)$|Id$", m.group(1)):
+            var = re.escape(m.group(1))
+            money = re.search(r"(?i)amount|price|qty|quantity|total|discount|balance|credit|fee|cost|points|value", m.group(1))
+            rest = lines[n:n + 40]
+            lower = re.compile(rf"\b{var}\s*(<=?|>=?)\s*0\b|\b\d+\s*(<=?|>=?)\s*{var}\b|\b0\s*(<=?|>=?)\s*{var}\b|\b{var}\s*<\s*1\b|min\(|max\(|abs\(")
+            if not any(lower.search(l) for l in rest):
+                use = next((n + 1 + i for i, l in enumerate(rest) if re.search(rf"\bif\b.*\b{var}\b", l)), n)
+                sized = re.compile(rf"range\(\s*{var}|\[[^\]]*\b{var}\b|\*\s*{var}\b|\b{var}\s*\*|alloc|bytearray\(\s*{var}|repeat\(\s*{var}|Array\(\s*{var}|make\([^)]*\b{var}\b|new\s+\w+\[\s*{var}|Buffer\.alloc\w*\(\s*{var}")
+                if not money and not any(sized.search(l) for l in rest):
+                    continue
+                hits.append({"line": use, "hint": f"client number '{m.group(1)}' has no lower-bound check (negative / zero value?)",
+                             "cwe": "CWE-840" if money else "CWE-1284"})
+        # length minus constant without a prior comparison of that length -> unsigned underflow
+        m = LEN_SUB.search(line)
+        if m and not line.lstrip().startswith(("if", "while", "for")):
+            var = re.escape(m.group(1))
+            before = lines[max(0, n - 12):n - 1]
+            if not any(re.search(rf"{var}\s*[<>]|[<>]=?\s*{var}", l) for l in before):
+                hits.append({"line": n, "hint": f"'{m.group(1)}' minus a constant without checking it is large enough (integer underflow?)", "cwe": "CWE-191"})
+        # index/length decoded from raw bytes and used without a bounds check
+        m = re.search(r"\b(\w+)\s*=\s*[^;=]*\b\w+\[\s*\d+\s*\][^;]*(<<|\|)", line) or \
+            re.search(r"\blet\s+(\w+)\s*=\s*u(16|32|64)::from_(be|le)_bytes", line)
+        if m:
+            var = re.escape(m.group(1))
+            rest = lines[n:n + 15]
+            checked = any(re.search(rf"\b{var}\s*(<|>|<=|>=)|(<|>|<=|>=)\s*{var}\b|\.get\(\s*{var}|min\(", l) for l in rest)
+            use = next((n + 1 + i for i, l in enumerate(rest) if re.search(rf"\[[^\]]*\b{var}\b[^\]]*\]|\(\s*[^)]*\b{var}\b[^)]*\)\s*}}?\s*;?$", l)
+                        and not re.search(rf"\b{var}\s*(<|>)", l)), None)
+            if use and not checked:
+                hits.append({"line": use, "hint": f"'{m.group(1)}' decoded from input bytes, used as index/length without bounds check", "cwe": "CWE-125"})
+        # loop bound with <= writing arr[i]: one element too many
+        m = re.search(r"for\s*\([^;]*;\s*(\w+)\s*<=\s*([\w>.-]+)\s*;", line)
+        if m:
+            nxt = " ".join(lines[n:n + 2])
+            if re.search(rf"\w\[\s*{m.group(1)}\s*\]\s*=(?!=)", line + nxt):
+                hits.append({"line": n, "hint": f"loop runs while {m.group(1)} <= {m.group(2)}: writes one element past the end?", "cwe": "CWE-193"})
+        # accumulating snprintf return value: it is the would-be length, not what was written
+        m = re.search(r"\b(\w+)\s*\+=\s*snprintf\s*\(\s*\w+\s*\+\s*\1\s*,\s*[^,]*-\s*\1", line)
+        if m and not any(re.search(rf"\b{m.group(1)}\s*(>=?|<)", l) for l in lines[n:n + 3]):
+            hits.append({"line": n, "hint": f"'{m.group(1)} += snprintf(...)' can pass the buffer size; the next size argument wraps (overflow)", "cwe": "CWE-787"})
+        # plain (signed) char used as an array index: bytes >= 0x80 give a negative index
+        m = re.search(r"^\s*char\s+(\w+)\s*=", line)
+        if m:
+            for i, l in enumerate(lines[n:n + 6]):
+                if re.search(rf"\w\[\s*{m.group(1)}\s*\]", l):
+                    hits.append({"line": n + 1 + i, "hint": f"signed char '{m.group(1)}' used as array index (negative for bytes >= 0x80)", "cwe": "CWE-125"})
+                    break
+        # list walk that frees the current node, then reads node->next in the loop header
+        m = re.search(r"for\s*\([^;]*;\s*(\w+)\s*;\s*\1\s*=\s*\1\s*->\s*next\s*\)", line)
+        if m:
+            var = re.escape(m.group(1))
+            for i, l in enumerate(lines[n:n + 12]):
+                if l.strip().startswith("}") and not l.startswith(line[:len(line) - len(line.lstrip())] + " "):
+                    break
+                if re.search(rf"\b(free|\w*(drop|remove|destroy|delete|release|close)\w*)\s*\(\s*{var}\s*\)", l):
+                    hits.append({"line": n + 1 + i, "hint": f"'{m.group(1)}' may be freed inside the loop, then '{m.group(1)}->next' is read (use after free)", "cwe": "CWE-416"})
+                    break
+    # sibling handlers: one checks ownership, another fetches by id and modifies without a check
+    owner_chk = re.compile(r"(?i)owner\w*\s*(!=|==|!==|===)|(!=|==|!==|===)\s*\w*\.?owner|abort\(\s*403|status\(\s*403|Forbidden|PermissionDenied|authorize|can\?|policy")
+    fetch = re.compile(r"get_or_404|\.query\.get\(|findById|findByPk|objects\.get\(|\.find\(|Find\(|First\(")
+    mutate = re.compile(r"\.(save|delete|destroy|update|remove)\s*\(|session\.(delete|commit)|\.\w+\s*=\s*(request|req)\.")
+    blocks, cur = [], None
+    for i, l in enumerate(lines, 1):
+        if re.match(r"\s*(@\w[\w.]*\.(route|get|post|put|patch|delete)|@(Get|Post|Put|Patch|Delete)Mapping|(app|router)\.(get|post|put|patch|delete)\s*\()", l):
+            cur = [i, []]
+            blocks.append(cur)
+        if cur:
+            cur[1].append(l)
+    if any(owner_chk.search("\n".join(b)) for _, b in blocks):
+        for start, body in blocks:
+            text = "\n".join(body[:25])
+            if fetch.search(text) and mutate.search(text) and not owner_chk.search(text):
+                ln = start + next((k for k, l in enumerate(body) if mutate.search(l)), 0)
+                hits.append({"line": ln, "hint": "handler fetches an object by id and modifies it without the ownership check sibling handlers do", "cwe": "CWE-862"})
+    # check-then-act on shared state without a lock (race / double spend)
+    for i, l in enumerate(lines, 1):
+        m = re.search(r"\bif\b[^\n]*?\b([\w.\[\]\"']+\.(?:[Bb]alance|[Ss]tock|[Qq]uantity|[Cc]redits?|[Cc]ount|[Rr]emaining|[Aa]vailable))\s*(<|<=|>=|>)", l)
+        if not m:
+            continue
+        field = re.escape(m.group(1))
+        body = lines[i:i + 8]
+        act = next((i + 1 + k for k, x in enumerate(body) if re.search(rf"{field}\s*(-=|\+=|=\s*{field}\s*[-+])", x)), None)
+        func = "\n".join(lines[max(0, i - 15):i + 8])
+        if act and not re.search(r"Lock\(\)|\block\b|synchronized|with\s+\w*lock|Mutex|atomic|FOR UPDATE|select_for_update|transaction|BEGIN", func):
+            hits.append({"line": act, "hint": f"check-then-update of {m.group(1)} without a lock/transaction (race: double spend)", "cwe": "CWE-362"})
+    # cross-function use after free: f(x) frees its argument, caller keeps using x
+    freeing, params = set(), {}
+    fn_re = re.compile(r"^[\w\s\*]*?\b(\w+)\s*\(([^)]*)\)\s*\{?\s*$")
+    cur_fn = None
+    for l in lines:
+        m = fn_re.match(l)
+        if m and not l.startswith((" ", "\t")) and m.group(1) not in ("if", "for", "while", "switch", "return"):
+            cur_fn = m.group(1)
+            params[cur_fn] = [a.split()[-1].lstrip("*") for a in m.group(2).split(",") if a.strip() and a.strip() != "void"]
+            continue
+        if cur_fn and params.get(cur_fn):
+            fm = re.search(r"\bfree\s*\(\s*(\w+)\s*\)", l)
+            if fm and fm.group(1) == params[cur_fn][0]:
+                freeing.add(cur_fn)
+    for _ in range(2):   # functions that call a freeing function on their first argument also free it
+        cur_fn = None
+        for l in lines:
+            m = fn_re.match(l)
+            if m and not l.startswith((" ", "\t")):
+                cur_fn = m.group(1)
+                continue
+            if cur_fn and params.get(cur_fn):
+                for f in list(freeing):
+                    if re.search(rf"\b{f}\s*\(\s*{params[cur_fn][0]}\s*[,)]", l):
+                        freeing.add(cur_fn)
+    for i, l in enumerate(lines, 1):
+        for f in freeing:
+            m = re.search(rf"\b{f}\s*\(\s*(\w+)\s*[,)]", l)
+            if not m or fn_re.match(l):
+                continue
+            var = m.group(1)
+            for k, later in enumerate(lines[i:i + 8]):
+                if re.search(rf"\b{var}\s*=(?!=)", later) or later.strip().startswith("}"):
+                    break
+                if re.search(rf"\b{var}\s*->", later):
+                    hits.append({"line": i + 1 + k, "hint": f"'{var}' may already be freed by {f}() (called on line {i}) and is used afterwards", "cwe": "CWE-416"})
+                    break
+    # routes: some sensitive routes carry an auth middleware, others with the same prefix do not
+    route = re.compile(r"\.(?:Get|Post|Put|Delete|Patch|get|post|put|delete|patch|route|HandleFunc|Handle)\s*\(\s*[\"'](/(?:admin|internal|manage|api/admin)[^\"']*)[\"']")
+    guarded = re.compile(r"(?i)auth|admin\w*\(|require|protect|guard|login_required|isAdmin|With\(|ensure|verify")
+    rlines = [(i + 1, l) for i, l in enumerate(lines) if route.search(l)]
+    if any(guarded.search(l.split(route.search(l).group(1))[0] + l[route.search(l).end():]) for _, l in rlines):
+        for ln, l in rlines:
+            m = route.search(l)
+            if not guarded.search(l[:m.start()] + l[m.end():]):
+                hits.append({"line": ln, "hint": f"route {m.group(1)} has no auth middleware while sibling routes do", "cwe": "CWE-306"})
+    return hits
+
+
+def recon(lines: list[str]) -> list[dict]:
+    hits = logic_tools(lines)
+    for n, line in enumerate(lines, 1):
+        if IMPORT_RE.match(line):
+            continue
+        code = line.split("//")[0] if not line.lstrip().startswith(("#!", "#", "*", "/*")) else ""
         seen = set()
         for rx, why, cwe in SINK_RE:
             if cwe not in seen and rx.search(code) and not provably_safe(cwe, code, lines, n):
@@ -125,7 +376,10 @@ def recon(lines: list[str]) -> list[dict]:
 SOURCES = re.compile(
     r"request\.(args|form|json|data|files|values|cookies|headers|get_json)|req\.(query|body|params|cookies|headers)"
     r"|\$_(GET|POST|REQUEST|COOKIE|FILES|SERVER)|getParameter\(|sys\.argv|\bargv\[|input\(|\brecv\s*\(|\bread\s*\("
-    r"|fgets\s*\(|getenv\s*\(|os\.environ|stdin|socket|@app\.route|app\.(get|post|put|delete)\(|router\.")
+    r"|fgets\s*\(|getenv\s*\(|os\.environ|stdin|socket|@app\.(route|get|post|put|patch|delete)|app\.(get|post|put|patch|delete)\("
+    r"|router\.|getInputStream\(|getReader\(|getHeader\(|getCookies\(|getQueryString\(|@RequestParam|@RequestBody|@PathVariable"
+    r"|r\.URL\.Query\(|r\.FormValue\(|r\.PostFormValue\(|r\.Body|c\.(Query|Param|PostForm)\(|readObject\(|accept\(\)"
+    r"|\bfread\s*\(|\bpkt\b|\bpacket\b|request\.files|upload|Request\.(Body|Query|Form|Cookies)|\bparams\[|cookies\[|UploadFile")
 
 
 def taint_sources(lines: list[str]) -> list[str]:
@@ -133,8 +387,11 @@ def taint_sources(lines: list[str]) -> list[str]:
 
 
 def kb_for(cwe: str, query: str, chunks, vectors, k: int) -> list[dict]:
-    """RAG lookup: exact CWE section first, then nearest neighbours by embedding."""
-    exact = [c for c in chunks if cwe in c["cwe"]][:1]
+    """RAG lookup: the safe-vs-vulnerable checklist for this CWE first (concrete contrast is
+    what a small model needs to say "safe"), then the class description, then neighbours."""
+    matches = [c for c in chunks if cwe in c["cwe"]]
+    checklist = [c for c in matches if "safe vs vulnerable" in c["heading"].lower()][:1]
+    exact = checklist + [c for c in matches if c not in checklist][:1]
     near = [r for r in retrieve(query, chunks, vectors, k=k + 1) if r not in exact]
     return (exact + near)[:k]
 
@@ -151,23 +408,36 @@ Decide if the SUSPECT LINE is really exploitable.
 - free() is NOT a bug by itself. It is vulnerable only if the same pointer is used or freed again AFTER the free
   on some path shown in the code. If nothing uses it afterwards, vulnerable=false.
 - vulnerable = attacker_controlled AND NOT safe_pattern.
+- EXCEPTION: hard-coded secrets, weak/fast password hashing, broken crypto modes, fixed IVs, non-cryptographic random
+  for tokens/ids, insecure temp files and disabled TLS checks are vulnerabilities WITHOUT attacker input.
+  For these, vulnerable = NOT safe_pattern (safe_pattern only if it is clearly a test/dummy value or not security-relevant).
 Answer ONLY with JSON:
 {"reasoning": "<trace source -> sink in 1-2 sentences>", "attacker_controlled": true|false, "safe_pattern": true|false,
  "vulnerable": true|false, "cwe": "CWE-<id>", "title": "<short name>", "severity": "critical|high|medium|low",
  "fix": "<concrete fix>"}"""
 
 HUNT_SYS = """You are a senior application security auditor hunting zero-day vulnerabilities that static tools miss:
-missing authorization / IDOR, authentication bypass, business-logic flaws, prototype pollution, SSRF, race conditions,
-integer overflows, unchecked lengths. The lines in ALREADY_FOUND are known; do not repeat them.
+missing authorization / IDOR, authentication bypass (JWT algorithm or signature not enforced), business-logic flaws
+(negative or zero amounts, quantities or prices accepted; check-then-act without a transaction), option/argument injection
+(user value passed as a command-line argument that may start with "-"), prototype pollution, SSRF, race conditions,
+integer underflow/overflow in length arithmetic, unchecked lengths. The lines in ALREADY_FOUND are known; do not repeat them.
 Report only concrete bugs where you can name the line and the attacker input. Use the reference patterns.
 Answer ONLY with JSON: {"findings": [{"line": <int>, "cwe": "CWE-<id>", "title": "<short>",
  "severity": "critical|high|medium|low", "evidence": "<source -> sink>", "fix": "<fix>"}]}
 If nothing new, answer {"findings": []}."""
 
-VERIFY_SYS = """You are double-checking a security finding reported by another auditor. Confirm it if attacker-controlled data
-can reach the reported line and no safe pattern prevents it. Reject it if the line is safe, uses only constants, or the
-claim does not match the code.
-Answer ONLY with JSON: {"reasoning": "<one sentence>", "verdict": "confirmed" | "rejected"}"""
+VERIFY_SYS = """You are a skeptical reviewer double-checking a finding from a junior auditor who often reports false positives.
+First argue the SAFE side, then the VULNERABLE side, then decide.
+Facts: Java DocumentBuilderFactory / SAXParserFactory resolve external entities BY DEFAULT (vulnerable unless
+disallow-doctype-decl is set). Python pickle/yaml.load(Loader=yaml.Loader)/torch.load execute code. jwt.decode in Node
+does not verify signatures. PHP include with a user variable is file inclusion.
+Typical false positives to reject: bounded copies (snprintf with the buffer size, strncpy/memcpy limited by sizeof or a
+checked length), parameterized SQL (? or %s placeholders passed separately), constant strings or file paths, argument
+lists without a shell whose values cannot start with "-", data that is never attacker controlled, a CWE that does not
+match the code on that line.
+Answer ONLY with JSON:
+{"why_safe": "<best argument that it is safe>", "why_vulnerable": "<best argument that it is exploitable, naming the
+attacker input>", "attacker_input": "<the concrete source, or none>", "verdict": "confirmed" | "rejected"}"""
 
 
 def numbered(lines: list[str], start: int, end: int) -> str:
@@ -190,12 +460,51 @@ def truthy(v) -> bool:
 
 
 # ----------------------------------------------------------------- agent loop per file
+CALLERS: dict[str, list[str]] = {}   # function name -> call sites in OTHER files (filled by main)
+DEF_RE = re.compile(r"^\s*(?:async\s+)?def\s+(\w+)|^\s*(?:export\s+)?(?:async\s+)?function\s+(\w+)|^func\s+(?:\([^)]*\)\s*)?(\w+)|^\s*(?:public|private|protected|static|\s)*[\w<>\[\]]+\s+(\w+)\s*\([^;]*\)\s*\{")
+
+
+def build_callers(files: list[Path]) -> None:
+    """Project-wide pass: where is each function called from, and with what?
+    Lets the per-line check see taint that enters in another file."""
+    defs, texts = {}, {}
+    for f in files:
+        try:
+            texts[f] = f.read_text(encoding="utf-8", errors="replace").splitlines()
+        except OSError:
+            continue
+        for l in texts[f]:
+            m = DEF_RE.match(l)
+            name = m and next((g for g in m.groups() if g), None)
+            if name and len(name) > 3 and name not in ("main", "init", "__init__"):
+                defs.setdefault(name, set()).add(f)
+    for name, owners in defs.items():
+        rx = re.compile(rf"\b{re.escape(name)}\s*\(")
+        for f, ls in texts.items():
+            if f in owners:
+                continue
+            for i, l in enumerate(ls, 1):
+                if rx.search(l) and not DEF_RE.match(l) and not IMPORT_RE.match(l):
+                    CALLERS.setdefault(name, []).append(f"{f.name}:{i}: {l.strip()[:120]}")
+
+
+def enclosing_function(lines: list[str], n: int) -> str | None:
+    for l in reversed(lines[:n]):
+        m = DEF_RE.match(l)
+        if m:
+            return next((g for g in m.groups() if g), None)
+    return None
+
+
 def scan_file(path: Path, chunks, vectors, args) -> list[dict]:
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
     if not lines:
         return []
     lang = LANG.get(path.suffix.lower(), "unknown")
     hits = recon(lines)
+    if lang not in ("C", "C++", "Rust", "Objective-C", "unknown"):
+        # strcpy/sprintf/memcpy rules describe C memory; in PHP/Python/JS the same names mean something else
+        hits = [h for h in hits if h["cwe"] not in ("CWE-787", "CWE-134", "CWE-416", "CWE-415")]
     sources = taint_sources(lines)
     src_txt = "\n".join(sources) or "(none found by the tool; reason from the code)"
     print(f"\n[RECON]   {path}  ({lang}, {len(lines)} satir, {len(hits)} riskli nokta, {len(sources)} girdi kaynagi)")
@@ -206,20 +515,29 @@ def scan_file(path: Path, chunks, vectors, args) -> list[dict]:
         a, b = max(1, h["line"] - 15), min(len(lines), h["line"] + 6)
         refs = kb_for(h["cwe"], f"{h['hint']} {lang}\n{lines[h['line'] - 1].strip()}", chunks, vectors, k=2)
         ref_txt = "\n\n".join(r["text"][:1500] for r in refs)
-        user = (f"REFERENCE PATTERNS:\n{ref_txt}\n\nATTACKER INPUT SOURCES IN FILE:\n{src_txt}\n\n"
+        fn = enclosing_function(lines, h["line"])
+        calls = CALLERS.get(fn or "", [])[:4]
+        call_txt = (f"\n\nFUNCTION {fn}() IS CALLED FROM OTHER FILES (its parameters may carry attacker input):\n" + "\n".join(calls)) if calls else ""
+        user = (f"REFERENCE PATTERNS:\n{ref_txt}\n\nATTACKER INPUT SOURCES IN FILE:\n{src_txt}{call_txt}\n\n"
                 f"CODE ({lang}, {path.name}):\n{numbered(lines, a, b)}\n\n"
                 f"SUSPECT LINE {h['line']}: `{lines[h['line'] - 1].strip()}`  (static tool says: {h['hint']}, {h['cwe']})")
         t = time.time()
-        r = parse_json(chat(CHECK_SYS, user))
-        vuln = truthy(r.get("vulnerable")) and not truthy(r.get("safe_pattern"))
+        raw = chat(CHECK_SYS, user)
+        r = parse_json(raw)
+        unchecked = not raw.strip()   # model never answered: keep the candidate, do not call it safe
+        if h["cwe"] in NO_INPUT_CWES | {"CWE-329", "CWE-321"}:
+            # no attacker input is needed for these: only an explicit safe pattern clears the recon hit
+            vuln = unchecked or not truthy(r.get("safe_pattern"))
+        else:
+            vuln = unchecked or (truthy(r.get("vulnerable")) and not truthy(r.get("safe_pattern")))
         print(f"[CHECK]   satir {h['line']:>4} {h['cwe']:<9} RAG={refs[0]['heading'].split(':')[0]:<9} -> "
-              f"{'ZAFIYET' if vuln else 'guvenli'} ({time.time() - t:.0f} sn)")
+              f"{'DOGRULANAMADI' if unchecked else 'ZAFIYET' if vuln else 'guvenli'} ({time.time() - t:.0f} sn)")
         if vuln:
             f = {"file": str(path), "line": h["line"], "cwe": r.get("cwe") or h["cwe"],
-                 "title": r.get("title") or h["hint"], "severity": r.get("severity", "high"),
+                 "title": (r.get("title") or h["hint"]) + (" (LLM dogrulayamadi - elle kontrol edin)" if unchecked else ""),
+                 "severity": "medium" if unchecked else r.get("severity", "high"),
                  "evidence": r.get("reasoning", ""), "fix": r.get("fix", ""), "stage": "check"}
-            if args.no_verify or verify(f, lines, lang, chunks, vectors):
-                findings.append(f)
+            findings.append(f)   # recon sink + focused CHECK: precise enough, see benchmark/README
 
     # --- step 4: open-ended hunt for what regex cannot see (logic / authz / zero-day)
     if not args.fast:
@@ -250,14 +568,22 @@ def scan_file(path: Path, chunks, vectors, args) -> list[dict]:
     return sorted(findings, key=lambda f: f["line"])
 
 
+# weaknesses that are bugs without a specific attacker input on that line
+NO_INPUT_CWES = {"CWE-327", "CWE-328", "CWE-916", "CWE-338", "CWE-330", "CWE-798", "CWE-259", "CWE-295", "CWE-489",
+                 "CWE-209", "CWE-532", "CWE-377", "CWE-379", "CWE-208"}
+
+
 def verify(f: dict, lines: list[str], lang: str, chunks, vectors) -> bool:
     a, b = max(1, f["line"] - 12), min(len(lines), f["line"] + 8)
     refs = kb_for(str(f.get("cwe", "")).upper(), f"{f.get('title', '')} {f.get('evidence', '')}", chunks, vectors, k=1)
     user = (f"REFERENCE:\n{refs[0]['text'][:1200]}\n\nFINDING: {f.get('cwe')} {f.get('title')} at line {f['line']}\n"
             f"CLAIM: {f.get('evidence')}\n\nCODE ({lang}):\n{numbered(lines, a, b)}")
     v = parse_json(chat(VERIFY_SYS, user))
-    ok = str(v.get("verdict", "")).lower().startswith("confirm")
-    print(f"[VERIFY]  satir {f['line']:>4} {f.get('cwe')}: {'ONAYLANDI' if ok else 'reddedildi'} - {v.get('reasoning', '')[:90]}")
+    src = str(v.get("attacker_input", "")).strip().lower()
+    needs_input = str(f.get("cwe", "")).upper() not in NO_INPUT_CWES
+    ok = str(v.get("verdict", "")).lower().startswith("confirm") and (not needs_input or src not in ("", "none", "n/a", "null"))
+    reason = v.get("why_vulnerable" if ok else "why_safe", "")
+    print(f"[VERIFY]  satir {f['line']:>4} {f.get('cwe')}: {'ONAYLANDI' if ok else 'reddedildi'} - {str(reason)[:90]}")
     return ok
 
 
@@ -300,8 +626,12 @@ def main() -> None:
     print(f"[*] Model: {LLM_MODEL} | {len(files)} dosya | RAG: {len(chunks)} parca")
     t = time.time()
     findings = []
+    build_callers(files)
     for p in files:
-        findings += scan_file(p, chunks, vectors, args)
+        try:
+            findings += scan_file(p, chunks, vectors, args)
+        except Exception as e:  # one bad file or a dead Ollama call must not stop the whole scan
+            print(f"[!] {p} taranamadi: {type(e).__name__}: {e}")
     report = to_markdown(findings, files, time.time() - t)
     print("\n" + report)
     if args.out:

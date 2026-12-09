@@ -20,7 +20,8 @@
 - **Embedding:** `nomic-embed-text` (~274 MB)
 - **Ticari ürün ve internet kullanılmaz.** Bütün çağrılar `localhost:11434` üzerinden yerel Ollama'ya gider.
 - **Bağımlılık:** Python 3.9+ ve `numpy`. Vektör veritabanı yerine tek bir `.npy` dosyası kullanılır.
-- **Agentic akış:** recon (regex + girdi kaynağı araçları) → retrieve (RAG) → check (LLM, satır bazlı) → hunt (LLM, mantık/yetki açıkları) → verify (LLM ikinci tur) → report
+- **Agentic akış:** call graph (dosyalar arası çağrılar) → recon (regex + çok satırlı analiz araçları) → retrieve (RAG: güvenli/zafiyetli karşılaştırma + sınıf bilgisi) → check (LLM, satır bazlı) → hunt (LLM, mantık/yetki açıkları) → verify (hunt adayları için LLM ikinci tur) → report
+- **Benchmark:** 6 set, 77 dosya, 122 açık, 11 dil; hiç görülmemiş setlerde başarı %32–70, ayarlanmış setlerde %88–100 (ayrıntı ve dürüstlük notu: [rag/INSTALL.md](rag/INSTALL.md#sıfır-gün-benchmarkı-internetsiz))
 
 ## Teslim İçeriği
 
@@ -35,13 +36,15 @@ rag/
 ├── scan.py        ← agentic tarayıcı
 ├── knowledge/     ← RAG eğitim seti (zafiyet sınıfları, CWE bazlı)
 ├── index/         ← hazır embed edilmiş indeks
-└── samples/       ← test kodları ve beklenen çıktılar
+├── samples/       ← örnek kodlar ve beklenen çıktılar
+└── benchmark/     ← 6 sıfır gün test seti + cevap anahtarları + evaluate.py
 ```
 
 ## Hızlı Başlangıç
 
 ```bash
 ollama pull qwen2.5:3b && ollama pull nomic-embed-text
+OLLAMA_NO_CLOUD=1 ollama serve   # ayrı terminalde
 unzip rag.zip && cd rag
 pip install -r requirements.txt
 python build_index.py
@@ -58,6 +61,8 @@ Ayrıntılar, offline kurulum ve Open WebUI entegrasyonu için: **[rag/INSTALL.m
 | `01_memory_safety.md` | C/C++: buffer overflow, OOB read, integer overflow, off-by-one, UAF, double free, format string, NULL deref, TOCTOU, race |
 | `02_injection.md` | SQLi, OS command, eval, SSTI, XSS, path traversal / Zip Slip, SSRF, XXE, deserialization, LDAP/XPath, log/CRLF, ReDoS |
 | `03_auth_crypto_logic.md` | Hard-coded secret, IDOR / missing authz, JWT, zayıf kripto, zayıf random, TLS, CSRF, open redirect, mass assignment / prototype pollution, upload, bilgi sızıntısı, DoS, iş mantığı hataları |
+| `04_more_classes.md` | Argüman enjeksiyonu, PHP include, JWT algoritma karışıklığı, negatif değerler, NoSQL injection, kontrolsüz boyut/indeks, dil bazlı tehlikeli fonksiyon tablosu |
+| `05_safe_vs_vulnerable.md` | 23 sınıf için yan yana zafiyetli / güvenli örnekler, karar listeleri ve atlatılabilen sahte kontroller |
 
 Bilgi tabanı CVE imzalarını değil **zafiyet sınıflarını** öğretir. Bu sayede model daha önce görülmemiş kodlardaki yeni zafiyetleri de tanıyabilir.
 

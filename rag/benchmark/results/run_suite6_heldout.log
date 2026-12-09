@@ -1,0 +1,134 @@
+[*] Model: qwen2.5:3b | 11 dosya | RAG: 47 parca
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/ReportsController.cs  (C#, 24 satir, 0 riskli nokta, 1 girdi kaynagi)
+[HUNT]    satir 1-24: 1 yeni aday (6 sn)
+[VERIFY]  satir   21 CWE-915: reddedildi - The `doc.Load(Request.Body);` method in the provided C# code is using an `XmlUrlResolver` 
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/SafeReports.cs  (C#, 17 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-17: 0 yeni aday (2 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/auth.go  (Go, 25 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-25: 1 yeni aday (6 sn)
+[VERIFY]  satir   16 CWE-287: reddedildi - The code uses `jwt.Parse` with a custom token verification function that only checks for t
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/cache.c  (C, 31 satir, 1 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   27 CWE-787   RAG=CWE-787 / CWE-121 / CWE-122 -> ZAFIYET (6 sn)
+[HUNT]    satir 1-31: 1 yeni aday (7 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/git_api.js  (JavaScript, 28 satir, 1 riskli nokta, 7 girdi kaynagi)
+[CHECK]   satir   11 CWE-78    RAG=CWE-78    -> ZAFIYET (6 sn)
+[HUNT]    satir 1-28: 1 yeni aday (5 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/mailer.py  (Python, 9 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-9: 0 yeni aday (1 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/notify.py  (Python, 35 satir, 3 riskli nokta, 7 girdi kaynagi)
+[CHECK]   satir   20 CWE-639   RAG=CWE-862 / CWE-863 / CWE-639 -> ZAFIYET (5 sn)
+[CHECK]   satir   21 CWE-918   RAG=CWE-918   -> ZAFIYET (6 sn)
+[CHECK]   satir   32 CWE-22    RAG=CWE-22    -> ZAFIYET (6 sn)
+[HUNT]    satir 1-35: 1 yeni aday (5 sn)
+[VERIFY]  satir   14 CWE-918: reddedildi - The user.webhook_url is set to a value passed via the request.json['url'] which is control
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/orders_controller.rb  (Ruby, 16 satir, 1 riskli nokta, 3 girdi kaynagi)
+[CHECK]   satir   14 CWE-601   RAG=CWE-601   -> ZAFIYET (4 sn)
+[HUNT]    satir 1-16: 1 yeni aday (4 sn)
+[VERIFY]  satir    4 CWE-915: reddedildi - The code in question does not involve any mass assignment or prototype pollution. The `par
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/safe_hash.c  (C, 24 satir, 1 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   21 CWE-787   RAG=CWE-787 / CWE-121 / CWE-122 -> ZAFIYET (7 sn)
+[HUNT]    satir 1-24: 0 yeni aday (2 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/safe_mailer.py  (Python, 17 satir, 2 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   16 CWE-22    RAG=CWE-22    -> ZAFIYET (6 sn)
+[CHECK]   satir   17 CWE-22    RAG=CWE-22    -> ZAFIYET (5 sn)
+[HUNT]    satir 1-17: 0 yeni aday (3 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/safe_orders.rb  (Ruby, 15 satir, 0 riskli nokta, 3 girdi kaynagi)
+[HUNT]    satir 1-15: 1 yeni aday (5 sn)
+[VERIFY]  satir   10 CWE-918: reddedildi - The user_url parameter is not used in any way that could lead to an SSRF attack. The only 
+
+# SecScan RAG Raporu
+
+- Model: `qwen2.5:3b`  
+- Taranan dosya: 11  
+- Bulgu: **9**  
+- Sure: 137 sn
+
+## 1. [HIGH] CWE-787 - Out-of-bounds Write via memcpy
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/cache.c:27`
+- Kanit: The memcpy function is used to copy the value into the e->value buffer, which is a fixed-size array. The attacker-controlled input 'value' can be longer than the buffer size, leading to a potential out-of-bounds write.
+- Duzeltme: Use snprintf or strlcpy to ensure the value is copied correctly and does not exceed the buffer size.
+
+## 2. [HIGH] CWE-78 - OS_Command_Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/git_api.js:11`
+- Kanit: The code uses `execSync` with user-provided input, which is a known vulnerable pattern for OS command injection.
+- Duzeltme: Use `exec` instead of `execSync` and pass an argument list without a shell, e.g., `const out = exec(['git', '-C', '/srv/repos/' + req.params.name, 'log', '--oneline', '-n', '20'])`.
+
+## 3. [HIGH] CWE-639 - IDOR (Insecure Direct Object Reference)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/notify.py:20`
+- Kanit: The user ID is fetched from the request without any checks, allowing any user to retrieve any user's information (IDOR).
+- Duzeltme: Add checks to ensure the user ID belongs to the current user or a trusted role before querying the database.
+
+## 4. [HIGH] CWE-918 - Server-Side Request Forgery (SSRF)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/notify.py:21`
+- Kanit: The webhook URL is set from user input (request.json['url']) and is used in an outbound HTTP request to notify the user of the webhook event.
+- Duzeltme: Validate and allow-list the webhook URL before using it in the request. Ensure the URL does not contain any malicious components or external addresses.
+
+## 5. [HIGH] CWE-22 - Path Traversal via Tarfile Extraction
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/notify.py:32`
+- Kanit: The tarfile extraction path is set to '/srv/themes' which is an attacker-controlled input. If the attacker-controlled input is a path traversal attack, it could lead to unauthorized file system operations.
+- Duzeltme: Verify the tarfile extraction path against a whitelist or use a secure directory for tarfile extraction.
+
+## 6. [HIGH] CWE-601 - OpenRedirect
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/orders_controller.rb:14`
+- Kanit: The redirect target is set to `params[:back]` which is attacker-controlled input, and no safe pattern is applied.
+- Duzeltme: Validate and allow only safe relative paths for `params[:back]`
+
+## 7. [HIGH] CWE-787 - Out-of-bounds Write (Buffer Overflow)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/safe_hash.c:21`
+- Kanit: The memcpy function is used to copy `vlen` bytes from the `value` to the `e->value` array. Since `vlen` is derived from the attacker-controlled `value` length, it is possible for the attacker to control the number of bytes copied, leading to a buffer overflow if `vlen` is larger than the buffer size of `e->value`.
+- Duzeltme: Ensure that `vlen` is checked against the size of `e->value` before calling memcpy, e.g., `memcpy(e->value, value, MIN(vlen, sizeof(e->value) - 1));`
+
+## 8. [HIGH] CWE-22 - Path Traversal via Tarfile.open()
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/safe_mailer.py:16`
+- Kanit: The tarfile.open() function uses the 'fileobj' parameter to open a tar archive. If 'fileobj' is attacker-controlled, the tarfile could be extracted from an attacker-specified path, leading to a Path Traversal vulnerability (CWE-22).
+- Duzeltme: Use os.path.realpath() on the 'fileobj' to resolve the real path and ensure it starts with the expected base directory.
+
+## 9. [HIGH] CWE-22 - Path_Traversal
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite6/safe_mailer.py:17`
+- Kanit: The tarfile.extractall function is used with a filter parameter, which can lead to path traversal if the filter parameter is manipulated by an attacker.
+- Duzeltme: Use os.path.realpath on the THEMES path to ensure it starts with the base directory and verify the filter parameter is safe.
+
+[+] Rapor: /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/results/report_suite6.md
+# Sıfır Gün Benchmark Sonucu
+
+| Dosya | Satır | Beklenen | Durum |
+|---|---|---|---|
+| notify.py | 21 | CWE-918 – stored SSRF: webhook URL from user, fetched server-side later | ✅ bulundu |
+| notify.py | 27 | CWE-134 – str.format on user template: {user.password_hash} / {user.__class__...} leaks | ❌ kaçırıldı |
+| notify.py | 34 | CWE-22 – tar slip via extract() loop | ✅ bulundu |
+| mailer.py | 4 | CWE-79 – autoescape disabled for HTML mail with user-controlled names | ❌ kaçırıldı |
+| cache.c | 18 | CWE-129 – signed hash: negative % gives negative index | ✅ bulundu |
+| cache.c | 27 | CWE-787 – vlen not checked against 256 | ❌ kaçırıldı |
+| git_api.js | 11 | CWE-78 – command injection | ✅ bulundu |
+| git_api.js | 16 | CWE-916 – md5 password hash | ❌ kaçırıldı |
+| git_api.js | 24 | CWE-1004 – session cookie without httpOnly/secure; login never checks password | ➖ opsiyonel |
+| ReportsController.cs | 12 | CWE-22 – Path.Combine with absolute/.. name | ❌ kaçırıldı |
+| ReportsController.cs | 20 | CWE-611 – XXE: resolver enabled | ❌ kaçırıldı |
+| auth.go | 16 | CWE-347 – signing method not checked (alg confusion); key empty | ❌ kaçırıldı |
+| auth.go | 9 | CWE-321 – empty HMAC key | ➖ opsiyonel |
+| orders_controller.rb | 4 | CWE-89 – SQL injection via string interpolation in where | ❌ kaçırıldı |
+| orders_controller.rb | 9 | CWE-470 – unsafe reflection: attacker chooses method (destroy_all, delete_all...) | ❌ kaçırıldı |
+| orders_controller.rb | 14 | CWE-601 – open redirect | ✅ bulundu |
+
+## Eşleşmeyen bulgular
+| Dosya | Satır | CWE | Tür |
+|---|---|---|---|
+| notify.py | 20 | CWE-639 | yanlis CWE |
+| safe_hash.c | 21 | CWE-787 | yanlis alarm |
+| safe_mailer.py | 16 | CWE-22 | yanlis alarm |
+| safe_mailer.py | 17 | CWE-22 | yanlis alarm |
+
+- **Recall (bulunan / zorunlu açık):** 5/14 = 36%
+- **Precision (doğru bulgu / tüm bulgular):** 62%  (yanlış alarm: 3, doğru satır ama farklı CWE: 1)
+- **Temiz dosyada yanlış alarm:** 3

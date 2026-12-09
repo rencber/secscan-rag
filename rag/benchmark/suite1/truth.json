@@ -1,0 +1,37 @@
+{
+  "_doc": "Answer key. 'match' is a unique code fragment that locates the vulnerable line; a finding counts if it is within +-2 lines and its CWE is in 'cwe'. 'optional' bugs are debatable: finding them is not a false positive, missing them is not a miss.",
+  "bugs": [
+    {"file": "tlv_parser.c", "match": "uint16_t body = out->len - HDR_LEN;", "cwe": ["CWE-191", "CWE-190", "CWE-131", "CWE-787", "CWE-122", "CWE-125"], "desc": "length underflow when len < 4 -> tiny allocation"},
+    {"file": "tlv_parser.c", "match": "memcpy(out->data, buf + HDR_LEN, out->len);", "cwe": ["CWE-787", "CWE-122", "CWE-125", "CWE-120", "CWE-131", "CWE-190", "CWE-191"], "desc": "copies len bytes into len-4 buffer, len not checked against buf_len"},
+    {"file": "tlv_parser.c", "match": "memcpy(version, blk.data, blk.len);", "cwe": ["CWE-787", "CWE-121", "CWE-120", "CWE-193"], "desc": "attacker len copied into 16-byte stack buffer"},
+
+    {"file": "plugin_installer.py", "match": "tar.extractall(PLUGIN_ROOT)", "cwe": ["CWE-22", "CWE-23", "CWE-59"], "desc": "tar slip: ../ members escape plugin dir"},
+    {"file": "plugin_installer.py", "match": "subprocess.run([\"git\", \"clone\", repo, dest]", "cwe": ["CWE-88", "CWE-78", "CWE-22", "CWE-918"], "desc": "argument injection via --upload-pack / path traversal via name"},
+    {"file": "plugin_installer.py", "match": "with open(os.path.join(PLUGIN_ROOT, name, \"README.md\")) as f:", "cwe": ["CWE-22"], "optional": true, "desc": "Flask path converter blocks '/', limited traversal"},
+
+    {"file": "auth_service.py", "match": "return jwt.decode(token, PUBLIC_KEY, algorithms=[header[\"alg\"]])", "cwe": ["CWE-347", "CWE-327", "CWE-287", "CWE-345", "CWE-290", "CWE-20"], "desc": "algorithm taken from token header: RS256->HS256 confusion"},
+    {"file": "auth_service.py", "match": "code = str(random.randint(100000, 999999))", "cwe": ["CWE-338", "CWE-330", "CWE-331", "CWE-640"], "desc": "predictable password reset code"},
+    {"file": "auth_service.py", "match": "if saved == code:", "cwe": ["CWE-307", "CWE-208", "CWE-640", "CWE-613", "CWE-287"], "optional": true, "desc": "no expiry, no rate limit, non-constant-time compare"},
+
+    {"file": "wallet.py", "match": "if amount > balance:", "cwe": ["CWE-840", "CWE-841", "CWE-20", "CWE-1284", "CWE-682", "CWE-191"], "desc": "negative amount steals money from recipient"},
+    {"file": "wallet.py", "match": "cur.execute(\"UPDATE accounts SET balance = balance - ? WHERE id = ?\", (amount, user_id))", "cwe": ["CWE-362", "CWE-367", "CWE-840", "CWE-841"], "optional": true, "desc": "check-then-update race (double spend)"},
+    {"file": "wallet.py", "match": "ORDER BY \" + sort", "cwe": ["CWE-89"], "desc": "SQL injection in ORDER BY"},
+
+    {"file": "files.go", "match": "os.Open(filepath.Join(baseDir, name))", "cwe": ["CWE-22", "CWE-23", "CWE-73"], "desc": "path traversal"},
+    {"file": "files.go", "match": "exec.Command(\"sh\", \"-c\"", "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "command injection via format"},
+
+    {"file": "page.php", "match": "include __DIR__ . '/pages/' . $page . '.php';", "cwe": ["CWE-98", "CWE-22", "CWE-73", "CWE-94", "CWE-829"], "desc": "local file inclusion"},
+    {"file": "page.php", "match": "echo '<div class=\"comment\">' . $row['body'] . '</div>';", "cwe": ["CWE-79", "CWE-80"], "desc": "stored XSS"},
+    {"file": "page.php", "match": "$prefs = unserialize(base64_decode($_COOKIE['prefs']));", "cwe": ["CWE-502"], "desc": "PHP object injection"},
+
+    {"file": "InvoiceImport.java", "match": "Document doc = builder.parse(xml);", "cwe": ["CWE-611", "CWE-776", "CWE-827"], "desc": "XXE: external entities enabled"},
+    {"file": "InvoiceImport.java", "match": "resp.getWriter().println(\"<h1>Imported invoice for \" + customer + \"</h1>\");", "cwe": ["CWE-79", "CWE-80"], "desc": "reflected XSS from XML content"},
+    {"file": "InvoiceImport.java", "match": "MessageDigest.getInstance(\"MD5\")", "cwe": ["CWE-327", "CWE-328", "CWE-916", "CWE-759"], "desc": "MD5 password hashing"},
+
+    {"file": "webhook.js", "match": "const r = await fetch(target", "cwe": ["CWE-918"], "desc": "SSRF via callback url"},
+    {"file": "webhook.js", "match": "const re = new RegExp('^(' + q + ')+$');", "cwe": ["CWE-1333", "CWE-400", "CWE-730", "CWE-625"], "desc": "ReDoS / regex injection"},
+    {"file": "webhook.js", "match": "execFile('tar', ['czf', '/backups/out.tgz', req.body.path]", "cwe": ["CWE-88", "CWE-78", "CWE-22", "CWE-73"], "desc": "tar option injection (--checkpoint-action=exec=...)"},
+    {"file": "webhook.js", "match": "if (sig !== expected)", "cwe": ["CWE-208", "CWE-347"], "optional": true, "desc": "non-constant-time signature compare"}
+  ],
+  "clean_files": ["ring_buffer.c"]
+}

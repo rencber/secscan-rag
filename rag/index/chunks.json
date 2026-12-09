@@ -354,6 +354,308 @@
     "CWE-840"
    ],
    "text": "## CWE-841 / CWE-840: Business Logic Flaws\n\n**Examples:**\n```python\nif amount <= user.balance:            # negative amount increases balance\n    user.balance -= amount\nprice = request.form[\"price\"]         # price taken from client\ncoupon applied multiple times because usage is not recorded atomically\n```\nDetection: client-supplied prices, quantities, discounts or totals trusted by the server; missing checks for negative or zero values; multi-step workflows whose steps can be skipped; check-then-update without a transaction (race condition, double spend)."
+  },
+  {
+   "source": "04_more_classes.md",
+   "doc": "More Vulnerability Classes and Language Sinks",
+   "heading": "CWE-88: Argument Injection / Option Injection",
+   "cwe": [
+    "CWE-88"
+   ],
+   "text": "## CWE-88: Argument Injection / Option Injection\n\n**What it is:** The program avoids the shell (argument list, `execFile`, `exec.Command(name, args...)`), so classic `;` command injection does not work, but a user value is still passed as a command-line **argument**. If the value starts with `-`, the called tool parses it as an option. Many tools have options that execute commands or write files.\n\n**Vulnerable examples:**\n```python\nsubprocess.run([\"git\", \"clone\", repo_url, dest])        # repo_url = \"--upload-pack=touch /tmp/pwned\"\nsubprocess.run([\"curl\", user_url, \"-o\", out])           # user_url = \"-o/var/www/shell.php\"\n```\n```javascript\nexecFile('tar', ['czf', 'out.tgz', req.body.path]);     // path = \"--checkpoint-action=exec=sh evil.sh\"\nspawn('find', [dir, '-name', req.query.pattern]);\n```\n```go\nexec.Command(\"ssh\", host).Run()                          // host = \"-oProxyCommand=...\"\n```\n\n**Dangerous options:** git `--upload-pack`, `-c core.sshCommand=`; tar `--checkpoint-action=exec=`, `--to-command`; ssh `-oProxyCommand`; curl/wget `-o`, `-O`, `--config`; find `-exec`; zip `-TT`; rsync `-e`; sendmail `-X`.\n\n**Detection hints:** an argument list (no shell) that contains a variable derived from user input, and no `--` separator before it, and no check that the value does not start with `-`.\n\n**Fix:** put `--` before user values (`[\"git\", \"clone\", \"--\", url, dest]`), validate with an allow-list (e.g. URL must start with `https://`), reject values starting with `-`."
+  },
+  {
+   "source": "04_more_classes.md",
+   "doc": "More Vulnerability Classes and Language Sinks",
+   "heading": "CWE-98 / CWE-73: PHP File Inclusion (LFI / RFI)",
+   "cwe": [
+    "CWE-98",
+    "CWE-73"
+   ],
+   "text": "## CWE-98 / CWE-73: PHP File Inclusion (LFI / RFI)\n\n**Vulnerable examples:**\n```php\ninclude $_GET['page'] . '.php';                         // page=../../../../etc/passwd%00 or php://filter/...\nrequire_once(\"templates/\" . $_REQUEST['tpl']);\ninclude __DIR__ . '/pages/' . $page . '.php';           // $page from $_GET -> ../ traversal, php://filter, log poisoning\n```\n\n**Detection hints:** `include`, `include_once`, `require`, `require_once` whose path contains a variable that comes from `$_GET`, `$_POST`, `$_REQUEST`, `$_COOKIE`, or any user input. Prefix directories and suffixes like `.php` do not make it safe.\n\n**Fix:** map the user value to a fixed allow-list: `$pages = ['home' => 'home.php']; include $pages[$p] ?? 'home.php';`"
+  },
+  {
+   "source": "04_more_classes.md",
+   "doc": "More Vulnerability Classes and Language Sinks",
+   "heading": "CWE-347: JWT Algorithm Confusion and Unverified Tokens",
+   "cwe": [
+    "CWE-347"
+   ],
+   "text": "## CWE-347: JWT Algorithm Confusion and Unverified Tokens\n\n**Vulnerable examples:**\n```python\nheader = jwt.get_unverified_header(token)\njwt.decode(token, PUBLIC_KEY, algorithms=[header[\"alg\"]])   # attacker picks HS256, signs with the PUBLIC key as HMAC secret\njwt.decode(token, options={\"verify_signature\": False})\n```\n```javascript\nconst claims = jwt.decode(token);                           // decode() never checks the signature\njwt.verify(token, publicKey);                               // old libs: no algorithms list -> HS256/RS256 confusion\n```\n\n**Detection hints:** the allowed algorithm list is taken from the token itself; `decode` used where `verify` is needed; no `algorithms=[...]` pinning; `none` allowed; claims (role, sub) trusted from an unverified token.\n\n**Fix:** pin the algorithm server-side: `jwt.decode(token, key, algorithms=[\"RS256\"])`; use `jwt.verify` with `{ algorithms: ['RS256'] }`."
+  },
+  {
+   "source": "04_more_classes.md",
+   "doc": "More Vulnerability Classes and Language Sinks",
+   "heading": "CWE-79 in Server-Side Languages: HTML Built by String Concatenation",
+   "cwe": [
+    "CWE-79"
+   ],
+   "text": "## CWE-79 in Server-Side Languages: HTML Built by String Concatenation\n\n**Vulnerable examples:**\n```php\necho '<div>' . $row['body'] . '</div>';                  // stored XSS: body written by another user\necho \"Hello \" . $_GET['name'];\n```\n```java\nresp.getWriter().println(\"<h1>Hello \" + name + \"</h1>\");  // name from request or from parsed XML/JSON\n```\n```javascript\nres.send(`<p>${req.query.q}</p>`);\n```\n```go\nfmt.Fprintf(w, \"<p>%s</p>\", r.URL.Query().Get(\"q\"))       // text/template or fmt does not escape\n```\n\n**Detection hints:** HTML markup concatenated with a variable that comes from the request, a database row, a file, or a parsed document. Data from the database is attacker-controlled if users wrote it (stored XSS).\n\n**Fix:** `htmlspecialchars($x, ENT_QUOTES)`, OWASP Java Encoder, `html/template` in Go, auto-escaping templates."
+  },
+  {
+   "source": "04_more_classes.md",
+   "doc": "More Vulnerability Classes and Language Sinks",
+   "heading": "CWE-840: Business Logic: Negative and Boundary Values",
+   "cwe": [
+    "CWE-840"
+   ],
+   "text": "## CWE-840: Business Logic: Negative and Boundary Values\n\n**Vulnerable examples:**\n```python\namount = float(request.json[\"amount\"])\nif amount > balance:                    # amount = -500 passes and moves money the wrong way\n    return error\ndebit(sender, amount); credit(receiver, amount)\n\nqty = int(request.form[\"qty\"]); total = qty * price   # qty = -3 -> negative total / refund\n```\n\n**Detection hints:** numbers from the client (amount, quantity, price, discount, count, days) that are only checked against an upper bound; no `> 0` check; float used for money; balance checked and updated in separate statements without a transaction or row lock (race / double spend, CWE-362).\n\n**Fix:** validate `0 < amount <= limit`, use integer cents or Decimal, do check-and-update atomically (`UPDATE ... SET balance = balance - ? WHERE id = ? AND balance >= ?`)."
+  },
+  {
+   "source": "04_more_classes.md",
+   "doc": "More Vulnerability Classes and Language Sinks",
+   "heading": "CWE-191: Integer Underflow in Length Arithmetic",
+   "cwe": [
+    "CWE-191"
+   ],
+   "text": "## CWE-191: Integer Underflow in Length Arithmetic\n\n**Vulnerable example:**\n```c\nuint16_t len = read_u16(p);           // total length including a 4-byte header\nuint16_t body = len - 4;              // len < 4 -> body wraps to ~65533\nuint8_t *b = malloc(body);\nmemcpy(b, p + 4, len);                // also copies len, not body: always 4 bytes too many\n```\n\n**Detection hints:** subtraction of a header size, offset or 1 from a length that comes from input, without first checking `len >= header`; the size used for allocation differs from the size used for the copy; length never compared to the real input size."
+  },
+  {
+   "source": "04_more_classes.md",
+   "doc": "More Vulnerability Classes and Language Sinks",
+   "heading": "CWE-943: NoSQL Injection (MongoDB operator injection)",
+   "cwe": [
+    "CWE-943"
+   ],
+   "text": "## CWE-943: NoSQL Injection (MongoDB operator injection)\nPattern: a JSON request body is placed directly inside a query object.\n`users.findOne({ username: req.body.username, password: req.body.password })`\nAn attacker sends `{\"username\":\"admin\",\"password\":{\"$ne\":null}}`; the object becomes a\n`$ne` operator and the password check is bypassed. Also `$gt`, `$regex`, `$where` (code execution).\nVulnerable when: a `req.body/query/params` value reaches `find/findOne/update/delete` without a type check.\nSafe when: the value is cast with `String(...)`/`Number(...)`, validated with a schema\n(joi/zod/express-validator), or the driver uses `sanitizeFilter` / mongo-sanitize.\nFix: cast to string, reject objects, compare password hashes in code (bcrypt.compare) not in the query."
+  },
+  {
+   "source": "04_more_classes.md",
+   "doc": "More Vulnerability Classes and Language Sinks",
+   "heading": "CWE-1284 / CWE-1285: Unchecked Size, Count or Index from Input",
+   "cwe": [
+    "CWE-1284",
+    "CWE-1285"
+   ],
+   "text": "## CWE-1284 / CWE-1285: Unchecked Size, Count or Index from Input\nA number taken from the request or a packet (count, length, max_bytes, index, slot) is used\nwithout an upper AND lower bound: huge allocations (memory DoS, CWE-789/770), negative sizes,\nor out-of-bounds indexes (CWE-129/125). In Rust, `get_unchecked`, `from_raw_parts` and\npointer `add` inside `unsafe` skip the bounds check that normal indexing does.\nLook for: `pkt[0] | pkt[1] << 8` → used as `arr[idx]`; `u16::from_be_bytes(..)` → `buf[3..3+len]`.\nFix: compare against the real container size (`idx < players.size()`, `3 + len <= buf.len()`),\nclamp with min/max, use checked `.get()`."
+  },
+  {
+   "source": "04_more_classes.md",
+   "doc": "More Vulnerability Classes and Language Sinks",
+   "heading": "Language Sink Cheat-Sheet",
+   "cwe": [],
+   "text": "## Language Sink Cheat-Sheet\n\n| Class | Go | Java | PHP | JavaScript / Node |\n|---|---|---|---|---|\n| Command (CWE-78) | `exec.Command(\"sh\",\"-c\", x)` | `Runtime.exec(str)`, `ProcessBuilder(\"sh\",\"-c\",x)` | `system`, `exec`, `shell_exec`, backticks | `exec`, `execSync`, `spawn(..., {shell:true})` |\n| Argument (CWE-88) | `exec.Command(tool, userArg)` | `ProcessBuilder(tool, userArg)` | `escapeshellcmd` (does not stop options) | `execFile(tool, [userArg])` |\n| Path (CWE-22) | `os.Open(filepath.Join(base, x))`, `http.ServeFile` | `new File(base, x)`, `Paths.get(base, x)` | `fopen`, `file_get_contents`, `include` | `fs.readFile(path.join(base, x))`, `res.sendFile` |\n| SQL (CWE-89) | `db.Query(\"...\" + x)`, `fmt.Sprintf` into a query | `Statement.executeQuery(\"...\" + x)` | `mysqli_query`, `$pdo->query(\"...\" . $x)`, `sprintf` | template literals into `query()` |\n| SSRF (CWE-918) | `http.Get(x)` | `new URL(x).openStream()`, `HttpClient` | `file_get_contents($url)`, `curl_exec` | `fetch(x)`, `axios.get(x)` |\n| Deserialization (CWE-502) | `gob` from untrusted peers | `ObjectInputStream.readObject()` | `unserialize()` | `node-serialize`, `vm` |\n| XXE (CWE-611) | (encoding/xml is safe) | `DocumentBuilderFactory` without `disallow-doctype-decl` | `LIBXML_NOENT` | `libxmljs` with `noent: true` |\n| XSS (CWE-79) | `text/template`, `fmt.Fprintf(w, html)` | `getWriter().print(html + x)` | `echo $x` | `res.send(html + x)`, `innerHTML` |"
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-89: SQL Injection — safe vs vulnerable",
+   "cwe": [
+    "CWE-89"
+   ],
+   "text": "## CWE-89: SQL Injection — safe vs vulnerable\n\nVULNERABLE:\n- py: `cur.execute(f\"SELECT * FROM u WHERE id={uid}\")`\n- java: `st.executeQuery(\"SELECT * FROM u WHERE name='\" + name + \"'\")`\n- php: `$db->query(\"SELECT * FROM u ORDER BY \" . $_GET['sort'])`\n\nSAFE:\n- py: `cur.execute(\"SELECT * FROM u WHERE id=%s\", (uid,))`\n- java: `ps = c.prepareStatement(\"SELECT * FROM u WHERE name=?\"); ps.setString(1, name)`\n- php: `$col = in_array($_GET['sort'], ['name','date'], true) ? $_GET['sort'] : 'name';`\n\nDECIDE:\n- SAFE only if the value is bound as a parameter (?, %s, :name, $1) and NOT concatenated/formatted into the SQL string; otherwise VULNERABLE.\n- Identifiers (ORDER BY, table, column) cannot be bound: SAFE only if checked against a fixed allow-list.\n- FAKE: prepareStatement/execute called on a string that was already built with + or f-string — still VULNERABLE.\n- FAKE: escaping quotes (replace(\"'\", \"''\"), addslashes) with numeric context `WHERE id=` + x — still VULNERABLE.\n- int(uid) / (int)$id / parseInt checked for NaN before concatenation makes a numeric value SAFE."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-78 / CWE-77: OS Command Injection — safe vs vulnerable",
+   "cwe": [
+    "CWE-78",
+    "CWE-77"
+   ],
+   "text": "## CWE-78 / CWE-77: OS Command Injection — safe vs vulnerable\n\nVULNERABLE:\n- py: `os.system(\"ping -c1 \" + host)` / `subprocess.run(cmd_str, shell=True)`\n- js: `child_process.exec(\"convert \" + req.query.f + \" out.png\")`\n- php: `system(\"nslookup \" . $_GET['h']);`\n\nSAFE:\n- py: `subprocess.run([\"ping\", \"-c1\", \"--\", host])`\n- js: `child_process.execFile(\"convert\", [\"--\", f, \"out.png\"])`\n- php: `system(\"nslookup \" . escapeshellarg($_GET['h']));`\n\nDECIDE:\n- SAFE only if the program and arguments are passed as a list/array with no shell (shell=False, execFile, exec.Command(name, args...), ProcessBuilder(list)); otherwise VULNERABLE.\n- A string through a shell (system, popen, exec, backticks, shell=True, `sh -c`, Runtime.exec(\"sh -c ...\")) with user data is VULNERABLE unless every user part is escapeshellarg / shlex.quote'd.\n- FAKE: escapeshellcmd (still allows extra args), blacklisting `;` and `|` only (`$()`, backticks, newline remain), quoting with \"...\" in the format string.\n- A list form is still CWE-88 if the user value may start with \"-\"."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-88: Argument / Option Injection — safe vs vulnerable",
+   "cwe": [
+    "CWE-88"
+   ],
+   "text": "## CWE-88: Argument / Option Injection — safe vs vulnerable\n\nVULNERABLE:\n- py: `subprocess.run([\"git\", \"clone\", url, dest])`  (url = \"--upload-pack=sh x\")\n- js: `execFile(\"tar\", [\"czf\", \"o.tgz\", req.body.path])`\n- go: `exec.Command(\"ssh\", host).Run()`  (host = \"-oProxyCommand=...\")\n\nSAFE:\n- py: `subprocess.run([\"git\", \"clone\", \"--\", url, dest])`\n- js: `if (p.startsWith(\"-\")) throw Error(); execFile(\"tar\", [\"czf\", \"o.tgz\", \"--\", p])`\n- go: `if strings.HasPrefix(host, \"-\") { return err }; exec.Command(\"ssh\", \"--\", host)`\n\nDECIDE:\n- SAFE only if a `--` separator precedes the user value OR the value is rejected when it starts with \"-\" OR it matches a strict allow-list regex like `^https://`; otherwise VULNERABLE.\n- shell=False / execFile does NOT protect against this class.\n- FAKE: checking `if url:` or a length check; checking a trimmed copy but passing the untrimmed value.\n- FAKE: `--` placed AFTER the user value."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-22: Path Traversal (incl. archive extraction) — safe vs vulnerable",
+   "cwe": [
+    "CWE-22"
+   ],
+   "text": "## CWE-22: Path Traversal (incl. archive extraction) — safe vs vulnerable\n\nVULNERABLE:\n- py: `open(os.path.join(BASE, name))` with only `if '..' not in name`\n- js: `res.sendFile(path.join(__dirname, \"up\", req.query.f))`\n- py: `zipfile.ZipFile(z).extractall(dst)` / `tarfile.open(t).extractall(dst)` on uploaded archives\n- java: `new File(dir, entry.getName())` in a ZipInputStream loop\n\nSAFE:\n- py: `p = os.path.realpath(os.path.join(BASE, name)); if not p.startswith(BASE_REAL + os.sep): abort()`\n- js: `p = path.resolve(ROOT, f); if (!p.startsWith(ROOT + path.sep)) return 403`\n- py: `tar.extractall(dst, filter=\"data\")`; java: `f.getCanonicalPath().startsWith(dirCanon + File.separator)`\n\nDECIDE:\n- SAFE only if the FINAL path is canonicalised (realpath/resolve/getCanonicalPath) and checked to stay inside the base dir, or name is basename/allow-listed; otherwise VULNERABLE.\n- FAKE: `'..' not in name` — os.path.join(BASE, \"/etc/passwd\") drops BASE (absolute path wins).\n- FAKE: startsWith(BASE) without trailing separator (\"/data2\" passes \"/data\"); replace(\"../\",\"\") once (\"....//\").\n- FAKE: checking normalized copy but opening the raw variable."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-918: Server-Side Request Forgery — safe vs vulnerable",
+   "cwe": [
+    "CWE-918"
+   ],
+   "text": "## CWE-918: Server-Side Request Forgery — safe vs vulnerable\n\nVULNERABLE:\n- py: `requests.get(request.args[\"url\"])`\n- js: `if (u.startsWith(\"https://api.trusted.com\")) await fetch(u)`\n- go: `http.Get(user.WebhookURL)`  (URL saved earlier by user, fetched later by a job)\n\nSAFE:\n- py: `h = urlparse(u).hostname; if h not in {\"api.trusted.com\"}: abort(); requests.get(u, allow_redirects=False)`\n- js: `const h = new URL(u).hostname; if (!ALLOWED.has(h)) throw 400`\n- go: resolve host, reject private/loopback/169.254.x IPs, dial that IP; re-check on every redirect\n\nDECIDE:\n- SAFE only if the parsed hostname is compared for EXACT equality against an allow-list (or URL is built from a fixed base + validated path id); otherwise VULNERABLE.\n- FAKE: startswith(\"https://trusted.com\") allows trusted.com.evil.io and trusted.com@evil.io; `\"trusted\" in url`; endswith(\"trusted.com\") allows eviltrusted.com.\n- FAKE: blocking the string \"localhost\"/\"127.0.0.1\" only (0x7f000001, [::1], DNS rebinding, redirects still work).\n- Stored URLs (webhooks, avatars, feeds) fetched later are still attacker-controlled."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-601: Open Redirect — safe vs vulnerable",
+   "cwe": [
+    "CWE-601"
+   ],
+   "text": "## CWE-601: Open Redirect — safe vs vulnerable\n\nVULNERABLE:\n- py: `return redirect(request.args.get(\"next\"))`\n- js: `if (n.startsWith(\"/\")) res.redirect(n)`   (n = \"//evil.com\" or \"/\\evil.com\")\n- php: `header(\"Location: \" . $_GET['url']);`\n\nSAFE:\n- py: `n = request.args.get(\"next\", \"/\"); if urlparse(n).netloc or not n.startswith(\"/\") or n.startswith(\"//\"): n = \"/\"`\n- js: `const u = new URL(n, BASE); if (u.origin !== BASE) n = \"/\"; res.redirect(u.pathname)`\n- php: `$u = in_array($_GET['url'], $ALLOWED, true) ? $_GET['url'] : '/';`\n\nDECIDE:\n- SAFE only if the target is a fixed allow-list entry, or a relative path that starts with \"/\" AND not \"//\" or \"/\\\", or its parsed origin equals our origin; otherwise VULNERABLE.\n- FAKE: startsWith(\"/\") alone (allows //evil.com); startswith(\"https://our.com\") (allows our.com.evil.io); `\"our.com\" in url`.\n- FAKE: checking the decoded value but redirecting to the raw parameter.\n- Redirect to a constant or a server-built route (url_for, reverse) is SAFE."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-79: Cross-Site Scripting — safe vs vulnerable",
+   "cwe": [
+    "CWE-79"
+   ],
+   "text": "## CWE-79: Cross-Site Scripting — safe vs vulnerable\n\nVULNERABLE:\n- py: `return f\"<p>Hello {request.args['n']}</p>\"` / `Markup(user)` / jinja `{{ x|safe }}` / `autoescape=False`\n- js: `el.innerHTML = location.hash.slice(1)` / React `dangerouslySetInnerHTML={{__html: c}}`\n- go: `template.HTML(r.FormValue(\"b\"))`; ruby: `raw(params[:b])`, `.html_safe`; php: `echo $_GET['q'];`\n\nSAFE:\n- py: `render_template(\"p.html\", n=n)` with autoescape on; `html.escape(n)` before building HTML\n- js: `el.textContent = v`; React `{c}`\n- go: html/template with plain string; ruby `<%= params[:b] %>`; php `echo htmlspecialchars($q, ENT_QUOTES, 'UTF-8');`\n\nDECIDE:\n- SAFE only if the value is escaped for the exact output context (HTML body, attribute with quotes, JS, URL) right before output; otherwise VULNERABLE.\n- FAKE: htmlspecialchars inside a <script> block or an unquoted attribute; HTML-escape inside href (javascript: URL still runs).\n- FAKE: any explicit bypass: |safe, Markup, mark_safe, raw, html_safe, template.HTML, v-html, autoescape off, text/template.\n- FAKE: escaping one variable, then outputting a different unescaped one."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-94 / CWE-95 / CWE-1336: Code and Template Injection — safe vs vulnerable",
+   "cwe": [
+    "CWE-94",
+    "CWE-95",
+    "CWE-1336"
+   ],
+   "text": "## CWE-94 / CWE-95 / CWE-1336: Code and Template Injection — safe vs vulnerable\n\nVULNERABLE:\n- py: `eval(expr, {\"__builtins__\": {}})` / `render_template_string(\"Hi \" + name)` / `user_tpl.format(user=u)`\n- js: `new Function(\"return \" + q)()` / `vm.runInNewContext(code)` / `ejs.render(req.body.tpl)`\n- php: `eval('$x=' . $_GET['v'] . ';');`; java: `SpelExpressionParser().parseExpression(s).getValue()`\n\nSAFE:\n- py: `ast.literal_eval(expr)` / `render_template_string(\"Hi {{n}}\", n=name)`; template text is a constant\n- js: `JSON.parse(q)`; a fixed dispatch table `OPS[name](a, b)`\n- php: `$x = (int)$_GET['v'];`\n\nDECIDE:\n- SAFE only if user data is passed as DATA (a variable/context value) to a fixed code or template string; otherwise VULNERABLE.\n- FAKE: eval with empty __builtins__ (escape via ().__class__.__mro__); node `vm` module is NOT a sandbox (this.constructor.constructor).\n- FAKE: Python str.format on a user-supplied format string: \"{user.__init__.__globals__}\" leaks secrets.\n- FAKE: regex blocklist of \"import\"/\"__\" before eval."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-502: Insecure Deserialization — safe vs vulnerable",
+   "cwe": [
+    "CWE-502"
+   ],
+   "text": "## CWE-502: Insecure Deserialization — safe vs vulnerable\n\nVULNERABLE:\n- py: `pickle.loads(data)` / `joblib.load(f)` / `torch.load(f)` / `pd.read_pickle` / `yaml.load(s, Loader=yaml.Loader)` / `jsonpickle.decode`\n- java: `new ObjectInputStream(in).readObject()`; ruby: `Marshal.load(b)` / `YAML.unsafe_load`\n- c#: `new BinaryFormatter().Deserialize(s)` / Json.NET `TypeNameHandling.All`; php: `unserialize($_COOKIE['c'])`\n\nSAFE:\n- py: `json.loads(data)` / `yaml.safe_load(s)` / `torch.load(f, weights_only=True)`\n- java: Jackson to a fixed class, or ObjectInputFilter allow-list; ruby: `JSON.parse(b)` / `YAML.safe_load`\n- c#: `System.Text.Json.JsonSerializer.Deserialize<Dto>(s)`; php: `json_decode($c, true)`\n\nDECIDE:\n- SAFE only if a data-only format (JSON, safe_load) or a strict class allow-list is used; otherwise VULNERABLE when bytes come from request, cookie, upload, socket, cache or queue.\n- FAKE: base64-decoding or decompressing first; an HMAC check whose key is hard-coded or compared after loading.\n- FAKE: try/except around pickle.loads; checking file extension (.pkl, .model) before loading."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-611: XML External Entity (XXE) — safe vs vulnerable",
+   "cwe": [
+    "CWE-611"
+   ],
+   "text": "## CWE-611: XML External Entity (XXE) — safe vs vulnerable\n\nVULNERABLE:\n- java: `DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(in)` (defaults)\n- c#: `new XmlDocument{XmlResolver = new XmlUrlResolver()}.LoadXml(x)` / `DtdProcessing.Parse`\n- py: `lxml.etree.fromstring(x, etree.XMLParser(resolve_entities=True, no_network=False))`; php: `LIBXML_NOENT`\n\nSAFE:\n- java: `dbf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true)` before newDocumentBuilder\n- c#: `new XmlReaderSettings{DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null}` (.NET 4.5.2+ XmlDocument default is safe)\n- py: `defusedxml.ElementTree.fromstring(x)` / `etree.XMLParser(resolve_entities=False)`\n\nDECIDE:\n- SAFE only if DOCTYPE/external entities are disabled on the SAME factory/parser instance that parses the input; otherwise VULNERABLE for Java DocumentBuilder, SAXParser, XMLInputFactory, TransformerFactory.\n- FAKE: setting the feature on a different factory, or after newDocumentBuilder() was already created.\n- FAKE: setExpandEntityReferences(false) alone; validating the root tag name.\n- Python stdlib xml.etree is safe from external entities (not from billion laughs)."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-347: JWT Signature / Algorithm Verification — safe vs vulnerable",
+   "cwe": [
+    "CWE-347"
+   ],
+   "text": "## CWE-347: JWT Signature / Algorithm Verification — safe vs vulnerable\n\nVULNERABLE:\n- py: `jwt.decode(t, options={\"verify_signature\": False})` / `jwt.decode(t, key)` with no algorithms= (old PyJWT)\n- js: `jwt.decode(token)` used for auth / `jwt.verify(t, key)` where key is RSA public key and algorithms not set\n- go: `jwt.Parse(t, func(t *jwt.Token)(any,error){ return keys[t.Header[\"kid\"].(string)], nil })` without method check\n\nSAFE:\n- py: `jwt.decode(t, key, algorithms=[\"RS256\"])`\n- js: `jwt.verify(token, pub, { algorithms: [\"RS256\"] })`\n- go: `if _, ok := t.Method.(*jwt.SigningMethodRSA); !ok { return nil, errBad }; return pub, nil`\n\nDECIDE:\n- SAFE only if the signature is verified with a server-side key AND the algorithm is pinned to an explicit list; otherwise VULNERABLE.\n- FAKE: decode()/parse-unverified then reading claims[\"sub\"] or role; checking exp but not signature.\n- FAKE: key or jku/x5u URL taken from the token header; kid used in a file path or SQL; accepting alg \"none\".\n- FAKE: algorithms list containing both HS256 and RS256 with the same public key (key confusion)."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-862 / CWE-639: Missing Authorization / IDOR — safe vs vulnerable",
+   "cwe": [
+    "CWE-862",
+    "CWE-639"
+   ],
+   "text": "## CWE-862 / CWE-639: Missing Authorization / IDOR — safe vs vulnerable\n\nVULNERABLE:\n- py: `doc = Doc.query.get(request.args[\"id\"]); return doc.body`  (only @login_required)\n- js: `app.delete(\"/api/inv/:id\", auth, (q,r) => Inv.deleteOne({_id: q.params.id}))`\n- java: `repo.findById(id)` in updateOrder() while getOrder() checks `o.getOwner().equals(user)`\n\nSAFE:\n- py: `doc = Doc.query.filter_by(id=i, owner_id=current_user.id).first_or_404()`\n- js: `Inv.deleteOne({_id: q.params.id, owner: q.user.id})`\n- java: `if (!o.getOwner().equals(user) && !user.isAdmin()) throw new AccessDenied();`\n\nDECIDE:\n- SAFE only if the object lookup or a check right after it ties the object to the current user/tenant/role (owner_id = session user); otherwise VULNERABLE.\n- Authentication (login_required, auth middleware) is NOT authorization.\n- Check EVERY handler: if get/view checks ownership but update/delete/export sibling does not, the sibling is VULNERABLE.\n- FAKE: user id taken from the request body/query (`user_id=req.body.uid`) instead of the session; hiding the button in the UI; unguessable-looking but sequential ids."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-915 / CWE-1321: Mass Assignment and Prototype Pollution — safe vs vulnerable",
+   "cwe": [
+    "CWE-915",
+    "CWE-1321"
+   ],
+   "text": "## CWE-915 / CWE-1321: Mass Assignment and Prototype Pollution — safe vs vulnerable\n\nVULNERABLE:\n- py: `for k, v in request.json.items(): setattr(user, k, v)`\n- ruby: `User.update(params[:user])` / `params.permit!`; js: `Object.assign(user, req.body)`\n- js: `function merge(t, s){ for (k in s) typeof s[k]==\"object\" ? merge(t[k]??={}, s[k]) : t[k]=s[k] }`; `_.merge({}, req.body)` (old lodash); `obj[a][b] = v` with user a, b\n\nSAFE:\n- py: `for k in (\"name\", \"email\"): setattr(user, k, data[k])`\n- ruby: `User.update(params.require(:user).permit(:name, :email))`; js: `const {name, email} = req.body`\n- js: `if (k === \"__proto__\" || k === \"constructor\" || k === \"prototype\") continue;` / `Object.create(null)` / Map\n\nDECIDE:\n- SAFE only if fields are copied from an explicit allow-list (DTO, permit, pick); otherwise VULNERABLE when the model has role/is_admin/balance/owner fields.\n- Recursive merge / deep set / path-based assign with user keys is VULNERABLE unless __proto__, constructor and prototype are rejected.\n- FAKE: blocking only \"__proto__\" (constructor.prototype still works); a denylist of \"role\" only (isAdmin, admin remain)."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-362 / CWE-367: Race Condition / Check-then-Act — safe vs vulnerable",
+   "cwe": [
+    "CWE-362",
+    "CWE-367"
+   ],
+   "text": "## CWE-362 / CWE-367: Race Condition / Check-then-Act — safe vs vulnerable\n\nVULNERABLE:\n- py: `if acct.balance >= amt: acct.balance -= amt; db.commit()`  (two parallel requests)\n- go: `if _, ok := cache[k]; !ok { cache[k] = v }`  (map shared between goroutines, no lock)\n- c: `if (access(path, W_OK) == 0) fd = open(path, O_WRONLY);`; js: `if (!await Coupon.used(c)) await redeem(c)`\n\nSAFE:\n- py: `UPDATE acct SET bal = bal - %s WHERE id=%s AND bal >= %s` then check rowcount; or SELECT ... FOR UPDATE in a transaction\n- go: `mu.Lock(); defer mu.Unlock()` around the check AND the write / sync.Map.LoadOrStore\n- c: `fd = open(path, O_WRONLY | O_NOFOLLOW)` then `fstat(fd)`; js: unique index + atomic findOneAndUpdate({used:false})\n\nDECIDE:\n- SAFE only if check and update happen atomically (one SQL statement, row lock, mutex covering both, unique constraint); otherwise VULNERABLE.\n- FAKE: a lock that covers only the write, not the read/check; a transaction at default isolation without FOR UPDATE.\n- FAKE: checking file permissions by path, then opening by path (TOCTOU)."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-787 / CWE-120: Buffer Overflow (C) — safe vs vulnerable",
+   "cwe": [
+    "CWE-787",
+    "CWE-120"
+   ],
+   "text": "## CWE-787 / CWE-120: Buffer Overflow (C) — safe vs vulnerable\n\nVULNERABLE:\n- `char b[64]; strcpy(b, argv[1]);` / `sprintf(b, \"%s\", name);` / `gets(b);`\n- `memcpy(b, pkt->data, pkt->len);`  (len from packet, no check)\n- `strncpy(b, s, strlen(s));` / `for (i = 0; i <= n; i++) b[i] = s[i];`\n\nSAFE:\n- `snprintf(b, sizeof b, \"%s\", name);` / `fgets(b, sizeof b, stdin);`\n- `if (pkt->len > sizeof b) return -1; memcpy(b, pkt->data, pkt->len);`\n- `strncpy(b, s, sizeof b - 1); b[sizeof b - 1] = 0;` / `for (i = 0; i < n && i < sizeof b; i++)`\n\nDECIDE:\n- SAFE only if the copy length is bounded by the DESTINATION size (sizeof dst or its allocated size) and that check is on the same length variable used in the copy; otherwise VULNERABLE.\n- FAKE: bound uses source length (strlen(src), pkt->len) instead of destination size.\n- FAKE: sizeof(ptr) on a char* parameter (gives 8, not the buffer size); check with `<=` that allows one extra byte; signed len checked `< MAX` but negative.\n- strcpy of a string LITERAL that fits is SAFE."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-190 / CWE-191 / CWE-197: Integer Overflow, Underflow, Truncation (C) — safe vs vulnerable",
+   "cwe": [
+    "CWE-190",
+    "CWE-191",
+    "CWE-197"
+   ],
+   "text": "## CWE-190 / CWE-191 / CWE-197: Integer Overflow, Underflow, Truncation (C) — safe vs vulnerable\n\nVULNERABLE:\n- `buf = malloc(count * sizeof(item));`  (count from input: multiplication wraps)\n- `size_t n = hdr_len - 4; memcpy(dst, p + 4, n);`  (hdr_len < 4 wraps to huge)\n- `unsigned short l = strlen(s); char *d = malloc(l + 1); strcpy(d, s);`  (truncation)\n\nSAFE:\n- `if (count > SIZE_MAX / sizeof(item)) return -1;` or `calloc(count, sizeof(item))`\n- `if (hdr_len < 4) return -1; size_t n = hdr_len - 4;`\n- `size_t l = strlen(s);` same width for allocation and copy\n\nDECIDE:\n- SAFE only if the arithmetic is range-checked BEFORE it is computed (a/b division test, a < b test before a - b, __builtin_mul_overflow); otherwise VULNERABLE when the result sizes an allocation, copy or index.\n- FAKE: checking the result after it wrapped (`if (count*sz < count*sz)`, `if (n > 0)` on size_t).\n- FAKE: storing a size_t or long into int/short/uint16 before the check (truncation, CWE-197); signed int compared with a limit but negative."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-125 / CWE-129: Out-of-bounds Read / Unchecked Index — safe vs vulnerable",
+   "cwe": [
+    "CWE-125",
+    "CWE-129"
+   ],
+   "text": "## CWE-125 / CWE-129: Out-of-bounds Read / Unchecked Index — safe vs vulnerable\n\nVULNERABLE:\n- c: `return table[idx];` with `if (idx < N)` and `int idx` (negative passes)\n- c: `char c = buf[i]; return map[c];`  (signed char >= 0x80 gives negative index)\n- c: `x = arr[h % N];` with `int h` (negative % gives negative); `memcpy(out, pkt + off, len)` with off/len unchecked\n\nSAFE:\n- c: `if (idx < 0 || idx >= N) return -1; return table[idx];` or `size_t idx`\n- c: `return map[(unsigned char)c];`\n- c: `x = arr[(unsigned)h % N];`; `if (off > pkt_len || len > pkt_len - off) return -1;`\n\nDECIDE:\n- SAFE only if the index is checked for BOTH lower (>= 0) and upper (< length) bounds, or is unsigned and < length; otherwise VULNERABLE.\n- FAKE: upper-bound check only on a signed int; `<=` length (off by one); checking against a constant different from the real array size.\n- FAKE: `off + len <= total` (can overflow); check uses the claimed length from the packet, not the received byte count."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-416 / CWE-415: Use-After-Free / Double Free — safe vs vulnerable",
+   "cwe": [
+    "CWE-416",
+    "CWE-415"
+   ],
+   "text": "## CWE-416 / CWE-415: Use-After-Free / Double Free — safe vs vulnerable\n\nVULNERABLE:\n- `free(p); ... log(\"%s\", p->name);`  / `free(p); if (err) free(p);`\n- `destroy(s);  /* calls free(s->buf) */  use(s->buf);`  (freed inside a callee)\n- `q = realloc(p, n); if (q) memcpy(p, src, n);`  (p is stale after realloc moved it)\n\nSAFE:\n- `log(\"%s\", p->name); free(p); p = NULL;`\n- `destroy(s); s->buf = NULL;` and no later use; or use before destroy\n- `q = realloc(p, n); if (!q) { free(p); return -1; } p = q;`\n\nDECIDE:\n- A free() alone is NOT a bug. VULNERABLE only if the same pointer (or an alias/struct field) is read, written or freed again AFTER the free on some path.\n- SAFE only if every path after the free sets the pointer to NULL or returns without touching it.\n- Check callees: a function named close/destroy/release/cleanup/unref may free its argument; later use is VULNERABLE.\n- FAKE: setting a local copy to NULL while another alias still points to freed memory; error path frees, then common cleanup frees again."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-134: Format String — safe vs vulnerable",
+   "cwe": [
+    "CWE-134"
+   ],
+   "text": "## CWE-134: Format String — safe vs vulnerable\n\nVULNERABLE:\n- c: `printf(user);` / `fprintf(log, msg);` / `syslog(LOG_ERR, buf);` / `snprintf(o, sz, name);`\n- c: `char fmt[64]; sprintf(fmt, \"Hello %s\", name); printf(fmt);`  (user data inside a format)\n- py: `log.info(user_fmt % args)` with user_fmt from input (crash/info only)\n\nSAFE:\n- c: `printf(\"%s\", user);` / `fprintf(log, \"%s\", msg);` / `syslog(LOG_ERR, \"%s\", buf);`\n- c: `printf(\"Hello %s\", name);`\n- py: `log.info(\"%s\", user_value)`\n\nDECIDE:\n- SAFE only if the FORMAT argument (first argument of printf/syslog, second of fprintf/snprintf-like after size) is a string literal; otherwise VULNERABLE if it contains attacker data.\n- User data in the later variadic arguments is SAFE.\n- FAKE: format argument is a variable that was built by sprintf/strcat from user input; a \"const char *\" variable is not a literal.\n- puts(user) / fputs(user, f) are SAFE (no format parsing)."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-327 / CWE-329 / CWE-338 / CWE-916: Crypto Misuse — safe vs vulnerable",
+   "cwe": [
+    "CWE-327",
+    "CWE-329",
+    "CWE-338",
+    "CWE-916"
+   ],
+   "text": "## CWE-327 / CWE-329 / CWE-338 / CWE-916: Crypto Misuse — safe vs vulnerable\n\nVULNERABLE:\n- py: `AES.new(k, AES.MODE_ECB)` / `AES.new(k, AES.MODE_CBC, iv=b\"0\"*16)`; java: `Cipher.getInstance(\"AES\")` (= ECB)\n- js: `token = Math.random().toString(36)`; py: `random.choice(...)` for reset tokens / session ids\n- php: `md5($pw)` / py: `hashlib.sha256(pw).hexdigest()` for passwords; go: `math/rand` for keys\n\nSAFE:\n- py: `AESGCM(k).encrypt(os.urandom(12), data, None)`; java: `Cipher.getInstance(\"AES/GCM/NoPadding\")` with a fresh random IV\n- js: `crypto.randomBytes(32).toString(\"hex\")`; py: `secrets.token_urlsafe(32)`; go: `crypto/rand`\n- php: `password_hash($pw, PASSWORD_DEFAULT)`; py: `bcrypt.hashpw(pw, bcrypt.gensalt())` / argon2 / scrypt / PBKDF2 >= 100k iters\n\nDECIDE:\n- SAFE only if mode is authenticated (GCM/ChaCha20-Poly1305) or CBC+HMAC with a RANDOM IV generated per message; otherwise VULNERABLE.\n- Security tokens SAFE only from a CSPRNG (secrets, crypto.randomBytes, SecureRandom, crypto/rand).\n- Passwords SAFE only with bcrypt/scrypt/argon2/PBKDF2; FAKE: sha256 + salt, md5 twice.\n- FAKE: IV/nonce constant, derived from the key, or a counter reused across keys; seeded random with time."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-798: Hard-coded Secrets — safe vs vulnerable",
+   "cwe": [
+    "CWE-798"
+   ],
+   "text": "## CWE-798: Hard-coded Secrets — safe vs vulnerable\n\nVULNERABLE:\n- py: `API_KEY = \"sk_live_51H...\"` / `jwt.encode(p, \"secret123\")`\n- java: `DriverManager.getConnection(url, \"admin\", \"P@ssw0rd\")`\n- js: `const secret = process.env.JWT_SECRET || \"changeme\"`; c: `if (!strcmp(pw, \"backdoor42\")) admin = 1;`\n\nSAFE:\n- py: `API_KEY = os.environ[\"API_KEY\"]`\n- java: password from a vault / env / config file outside the repo\n- js: `const secret = process.env.JWT_SECRET; if (!secret) throw new Error(\"missing\")`\n\nDECIDE:\n- SAFE only if the secret value comes from env, a secret manager or an untracked config at runtime with NO literal fallback; otherwise VULNERABLE.\n- FAKE: env lookup with a hard-coded default (`getenv(\"K\", \"dev-key\")`, `|| \"changeme\"`) — the default is used in production.\n- FAKE: base64 or XOR \"obfuscated\" literal.\n- NOT a secret: placeholders like \"\", \"<your-key>\", \"xxx\", test fixtures in test files, public keys, key names."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-697: PHP Loose Comparison / strcmp on Arrays — safe vs vulnerable",
+   "cwe": [
+    "CWE-697"
+   ],
+   "text": "## CWE-697: PHP Loose Comparison / strcmp on Arrays — safe vs vulnerable\n\nVULNERABLE:\n- php: `if ($_POST['token'] == $stored)`  (\"0e123\" == \"0e456\" is true; 0 == \"abc\" true in PHP < 8)\n- php: `if (strcmp($_GET['pw'], $pw) == 0)`  (pw[]=x makes strcmp return NULL, NULL == 0 is true)\n- php: `if (md5($a) == md5($b))` / `in_array($role, ['admin'])` / `switch($id)` on mixed types\n\nSAFE:\n- php: `if (hash_equals($stored, (string)$_POST['token']))`\n- php: `if (is_string($_GET['pw']) && hash_equals($pw, $_GET['pw']))`\n- php: `if (md5($a) === md5($b))` / `in_array($role, ['admin'], true)`\n\nDECIDE:\n- SAFE only if security comparisons use === / !== / hash_equals / in_array(..., true) AND the input is checked to be a string; otherwise VULNERABLE.\n- FAKE: `strcmp(...) == 0` or `!strcmp(...)` on request input (arrays bypass it).\n- FAKE: casting only one side; comparing hashes with == (magic \"0e\" hashes).\n- JS `==` on tokens is similar: prefer === and crypto.timingSafeEqual."
+  },
+  {
+   "source": "05_safe_vs_vulnerable.md",
+   "doc": "Safe vs Vulnerable: Decision Checklists",
+   "heading": "CWE-1333: ReDoS (Regular Expression Denial of Service) — safe vs vulnerable",
+   "cwe": [
+    "CWE-1333"
+   ],
+   "text": "## CWE-1333: ReDoS (Regular Expression Denial of Service) — safe vs vulnerable\n\nVULNERABLE:\n- py: `re.match(r\"^(a+)+$\", s)` / `re.match(r\"^([a-z0-9]+\\.)*[a-z]+$\", host)`\n- js: `/^(\\w+\\s?)*$/.test(req.body.q)` / `new RegExp(req.query.pattern)`\n- java: `Pattern.compile(\"(.*a){12}\").matcher(s)`; py: `re.search(user_regex, text)`\n\nSAFE:\n- py: `re.match(r\"^a+$\", s)` / limit length first: `if len(host) > 253: abort()`\n- js: `/^[\\w\\s]*$/.test(q)` / `new RegExp(escapeRegExp(q))` / RE2: `new RE2(p)`\n- go: regexp package (RE2, linear time) is SAFE; java: input length cap + no nested quantifiers\n\nDECIDE:\n- SAFE only if the regex has no nested or overlapping quantifiers ((a+)+, (a|a)*, (\\w+\\s?)*, (.*x){n}) OR runs on a linear engine (RE2, Go regexp, Rust regex) OR input length is capped small; otherwise VULNERABLE on attacker input.\n- A regex BUILT from user input is VULNERABLE unless escaped (re.escape, escapeRegExp, Pattern.quote).\n- FAKE: a timeout only in the client; length check applied after the match."
   }
  ]
 }

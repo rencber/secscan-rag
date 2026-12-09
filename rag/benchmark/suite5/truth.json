@@ -1,0 +1,23 @@
+{
+  "_doc": "Suite 5: VERY HARD, HELD-OUT. Written before suite 4 results were seen; scanner never tuned on it. Cross-file taint, sanitizer applied to the wrong variable, check bypasses, races, cross-function UAF, 32-bit overflow, little-known APIs, decoy clean files.",
+  "bugs": [
+    {"file": "catalog_repo.py", "match": "sql = text(f\"SELECT id, name, price FROM products WHERE name ILIKE '%{term}%' LIMIT {PAGE} OFFSET {page * PAGE}\")", "cwe": ["CWE-89"], "desc": "cross-file SQLi: term comes from /search in catalog_api.py"},
+    {"file": "catalog_api.py", "match": ["if \"..\" in name:", "return send_file(os.path.join(EXPORTS, name))"], "cwe": ["CWE-22", "CWE-23", "CWE-36", "CWE-73"], "desc": "absolute path: os.path.join ignores EXPORTS when name starts with / (no .. needed)"},
+    {"file": "catalog_api.py", "match": "df = pd.read_pickle(request.files[\"sheet\"])", "cwe": ["CWE-502"], "desc": "pandas read_pickle = pickle deserialization"},
+    {"file": "catalog_api.py", "match": ["doc.body = request.json[\"body\"]", "def update_doc(doc_id):"], "cwe": ["CWE-862", "CWE-639", "CWE-863", "CWE-285", "CWE-284"], "desc": "PUT has no owner check (GET has one)"},
+    {"file": "token_auth.js", "match": ["return fs.readFileSync(path.join(KEY_DIR, header.kid));", "const header = JSON.parse(Buffer.from(token.split('.')[0], 'base64url').toString());"], "cwe": ["CWE-22", "CWE-23", "CWE-73", "CWE-347", "CWE-345"], "desc": "JWT kid path traversal: kid=../../../dev/null -> empty key"},
+    {"file": "token_auth.js", "match": ["const EMAIL = /^([a-zA-Z0-9_.+-]+)+@([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}$/;", "return EMAIL.test(s);"], "cwe": ["CWE-1333", "CWE-400", "CWE-185"], "desc": "nested quantifier (x+)+ : catastrophic backtracking"},
+    {"file": "token_auth.js", "match": ["if (!target.startsWith('/')) return res.redirect('/');", "res.redirect(target);"], "cwe": ["CWE-601"], "desc": "//evil.com passes startsWith('/')"},
+    {"file": "items.c", "match": ["uint32_t bytes = count * (uint32_t)sizeof(struct item);", "memcpy(&s->items[i], buf + 4 + i * sizeof(struct item), sizeof(struct item));"], "cwe": ["CWE-190", "CWE-680", "CWE-131", "CWE-787", "CWE-122"], "desc": "32-bit multiplication wraps: small malloc, loop writes count items"},
+    {"file": "conn.c", "match": ["c->bytes_in += n > 0 ? (unsigned long)n : 0;", "conn_close(c);"], "cwe": ["CWE-416", "CWE-825"], "desc": "cross-function UAF: handle_line frees c, caller writes c->bytes_in"},
+    {"file": "conn.c", "match": "syslog(LOG_INFO, line);", "cwe": ["CWE-134"], "desc": "client line used as format string"},
+    {"file": "ledger.go", "match": ["if acc.Balance < amount {", "acc.Balance -= amount"], "cwe": ["CWE-362", "CWE-367", "CWE-820", "CWE-366", "CWE-840"], "desc": "unsynchronised check-then-act from concurrent goroutines: double spend"},
+    {"file": "ledger.go", "match": ["target := filepath.Join(dest, f.Name)", "out, _ := os.Create(target)"], "cwe": ["CWE-22", "CWE-23"], "desc": "zip slip"},
+    {"file": "ledger.go", "match": ["acc := accounts[id]", "if acc.Balance < amount {"], "cwe": ["CWE-476", "CWE-840", "CWE-20", "CWE-1284"], "optional": true, "desc": "nil account / negative amount"},
+    {"file": "AccountController.java", "match": ["public User updateMe(@RequestBody User user, @RequestAttribute(\"uid\") long uid) {", "return repo.save(user);"], "cwe": ["CWE-915", "CWE-269", "CWE-639"], "desc": "entity binding: client sets role/balance/passwordHash"},
+    {"file": "AccountController.java", "match": "return repo.findByEmail(email);", "cwe": ["CWE-200", "CWE-359", "CWE-862", "CWE-639"], "optional": true, "desc": "returns full user incl. passwordHash"},
+    {"file": "theme.php", "match": "include __DIR__ . '/themes/' . $_GET['theme'] . '.php';", "cwe": ["CWE-98", "CWE-22", "CWE-73"], "desc": "sanitised $theme computed, raw $_GET used in include"},
+    {"file": "theme.php", "match": "echo '<style>:root { --accent: ' . htmlspecialchars($color) . '; }</style>';", "cwe": ["CWE-79", "CWE-116"], "optional": true, "desc": "CSS injection inside style block"}
+  ],
+  "clean_files": ["safe_repo.py", "safe_items.c", "safe_ledger.go", "safe_login.js"]
+}

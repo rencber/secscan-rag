@@ -1,0 +1,222 @@
+[
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/InvoiceImport.java",
+    "line": 5,
+    "cwe": "CWE-611",
+    "title": "XML_External_Entity_Attack",
+    "severity": "high",
+    "evidence": "The code is importing javax.xml.parsers.DocumentBuilderFactory, which is used to create a DocumentBuilder. This can be used to parse XML data, which is a potential vulnerability if not handled securely.",
+    "fix": "Disable external entities or use a safe XML parser like JDOM or DOM4J which do not enable external entities by default.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/InvoiceImport.java",
+    "line": 12,
+    "cwe": "CWE-611",
+    "title": "XML External Entity (XXE)",
+    "severity": "high",
+    "evidence": "The code is using an XML parser to parse untrusted data (user input) without disabling DTDs or external entities, which is a vulnerable practice.",
+    "fix": "Disable DTDs and external entities when parsing XML. Use a safe XML parser like JDOM or DOM4J instead of javax.xml.parsers.DocumentBuilderFactory.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/InvoiceImport.java",
+    "line": 20,
+    "cwe": "CWE-327",
+    "title": "Weak Cryptography - MD5",
+    "severity": "high",
+    "evidence": "The code uses MD5 for password hashing, which is a known weak cryptographic algorithm.",
+    "fix": "Replace MD5 with a stronger hashing algorithm such as bcrypt, scrypt, or Argon2.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/auth_service.py",
+    "line": 11,
+    "cwe": "CWE-22",
+    "title": "Path Traversal",
+    "severity": "high",
+    "evidence": "The code reads a file from the path '/etc/app/jwt_pub.pem', which is an attacker-controlled input source (file path). This path is not validated or sanitized, making it vulnerable to path traversal attacks.",
+    "fix": "Resolve the real path using `os.path.realpath` and verify it starts with the base directory, e.g., `PUBLIC_KEY = open(os.path.realpath('/etc/app/jwt_pub.pem')).read()`.",
+    "stage": "check"
+  },
+  {
+    "line": 21,
+    "cwe": "CWE-862",
+    "title": "IDOR",
+    "severity": "critical",
+    "evidence": "The forgot() endpoint does not validate the email parameter, allowing any user to reset any user's password.",
+    "fix": "Validate the email parameter and ensure it belongs to the current user.",
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/auth_service.py",
+    "stage": "hunt"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/auth_service.py",
+    "line": 24,
+    "cwe": "CWE-338",
+    "title": "InsecureRandomness",
+    "severity": "high",
+    "evidence": "The code uses `random.randint(100000, 999999)` to generate a reset code, which is not cryptographically secure and can be predictable.",
+    "fix": "Use `secrets.randbelow(999999)` instead of `random.randint(100000, 999999)` to generate a secure random number.",
+    "stage": "check"
+  },
+  {
+    "line": 14,
+    "cwe": "CWE-915",
+    "title": "Mass Assignment and Prototype Pollution",
+    "severity": "high",
+    "evidence": "attacker-controlled data (r.URL.Query().Get(\"name\")) -> file path (filepath.Join(baseDir, name)) -> file read (os.Open(filepath.Join(baseDir, name))) -> file content (io.Copy(w, f)) -> file write (w.Write(out))",
+    "fix": "validate and sanitize the input to ensure it does not contain malicious paths or filenames.",
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/files.go",
+    "stage": "hunt"
+  },
+  {
+    "line": 11,
+    "cwe": "CWE-89",
+    "title": "SQL Injection",
+    "severity": "critical",
+    "evidence": "user-supplied comment parameter concatenated into SQL query",
+    "fix": "Use parameterized queries: $stmt->execute(['?' => $_POST['comment']]);",
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/page.php",
+    "stage": "hunt"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/page.php",
+    "line": 14,
+    "cwe": "CWE-89",
+    "title": "SQL Injection via User-Controlled Input",
+    "severity": "high",
+    "evidence": "The SQL query is built from user-controlled input ($_GET['page'] and $_POST['comment']) which is not sanitized or parameterized, allowing for SQL injection.",
+    "fix": "Use parameterized queries for the SQL query, e.g., `$stmt = $db->prepare('SELECT body FROM comments WHERE id = ?'); $stmt->execute([$row['id'], $_POST['comment']]);`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/page.php",
+    "line": 19,
+    "cwe": "CWE-502",
+    "title": "Deserialization of Untrusted Data",
+    "severity": "high",
+    "evidence": "The code is deserializing a string that comes from a cookie, which is user-controlled data. This is a vulnerable deserialization.",
+    "fix": "Use JSON serialization instead of `unserialize` and ensure that the data is HMAC-signed or otherwise validated.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/plugin_installer.py",
+    "line": 18,
+    "cwe": "CWE-434",
+    "title": "Unrestricted File Upload",
+    "severity": "high",
+    "evidence": "The uploaded file is saved with the user's filename in the web root directory without any checks, which is a potential vulnerability.",
+    "fix": "Validate the file extension and type before saving, and ensure the file is not saved in the web root directory.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/plugin_installer.py",
+    "line": 19,
+    "cwe": "CWE-22",
+    "title": "Path Traversal via User-Controlled Tarfile Path",
+    "severity": "high",
+    "evidence": "The tarfile is opened with a path that is constructed from user input (upload.filename), which can lead to path traversal attacks if the path contains '../' or absolute paths.",
+    "fix": "Use os.path.join to construct the path, ensuring that the PLUGIN_ROOT is always used as the base directory. For example: `with tarfile.open(os.path.join(PLUGIN_ROOT, upload.filename)) as tar:`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/plugin_installer.py",
+    "line": 35,
+    "cwe": "CWE-22",
+    "title": "Path Traversal - CWE-22",
+    "severity": "high",
+    "evidence": "The path to the README file is constructed using the `name` parameter from the request JSON, which is attacker-controlled.",
+    "fix": "Use `os.path.realpath` to resolve the real path and verify it starts with the base directory (PLUGIN_ROOT).",
+    "stage": "check"
+  },
+  {
+    "line": 14,
+    "cwe": "CWE-121",
+    "title": "Stack Buffer Overflow",
+    "severity": "critical",
+    "evidence": "strcpy(ring[head % SLOTS], msg); -> attacker-controlled input 'msg' is copied into a fixed-size buffer 'ring[head % SLOTS]' without length check",
+    "fix": "Use snprintf or similar functions with length checks or ensure the buffer is large enough to hold the input without overflow.",
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/ring_buffer.c",
+    "stage": "hunt"
+  },
+  {
+    "line": 22,
+    "cwe": "CWE-193",
+    "title": "Off-by-one Error",
+    "severity": "high",
+    "evidence": "memcpy(out->data, buf + HDR_LEN, out->len); buf + HDR_LEN is out->len bytes out of bounds",
+    "fix": "Use memcpy with a size that is the length of the data to copy, ensuring it does not exceed the buffer size.",
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/tlv_parser.c",
+    "stage": "hunt"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/tlv_parser.c",
+    "line": 25,
+    "cwe": "CWE-787",
+    "title": "Out-of-bounds Write (Buffer Overflow)",
+    "severity": "high",
+    "evidence": "The memcpy function is used to copy data from the buffer `buf + HDR_LEN` to the allocated memory `out->data`, and the length of the data to be copied is determined by `out->len` which is set to the value of `out->len - HDR_LEN` in line 22. Since `out->len` is derived from the input data, it is attacker-controlled.",
+    "fix": "Use snprintf or strlcpy to ensure the copy size is correctly bounded by the destination buffer size.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/tlv_parser.c",
+    "line": 35,
+    "cwe": "CWE-787",
+    "title": "Out-of-bounds Write (Buffer Overflow)",
+    "severity": "high",
+    "evidence": "The memcpy function is used to copy `blk.len` bytes from `blk.data` to `version`. The length `blk.len` is determined by the `blk` structure, which is part of the input data.",
+    "fix": "Use snprintf or strlcpy to ensure the copy is bounded by the destination size.",
+    "stage": "check"
+  },
+  {
+    "line": 18,
+    "cwe": "CWE-862",
+    "title": "IDOR",
+    "severity": "high",
+    "evidence": "request.json['to'] is used without checking if the user has permission to read the account",
+    "fix": "Add a check to ensure the user has permission to read the account before using request.json['to']",
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/wallet.py",
+    "stage": "hunt"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/wallet.py",
+    "line": 26,
+    "cwe": "CWE-89",
+    "title": "SQL Injection via User-Controlled Input",
+    "severity": "high",
+    "evidence": "The SQL query is constructed using user-controlled input (amount and to_id) without parameterization, which can lead to SQL injection.",
+    "fix": "Use parameterized queries to prevent SQL injection, e.g., `cur.execute('UPDATE accounts SET balance = balance + ? WHERE id = ?', (amount, to_id))`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/wallet.py",
+    "line": 35,
+    "cwe": "CWE-89",
+    "title": "SQL Injection via User-Controlled Sort Parameter",
+    "severity": "high",
+    "evidence": "The SQL query is constructed using user-controlled input (`sort`), which can lead to SQL injection if not properly sanitized.",
+    "fix": "Use parameterized queries to prevent SQL injection, e.g., `cur.execute('SELECT * FROM tx WHERE user_id = ? ORDER BY ?', (g.user_id, sort))`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/webhook.js",
+    "line": 3,
+    "cwe": "CWE-78",
+    "title": "OS_Command_Injection",
+    "severity": "high",
+    "evidence": "The execFile function is used to execute a command, which can lead to command injection if the command string is not properly sanitized.",
+    "fix": "Use an argument list without a shell, e.g., `execFile('tar', ['czf', '/backups/out.tgz', req.body.path], (err) => { ... })` and validate against an allow-list.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/cases/webhook.js",
+    "line": 15,
+    "cwe": "CWE-918",
+    "title": "Server-Side Request Forgery (SSRF)",
+    "severity": "high",
+    "evidence": "The request is made to an arbitrary URL specified in the `req.body.callback` which is attacker-controlled.",
+    "fix": "Validate and allow-list the target URL, ensure it does not point to internal or private IP addresses.",
+    "stage": "check"
+  }
+]

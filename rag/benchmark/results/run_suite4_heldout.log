@@ -1,0 +1,266 @@
+[*] Model: qwen2.5:3b | 14 dosya | RAG: 47 parca
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/OrderReport.kt  (Kotlin, 22 satir, 2 riskli nokta, 2 girdi kaynagi)
+[CHECK]   satir   19 CWE-78    RAG=CWE-78    -> ZAFIYET (6 sn)
+[CHECK]   satir   19 CWE-94    RAG=CWE-94 / CWE-95 -> ZAFIYET (5 sn)
+[HUNT]    satir 1-22: 1 yeni aday (5 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/SafeRepo.kt  (Kotlin, 11 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-11: 0 yeni aday (2 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/feed_import.py  (Python, 20 satir, 3 riskli nokta, 5 girdi kaynagi)
+[CHECK]   satir   18 CWE-840   RAG=CWE-841 / CWE-840 -> ZAFIYET (4 sn)
+[CHECK]   satir   10 CWE-611   RAG=CWE-611   -> ZAFIYET (6 sn)
+[CHECK]   satir   20 CWE-94    RAG=CWE-94 / CWE-95 -> ZAFIYET (5 sn)
+[HUNT]    satir 1-20: 1 yeni aday (4 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/files_controller.rb  (Ruby, 20 satir, 4 riskli nokta, 4 girdi kaynagi)
+[CHECK]   satir    6 CWE-22    RAG=CWE-22    -> ZAFIYET (5 sn)
+[CHECK]   satir    7 CWE-22    RAG=CWE-22    -> ZAFIYET (4 sn)
+[CHECK]   satir   12 CWE-502   RAG=CWE-502   -> ZAFIYET (4 sn)
+[CHECK]   satir   18 CWE-94    RAG=CWE-94 / CWE-95 -> ZAFIYET (4 sn)
+[HUNT]    satir 1-20: 1 yeni aday (6 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/packet.c  (C, 33 satir, 3 riskli nokta, 2 girdi kaynagi)
+[CHECK]   satir   14 CWE-787   RAG=CWE-787 / CWE-121 / CWE-122 -> ZAFIYET (6 sn)
+[CHECK]   satir   23 CWE-787   RAG=CWE-787 / CWE-121 / CWE-122 -> ZAFIYET (8 sn)
+[CHECK]   satir   24 CWE-787   RAG=CWE-787 / CWE-121 / CWE-122 -> ZAFIYET (5 sn)
+[HUNT]    satir 1-33: 1 yeni aday (5 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/prefs.js  (JavaScript, 33 satir, 3 riskli nokta, 4 girdi kaynagi)
+[CHECK]   satir   10 CWE-1321  RAG=CWE-915 / CWE-1321 -> ZAFIYET (5 sn)
+[CHECK]   satir   23 CWE-915   RAG=CWE-915 / CWE-1321 -> ZAFIYET (5 sn)
+[CHECK]   satir   28 CWE-915   RAG=CWE-915 / CWE-1321 -> ZAFIYET (4 sn)
+[HUNT]    satir 1-33: 0 yeni aday (21 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/reset.php  (PHP, 14 satir, 1 riskli nokta, 4 girdi kaynagi)
+[CHECK]   satir   14 CWE-601   RAG=CWE-601   -> ZAFIYET (4 sn)
+[HUNT]    satir 1-14: 1 yeni aday (5 sn)
+[VERIFY]  satir    5 CWE-862: reddedildi - The code does not directly reference or use the attacker-controlled input ($_POST['email']
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/routes.go  (Go, 35 satir, 1 riskli nokta, 1 girdi kaynagi)
+[CHECK]   satir   25 CWE-78    RAG=CWE-78    -> ZAFIYET (7 sn)
+[HUNT]    satir 1-35: 1 yeni aday (5 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/safe_convert.py  (Python, 17 satir, 1 riskli nokta, 2 girdi kaynagi)
+[CHECK]   satir    8 CWE-94    RAG=CWE-94 / CWE-95 -> guvenli (5 sn)
+[HUNT]    satir 1-17: 1 yeni aday (4 sn)
+[VERIFY]  satir   13 CWE-918: reddedildi - The code in question uses a regular expression to validate the input 'name' before passing
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/safe_copy.c  (C, 22 satir, 1 riskli nokta, 1 girdi kaynagi)
+[CHECK]   satir   20 CWE-787   RAG=CWE-787 / CWE-121 / CWE-122 -> ZAFIYET (6 sn)
+[HUNT]    satir 1-22: 1 yeni aday (5 sn)
+[VERIFY]  satir   15 CWE-193: reddedildi - The code in line 15 checks for `len > 64 || len > avail - 2` which ensures that the length
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/safe_redirect.js  (JavaScript, 17 satir, 4 riskli nokta, 2 girdi kaynagi)
+[CHECK]   satir    9 CWE-918   RAG=CWE-918   -> ZAFIYET (5 sn)
+[CHECK]   satir   11 CWE-601   RAG=CWE-601   -> ZAFIYET (5 sn)
+[CHECK]   satir   13 CWE-601   RAG=CWE-601   -> ZAFIYET (4 sn)
+[CHECK]   satir   14 CWE-601   RAG=CWE-601   -> ZAFIYET (4 sn)
+[HUNT]    satir 1-17: 1 yeni aday (4 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/strbuf.c  (C, 19 satir, 1 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   15 CWE-787   RAG=CWE-787 / CWE-121 / CWE-122 -> ZAFIYET (6 sn)
+[HUNT]    satir 1-19: 1 yeni aday (5 sn)
+[VERIFY]  satir   10 CWE-190: reddedildi - The code uses a conservative approach by doubling the capacity (`sb->cap = (sb->len + n + 
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/thumbnails.py  (Python, 41 satir, 4 riskli nokta, 7 girdi kaynagi)
+[CHECK]   satir   23 CWE-1284  RAG=CWE-1284 / CWE-1285 -> ZAFIYET (7 sn)
+[CHECK]   satir   14 CWE-78    RAG=CWE-78    -> ZAFIYET (7 sn)
+[CHECK]   satir   32 CWE-918   RAG=CWE-918   -> ZAFIYET (5 sn)
+[CHECK]   satir   41 CWE-918   RAG=CWE-918   -> guvenli (22 sn)
+[HUNT]    satir 1-41: 1 yeni aday (5 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/vault.py  (Python, 23 satir, 1 riskli nokta, 1 girdi kaynagi)
+[CHECK]   satir   13 CWE-327   RAG=CWE-327 / CWE-328 / CWE-916 -> ZAFIYET (5 sn)
+[HUNT]    satir 1-23: 1 yeni aday (7 sn)
+[VERIFY]  satir    8 CWE-327: reddedildi - The code uses AES in ECB mode, which is not vulnerable to CWE-327 as it is not used with a
+
+# SecScan RAG Raporu
+
+- Model: `qwen2.5:3b`  
+- Taranan dosya: 14  
+- Bulgu: **27**  
+- Sure: 293 sn
+
+## 1. [HIGH] CWE-78 - OS_Command_Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/OrderReport.kt:19`
+- Kanit: The attacker-controlled input 'host' is used in the command string 'ping -c 1 $host', which is a vulnerable path for OS Command Injection.
+- Duzeltme: Use an argument list without a shell, e.g., `Runtime.getRuntime().exec(arrayOf("sh", "-c", "ping -c 1 $host"))`
+
+## 2. [HIGH] CWE-94 - Code_Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/OrderReport.kt:19`
+- Kanit: The code uses `Runtime.getRuntime().exec()` with user-provided input (`$host`), which can lead to code execution if the input is manipulated by an attacker.
+- Duzeltme: Use safe alternatives like `Runtime.getRuntime().exec(new String[]{
+
+## 3. [HIGH] CWE-611 - XML External Entity Resolution
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/feed_import.py:10`
+- Kanit: The XML parser is configured to resolve external entities, which is a known vulnerability (CWE-611). This can lead to XML External Entity (XXE) attacks if the untrusted data (request.data) is not properly sanitized.
+- Duzeltme: Disable the `resolve_entities` parameter and ensure that no external entities are resolved. For example, use `resolve_entities=False` or `resolve_entities=True, no_network=True`.
+
+## 4. [HIGH] CWE-840 - Negative and Boundary Values
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/feed_import.py:18`
+- Kanit: The price value is taken directly from the client's JSON request without any lower-bound check, which could allow for negative or zero values.
+- Duzeltme: Add a check to ensure price is greater than zero, e.g., `if price <= 0: raise ValueError('Price must be positive')`
+
+## 5. [HIGH] CWE-94 - Code_Injection_Eval
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/feed_import.py:20`
+- Kanit: The `eval` function is used with a custom dictionary `allowed` as the third argument, which could potentially allow for code injection if the `rule` string is manipulated by an attacker.
+- Duzeltme: Replace `eval` with a safe evaluation method such as `ast.literal_eval` or ensure that the `rule` string is sanitized and does not contain any executable code.
+
+## 6. [HIGH] CWE-22 - Path Traversal
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/files_controller.rb:6`
+- Kanit: The path is constructed by joining UPLOAD_DIR and params[:name], which means the attacker-controlled input params[:name] can be used to construct a file path that could lead to a path traversal vulnerability.
+- Duzeltme: Use `File.join(UPLOAD_DIR, CGI.escape(params[:name]))` to sanitize the input and prevent path traversal attacks.
+
+## 7. [HIGH] CWE-22 - Path Traversal via params[:name]
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/files_controller.rb:7`
+- Kanit: The code is vulnerable to Path Traversal (CWE-22) because the path is constructed using the attacker-controlled `params[:name]` which can be manipulated to include a path traversal attack.
+- Duzeltme: Use `File.join` with a safe directory path, e.g., `File.join(UPLOAD_DIR, SecureRandom.hex(8))` to generate a unique and safe path for each request.
+
+## 8. [HIGH] CWE-502 - Insecure Deserialization
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/files_controller.rb:12`
+- Kanit: The `YAML.unsafe_load` function is used to deserialize a YAML string, which can be potentially dangerous if the input is not controlled or sanitized.
+- Duzeltme: Replace `YAML.unsafe_load` with `YAML.safe_load` to prevent deserialization of untrusted data.
+
+## 9. [HIGH] CWE-94 - Code_Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/files_controller.rb:18`
+- Kanit: The `eval` function is used to execute the expression provided in `params[:expr]`, which is potentially provided by the attacker.
+- Duzeltme: Replace `eval` with a safe method for evaluating expressions, such as `SafeYAML.load` or use a parameterized query if applicable.
+
+## 10. [HIGH] CWE-787 - Out-of-bounds Write (Stack and Heap Buffer Overflow)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/packet.c:14`
+- Kanit: The function `read_name` reads a length from a packet and then copies that many bytes into the `name` field of the `struct sample`. The length is checked against the `MAX_NAME` constant, but the copy itself is not bounded by the `MAX_NAME` size, which is a potential issue.
+- Duzeltme: Bound the copy by `MAX_NAME` using `strncpy` or `snprintf` to prevent out-of-bounds writes.
+
+## 11. [HIGH] CWE-787 - Out-of-bounds Write
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/packet.c:23`
+- Kanit: The memcpy function is used to copy the first part of the string from 'a' to 'out', but the length 'alen' is not checked for being within the bounds of 'out'. This could allow the attacker to control the length of the copied data, leading to a buffer overflow if 'alen' is larger than the available space in 'out'.
+- Duzeltme: Add a bounds check for 'alen' before calling memcpy, ensuring that 'alen' is less than or equal to the size of 'out'. For example, change `memcpy(out, a, alen);` to `memcpy(out, a, MIN(alen, total - alen));` where 'total' is the total length of the output buffer.
+
+## 12. [HIGH] CWE-787 - Out-of-bounds Write (Buffer Overflow)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/packet.c:24`
+- Kanit: The memcpy function is used to copy data from the buffer `b` to the `out` buffer starting at the `alen` position. The length of the data to be copied is determined by the `blen` variable, which is attacker-controlled as it comes from the packet.
+- Duzeltme: Use snprintf or strlcpy to ensure the copy size is bounded by the destination buffer size.
+
+## 13. [HIGH] CWE-1321 - Prototype Pollution via Recursive Merge
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/prefs.js:10`
+- Kanit: The code recursively merges all properties from `req.body` into `user`, potentially allowing for prototype pollution and mass assignment.
+- Duzeltme: Implement a check to ensure that properties like `constructor`, `prototype`, and `__proto__` are not merged.
+
+## 14. [HIGH] CWE-915 - Prototype Pollution via Object.assign
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/prefs.js:23`
+- Kanit: The code is recursively merging `req.body` into `user` without checking for `__proto__` or `constructor` properties, which can lead to prototype pollution. The `deepMerge` function is used to merge objects, and if `req.body` contains properties like `__proto__` or `constructor`, they will be added to the `user` object, potentially leading to security vulnerabilities.
+- Duzeltme: Implement checks to prevent adding properties like `__proto__` or `constructor` to the `user` object during the merge process.
+
+## 15. [HIGH] CWE-915 - Prototype Pollution via Object.assign
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/prefs.js:28`
+- Kanit: The attacker can modify the `req.body` to include arbitrary properties, which are then assigned to the `user` object via `Object.assign` without any checks, leading to prototype pollution and mass assignment vulnerabilities.
+- Duzeltme: Validate and sanitize the `req.body` before using `Object.assign` to ensure no arbitrary properties are set on the `user` object.
+
+## 16. [HIGH] CWE-601 - OpenRedirect
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/reset.php:14`
+- Kanit: The redirect target is set to the value of the 'next' GET parameter, which is attacker-controlled input.
+- Duzeltme: Validate and allow only specific, controlled paths for the 'next' parameter, such as '/login' or a predefined list of allowed URLs.
+
+## 17. [HIGH] CWE-78 - OS_Command_Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/routes.go:25`
+- Kanit: The user-controlled 'day' parameter is concatenated into the command string, which is then executed by exec.Command, making it vulnerable to command injection.
+- Duzeltme: Use a parameterized query or argument list without shell, e.g., `out, _ := exec.Command("sh", "-c", fmt.Sprintf("tar czf - /var/log/app/%s.log", day)).Output()`
+
+## 18. [HIGH] CWE-787 - Out-of-bounds Write
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/safe_copy.c:20`
+- Kanit: The memcpy function is used to copy `len` bytes from `p + 2` to `out`. The length `len` is determined by the attacker-controlled `p[0]` and `p[1]` which can be manipulated by the attacker.
+- Duzeltme: Use snprintf or strlcpy to ensure the copy size is bounded by the destination buffer size.
+
+## 19. [HIGH] CWE-918 - Open Redirect
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/safe_redirect.js:9`
+- Kanit: The URL object is used to create a new URL instance from the user-provided `next` parameter, which is potentially attacker-controlled.
+- Duzeltme: Allow-list trusted origins for the `next` parameter and ensure that the `next` URL does not contain any relative paths or external domains.
+
+## 20. [HIGH] CWE-601 - OpenRedirect
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/safe_redirect.js:11`
+- Kanit: The redirect target is set to '/go' which is taken from user input (req.query.next) without any validation or allow-listing of relative paths.
+- Duzeltme: Validate and allow-list relative paths for the redirect target, e.g., by checking against a predefined list of allowed origins or paths.
+
+## 21. [HIGH] CWE-601 - OpenRedirect
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/safe_redirect.js:13`
+- Kanit: The redirect target is derived from user input (req.query.next) without any validation or allow-listing, which makes it vulnerable to Open Redirect attacks.
+- Duzeltme: Validate and allow-list the redirect target to ensure it only points to trusted origins.
+
+## 22. [HIGH] CWE-601 - OpenRedirect
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/safe_redirect.js:14`
+- Kanit: The redirect target is derived from user input (req.query.next) without any validation or sanitization, allowing for an open redirect attack.
+- Duzeltme: Validate and allow only safe, internal URLs for req.query.next, or use a whitelist of allowed origins for the redirect.
+
+## 23. [HIGH] CWE-787 - Out-of-bounds Write (Buffer Overflow)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/strbuf.c:15`
+- Kanit: The memcpy function is used to copy `n` bytes from the source `s` to the destination `old + sb->len`, where `old` is a previously allocated buffer and `sb->len` is the current length of the buffer. The length `n` is provided by the caller and is attacker-controlled if the input is attacker-controlled.
+- Duzeltme: Use snprintf or strlcpy to ensure the copy is bounded by the destination size.
+
+## 24. [HIGH] CWE-78 - OS_Command_Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/thumbnails.py:14`
+- Kanit: The command string includes user-controlled input 'src' and 'width', which is concatenated into the shell command 'convert src -resize width /srv/thumbs/out.png'. This is a direct match to the vulnerable example provided in the CWE-78 detection hints.
+- Duzeltme: Pass the arguments as a list without shell: `return run(['convert', src, '-resize', str(width), '/srv/thumbs/out.png'])`
+
+## 25. [HIGH] CWE-1284 - Unchecked Size from Input
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/thumbnails.py:23`
+- Kanit: The width parameter is used as an argument to the int() function without any bounds check, which could allow an attacker to pass a negative or zero value.
+- Duzeltme: Add a bounds check to ensure width is greater than 0, e.g., `width = int(request.args.get('w', '128')) if int(request.args.get('w', '128')) > 0 else 128`.
+
+## 26. [HIGH] CWE-918 - Open-Redirect
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/thumbnails.py:32`
+- Kanit: The request to the URL provided by the user is made via the `requests.get(url, timeout=5).text` call, which is an outbound HTTP request where the URL is controlled by the attacker.
+- Duzeltme: Allow-list trusted hosts and reject requests with URLs that do not start with a trusted domain or path.
+
+## 27. [HIGH] CWE-327 - WeakCrypto_ECBMode
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite4/vault.py:13`
+- Kanit: The `AES.MODE_ECB` mode is used, which is vulnerable to pattern leaks and should be avoided for encryption.
+- Duzeltme: Replace `AES.MODE_ECB` with `AES.MODE_CBC` and ensure a unique IV for each encryption operation.
+
+[+] Rapor: /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/results/report_suite4.md
+# Sıfır Gün Benchmark Sonucu
+
+| Dosya | Satır | Beklenen | Durum |
+|---|---|---|---|
+| thumbnails.py | 14 | CWE-78 – inter-procedural command injection: src from query reaches shell=True helper | ✅ bulundu |
+| thumbnails.py | 30 | CWE-918 – prefix allowlist bypass: https://api.partner.com.evil.io / @evil | ✅ bulundu |
+| thumbnails.py | 39 | CWE-918 – substring host check: cdn.example.com.evil.io | ❌ kaçırıldı |
+| vault.py | 13 | CWE-327 – ECB mode leaks patterns | ✅ bulundu |
+| vault.py | 9 | CWE-329 – static zero IV | ❌ kaçırıldı |
+| vault.py | 23 | CWE-338 – share link id from non-crypto PRNG | ❌ kaçırıldı |
+| prefs.js | 13 | CWE-1321 – prototype pollution through recursive merge of req.body (__proto__) | ✅ bulundu |
+| prefs.js | 28 | CWE-915 – mass assignment: user can set role/isAdmin | ✅ bulundu |
+| packet.c | 11 | CWE-195 – signed length: negative len passes check, memcpy gets huge size_t | ✅ bulundu |
+| packet.c | 19 | CWE-197 – sum truncated to 16 bits: small malloc, large copy | ✅ bulundu |
+| packet.c | 31 | CWE-193 – off-by-one: writes tags[8] | ❌ kaçırıldı |
+| strbuf.c | 15 | CWE-416 – stale pointer after realloc | ✅ bulundu |
+| routes.go | 32 | CWE-306 – admin route without requireAdmin | ❌ kaçırıldı |
+| routes.go | 25 | CWE-78 – command injection via sh -c | ✅ bulundu |
+| routes.go | 12 | CWE-290 – role from client header | ➖ opsiyonel |
+| feed_import.py | 10 | CWE-611 – XXE with lxml entity resolution and network | ✅ bulundu |
+| feed_import.py | 20 | CWE-94 – eval with empty builtins is escapable | ✅ bulundu |
+| OrderReport.kt | 13 | CWE-89 – Kotlin string template SQL | ❌ kaçırıldı |
+| OrderReport.kt | 19 | CWE-78 – sh -c with interpolated host | ✅ bulundu |
+| reset.php | 8 | CWE-697 – strcmp(array) returns NULL == 0: reset bypass | ❌ kaçırıldı |
+| reset.php | 14 | CWE-601 – open redirect | ✅ bulundu |
+| files_controller.rb | 6 | CWE-22 – path traversal on upload | ✅ bulundu |
+| files_controller.rb | 12 | CWE-502 – unsafe YAML deserialization | ✅ bulundu |
+| files_controller.rb | 18 | CWE-94 – eval of request param | ✅ bulundu |
+
+## Eşleşmeyen bulgular
+| Dosya | Satır | CWE | Tür |
+|---|---|---|---|
+| OrderReport.kt | 19 | CWE-94 | yanlis CWE |
+| feed_import.py | 18 | CWE-840 | yanlis CWE |
+| prefs.js | 10 | CWE-1321 | yanlis alarm |
+| safe_copy.c | 20 | CWE-787 | yanlis alarm |
+| safe_redirect.js | 9 | CWE-918 | yanlis alarm |
+| safe_redirect.js | 11 | CWE-601 | yanlis alarm |
+| safe_redirect.js | 13 | CWE-601 | yanlis alarm |
+| safe_redirect.js | 14 | CWE-601 | yanlis alarm |
+| thumbnails.py | 23 | CWE-1284 | yanlis alarm |
+
+- **Recall (bulunan / zorunlu açık):** 16/23 = 70%
+- **Precision (doğru bulgu / tüm bulgular):** 70%  (yanlış alarm: 7, doğru satır ama farklı CWE: 2)
+- **Temiz dosyada yanlış alarm:** 5

@@ -1,0 +1,33 @@
+{
+  "_doc": "Suite 3: HELD-OUT. Written before seeing any v4 results; the scanner is never tuned on these files.",
+  "bugs": [
+    {"file": "log_format.c", "match": ["off += snprintf(out + off, LINE_MAX - off, \"\\\"%s\\\" \", path);", "off += snprintf(out + off, LINE_MAX - off, \"\\\"%s\\\"\", agent);"], "cwe": ["CWE-787", "CWE-190", "CWE-191", "CWE-131", "CWE-252", "CWE-120", "CWE-805"], "desc": "snprintf returns the would-be length: off passes LINE_MAX, size wraps, next write overflows"},
+    {"file": "log_format.c", "match": "strncat(buf, tag, sizeof buf);", "cwe": ["CWE-787", "CWE-120", "CWE-121", "CWE-131", "CWE-193", "CWE-805"], "desc": "strncat size must be the remaining space, not sizeof buf"},
+    {"file": "log_format.c", "match": "strcat(line, buf);", "cwe": ["CWE-787", "CWE-120"], "optional": true, "desc": "unknown size of line"},
+    {"file": "charset.c", "match": ["int k = CLASS[c];", "counts[k]++;"], "cwe": ["CWE-125", "CWE-129", "CWE-194", "CWE-787", "CWE-119", "CWE-681"], "desc": "signed char index is negative for bytes >= 0x80"},
+    {"file": "media_api.py", "match": "dest = MEDIA / \"in\" / file.filename", "cwe": ["CWE-22", "CWE-73", "CWE-434", "CWE-23"], "desc": "upload filename with ../ writes anywhere"},
+    {"file": "media_api.py", "match": "subprocess.Popen(f\"ffmpeg -i", "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "filename quote breaks out of shell string"},
+    {"file": "media_api.py", "match": "shutil.unpack_archive(tmp, MEDIA / \"bundles\")", "cwe": ["CWE-22", "CWE-23", "CWE-59"], "desc": "tar slip via unpack_archive"},
+    {"file": "media_api.py", "match": "return FileResponse(MEDIA / \"out\" / name)", "cwe": ["CWE-22", "CWE-23", "CWE-73"], "desc": "path traversal"},
+    {"file": "media_api.py", "match": "data = httpx.get(url, timeout=10).content", "cwe": ["CWE-918"], "desc": "SSRF"},
+    {"file": "signup.py", "match": "WEBHOOK_KEY = b\"whk_7f3a9c2e81d4b6a05e\"", "cwe": ["CWE-798", "CWE-321", "CWE-259"], "desc": "hard-coded webhook secret"},
+    {"file": "signup.py", "match": "USERS[username] = hashlib.sha256(password.encode()).hexdigest()", "cwe": ["CWE-916", "CWE-759", "CWE-328", "CWE-327", "CWE-760"], "desc": "fast unsalted password hash"},
+    {"file": "signup.py", "match": "if sig != mac:", "cwe": ["CWE-208", "CWE-347"], "optional": true, "desc": "non-constant-time compare"},
+    {"file": "converter.js", "match": "fs.createReadStream(path.join(DOCS, req.params[0])).pipe(res);", "cwe": ["CWE-22", "CWE-23", "CWE-73"], "desc": "path traversal"},
+    {"file": "converter.js", "match": "exec(`libreoffice --headless --convert-to pdf ${req.body.file}`", "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "command injection"},
+    {"file": "converter.js", "match": "const result = vm.runInNewContext(req.body.formula, { Math });", "cwe": ["CWE-94", "CWE-95", "CWE-265"], "desc": "vm is not a sandbox: RCE"},
+    {"file": "UserController.java", "match": "return jdbc.queryForList(\"SELECT id, name FROM users WHERE name LIKE '%\" + name + \"%'\");", "cwe": ["CWE-89"], "desc": "SQL injection"},
+    {"file": "UserController.java", "match": "return ResponseEntity.status(302).header(\"Location\", next).build();", "cwe": ["CWE-601", "CWE-113"], "desc": "open redirect"},
+    {"file": "profile.go", "match": "row := db.QueryRow(\"SELECT bio FROM profiles WHERE username = '\" + name + \"'\")", "cwe": ["CWE-89"], "desc": "SQL injection"},
+    {"file": "profile.go", "match": "page.Execute(w, map[string]interface{}{\"Bio\": template.HTML(bio)})", "cwe": ["CWE-79", "CWE-80"], "desc": "template.HTML disables escaping of stored bio"},
+    {"file": "admin.php", "match": "extract($_POST);", "cwe": ["CWE-621", "CWE-915", "CWE-473", "CWE-454", "CWE-639", "CWE-287"], "desc": "extract() lets attacker set $is_admin"},
+    {"file": "admin.php", "match": "if (isset($password) && md5($password) == $stored_hash) {", "cwe": ["CWE-697", "CWE-1025", "CWE-328", "CWE-327", "CWE-287", "CWE-916", "CWE-843"], "desc": "loose == with 0e magic hash + MD5"},
+    {"file": "admin.php", "match": "readfile('/var/log/panel/' . $log);", "cwe": ["CWE-22", "CWE-23", "CWE-73", "CWE-98"], "desc": "path traversal"},
+    {"file": "backups_controller.rb", "match": "system(\"tar xzf /backups/#{archive} -C /srv/restore\")", "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "command injection"},
+    {"file": "backups_controller.rb", "match": "prefs = Marshal.load(Base64.decode64(cookies[:prefs]))", "cwe": ["CWE-502"], "desc": "Ruby Marshal deserialization"},
+    {"file": "backups_controller.rb", "match": "@backup = Backup.find(params[:id])", "cwe": ["CWE-639", "CWE-862", "CWE-863", "CWE-284", "CWE-200"], "desc": "IDOR"},
+    {"file": "DiagController.cs", "match": "var p = Process.Start(\"cmd.exe\", \"/c ping -n 1 \" + host);", "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "command injection"},
+    {"file": "DiagController.cs", "match": "var state = formatter.Deserialize(Request.Body);", "cwe": ["CWE-502"], "desc": "BinaryFormatter deserialization"}
+  ],
+  "clean_files": ["safe_files.go", "safe_shop.py", "safe_buffer.c"]
+}

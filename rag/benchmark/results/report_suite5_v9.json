@@ -1,0 +1,142 @@
+[
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/AccountController.java",
+    "line": 16,
+    "cwe": "CWE-915",
+    "title": "Mass Assignment and Prototype Pollution",
+    "severity": "high",
+    "evidence": "The attacker-controlled input is directly bound to a domain entity (User) via the @RequestBody annotation, which can lead to prototype pollution and mass assignment vulnerabilities.",
+    "fix": "Use parameterized queries or safe patterns for mass assignment, such as using a DTO (Data Transfer Object) to sanitize and validate the input.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/catalog_api.py",
+    "line": 23,
+    "cwe": "CWE-22",
+    "title": "Path Traversal via Request Variable",
+    "severity": "high",
+    "evidence": "The path traversal vulnerability occurs when the `name` variable, which is derived from the request, is used to construct a file path and passed to `send_file` without proper validation.",
+    "fix": "Resolve the real path using `os.path.realpath` and ensure it starts with the base directory `EXPORTS` before constructing the file path.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/catalog_api.py",
+    "line": 28,
+    "cwe": "CWE-502",
+    "title": "Insecure Deserialization",
+    "severity": "high",
+    "evidence": "The function `df = pd.read_pickle(request.files['sheet'])` deserializes a pickle object from the request.files['sheet'] which is potentially user-controlled.",
+    "fix": "Use JSON-based deserialization methods like `pd.read_json` or `pickle.loads` with a safe pattern.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/catalog_api.py",
+    "line": 43,
+    "cwe": "CWE-862",
+    "title": "IDOR via Document Body Modification",
+    "severity": "high",
+    "evidence": "The handler fetches a document by ID and modifies its body without checking if the current user owns the document, which is a potential IDOR vulnerability.",
+    "fix": "Add ownership check before updating the document body, e.g., `if doc.owner_id != g.user.id and not g.user.is_admin: abort(403)`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/conn.c",
+    "line": 19,
+    "cwe": "CWE-134",
+    "title": "Uncontrolled Format String",
+    "severity": "high",
+    "evidence": "The `syslog(LOG_INFO, line);` call uses `line` as the first argument to `syslog`, which is not a string literal. This violates the CWE-134 detection pattern.",
+    "fix": "Replace `syslog(LOG_INFO, line);` with `syslog(LOG_INFO, \"%s\", line);`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/conn.c",
+    "line": 25,
+    "cwe": "CWE-416",
+    "title": "Use After Free",
+    "severity": "critical",
+    "evidence": "The `c` pointer is used after it was freed in the `handle_line` function, which is a potential use after free vulnerability.",
+    "fix": "Ensure that the `c` pointer is set to NULL after it is freed in the `handle_line` function, and avoid using the pointer after it is freed.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/items.c",
+    "line": 25,
+    "cwe": "CWE-787",
+    "title": "Out-of-bounds Write (Stack and Heap Buffer Overflow)",
+    "severity": "high",
+    "evidence": "The memcpy function is used to copy a fixed-size buffer (sizeof(struct item)) from the input buffer (buf + 4 + i * sizeof(struct item)) to the allocated memory for items. The length of the copy is determined by the attacker-controlled input (i * sizeof(struct item)).",
+    "fix": "Use snprintf or strlcpy to bound the copy by the destination size, and ensure that the length is validated before use.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/ledger.go",
+    "line": 24,
+    "cwe": "CWE-362",
+    "title": "Race Condition on Shared Data",
+    "severity": "critical",
+    "evidence": "The Withdraw function is called concurrently from many HTTP handler goroutines, and the balance is updated without a mutex or transaction, which can lead to a race condition where the balance is updated multiple times, allowing for a double spend attack.",
+    "fix": "Add a mutex or transaction to ensure that the balance is updated atomically in the Withdraw function.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/ledger.go",
+    "line": 36,
+    "cwe": "CWE-22",
+    "title": "Path Traversal via User-Controlled Path Components",
+    "severity": "high",
+    "evidence": "The file path operation is performed using `filepath.Join(dest, f.Name)` where `dest` is a user-controlled parameter and `f.Name` is also user-controlled. This combination can lead to path traversal vulnerabilities if the user can control the path components.",
+    "fix": "Use `os.PathExists` to check if the file exists before creating the target path, and use `filepath.Clean` to ensure the path is safe.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/ledger.go",
+    "line": 38,
+    "cwe": "CWE-22",
+    "title": "Path Traversal",
+    "severity": "high",
+    "evidence": "The code is copying the contents of a file from the uploaded zip to a destination path specified by the user, which is potentially attacker-controlled.",
+    "fix": "Resolve the real path of the destination directory and verify it does not contain '..' or '../' before creating the file.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/theme.php",
+    "line": 10,
+    "cwe": "CWE-98",
+    "title": "File Inclusion via Dynamic Path",
+    "severity": "high",
+    "evidence": "The include statement is vulnerable because the theme path is derived from the attacker-controlled $_GET['theme'] input, which can be manipulated to include arbitrary files.",
+    "fix": "Restrict the allowed themes to a fixed list and use that list for the include statement: `$allowed_themes = ['light', 'dark', 'contrast']; include __DIR__ . '/themes/' . $allowed_themes[$_GET['theme']] . '.php';`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/token_auth.js",
+    "line": 7,
+    "cwe": "CWE-1333",
+    "title": "Regular Expression Denial of Service (ReDoS)",
+    "severity": "high",
+    "evidence": "The regex used in the EMAIL constant contains nested quantifiers which can lead to a Denial of Service (ReDoS) attack if the input is crafted to exploit this vulnerability.",
+    "fix": "Replace the regex with a safer version that does not contain nested quantifiers, such as using non-capturing groups or ensuring the regex is not applied to user-controlled input.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/token_auth.js",
+    "line": 11,
+    "cwe": "CWE-22",
+    "title": "Path Traversal via JWT Kid",
+    "severity": "high",
+    "evidence": "The path to the key file is constructed using `path.join(KEY_DIR, header.kid)` where `header.kid` is derived from the JWT token, which could potentially contain a path traversal attack vector.",
+    "fix": "Verify that `header.kid` does not contain any path traversal characters and ensure that the resulting path does not start with a dot or a double dot (..). Additionally, use `os.path.realpath` to resolve the path and check if it starts with the base directory.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite5/token_auth.js",
+    "line": 31,
+    "cwe": "CWE-601",
+    "title": "OpenRedirect",
+    "severity": "high",
+    "evidence": "The redirect target is set from user input (req.query.redirect) without any validation or sanitization, allowing an attacker to control the redirect URL.",
+    "fix": "Validate and allow-list the redirect URL before performing the redirect.",
+    "stage": "check"
+  }
+]

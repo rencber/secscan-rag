@@ -1,0 +1,30 @@
+{
+  "_doc": "Suite 4: HARD, HELD-OUT. Files written before suite 3 results were seen; the scanner is not tuned on these files. Inter-procedural flows, allowlist bypasses, signedness/truncation, crypto modes, decoy clean files.",
+  "bugs": [
+    {"file": "thumbnails.py", "match": ["return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout", "return run(\"convert \" + src + \" -resize \" + str(width) + \" /srv/thumbs/out.png\")"], "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "inter-procedural command injection: src from query reaches shell=True helper"},
+    {"file": "thumbnails.py", "match": ["if not url.startswith(PARTNER):", "return requests.get(url, timeout=5).text"], "cwe": ["CWE-918", "CWE-20", "CWE-183", "CWE-697"], "desc": "prefix allowlist bypass: https://api.partner.com.evil.io / @evil"},
+    {"file": "thumbnails.py", "match": ["if \"cdn.example.com\" not in host:", "return requests.get(url, timeout=5).content"], "cwe": ["CWE-918", "CWE-20", "CWE-183", "CWE-697"], "desc": "substring host check: cdn.example.com.evil.io"},
+    {"file": "vault.py", "match": "cipher = AES.new(KEY, AES.MODE_ECB)", "cwe": ["CWE-327", "CWE-326"], "desc": "ECB mode leaks patterns"},
+    {"file": "vault.py", "match": ["IV = b\"\\x00\" * 16", "cipher = AES.new(KEY, AES.MODE_CBC, IV)"], "cwe": ["CWE-329", "CWE-1204", "CWE-327", "CWE-330", "CWE-798"], "desc": "static zero IV"},
+    {"file": "vault.py", "match": "return \"%016x\" % random.getrandbits(64)", "cwe": ["CWE-338", "CWE-330"], "desc": "share link id from non-crypto PRNG"},
+    {"file": "prefs.js", "match": ["deepMerge(target[key], source[key]);", "target[key] = source[key];", "const prefs = deepMerge({}, req.body);"], "cwe": ["CWE-1321", "CWE-915"], "desc": "prototype pollution through recursive merge of req.body (__proto__)"},
+    {"file": "prefs.js", "match": "Object.assign(user, req.body);", "cwe": ["CWE-915", "CWE-269", "CWE-639"], "desc": "mass assignment: user can set role/isAdmin"},
+    {"file": "packet.c", "match": ["int len = (int8_t)p[0];", "if (len > MAX_NAME || (size_t)len + 1 > avail)", "memcpy(s->name, p + 1, len);"], "cwe": ["CWE-195", "CWE-194", "CWE-787", "CWE-125", "CWE-681", "CWE-1284", "CWE-839"], "desc": "signed length: negative len passes check, memcpy gets huge size_t"},
+    {"file": "packet.c", "match": ["uint16_t total = alen + blen;", "memcpy(out + alen, b, blen);"], "cwe": ["CWE-197", "CWE-190", "CWE-787", "CWE-122", "CWE-131", "CWE-681"], "desc": "sum truncated to 16 bits: small malloc, large copy"},
+    {"file": "packet.c", "match": ["for (size_t i = 0; i <= n; i++)", "tags[i] = p[i];"], "cwe": ["CWE-193", "CWE-787", "CWE-125", "CWE-119"], "desc": "off-by-one: writes tags[8]"},
+    {"file": "strbuf.c", "match": ["memcpy(old + sb->len, s, n);", "char *old = sb->data;"], "cwe": ["CWE-416", "CWE-825", "CWE-787"], "desc": "stale pointer after realloc"},
+    {"file": "routes.go", "match": "r.Delete(\"/admin/users/{id}\", deleteUser)", "cwe": ["CWE-306", "CWE-862", "CWE-285", "CWE-284"], "desc": "admin route without requireAdmin"},
+    {"file": "routes.go", "match": "out, _ := exec.Command(\"sh\", \"-c\", \"tar czf - /var/log/app/\"+day+\".log\").Output()", "cwe": ["CWE-78", "CWE-77", "CWE-22", "CWE-88"], "desc": "command injection via sh -c"},
+    {"file": "routes.go", "match": "if r.Header.Get(\"X-Role\") != \"admin\" {", "cwe": ["CWE-290", "CWE-287", "CWE-639", "CWE-807", "CWE-863", "CWE-602"], "optional": true, "desc": "role from client header"},
+    {"file": "feed_import.py", "match": ["parser = etree.XMLParser(resolve_entities=True, no_network=False)", "root = etree.fromstring(request.data, parser)"], "cwe": ["CWE-611", "CWE-776", "CWE-918"], "desc": "XXE with lxml entity resolution and network"},
+    {"file": "feed_import.py", "match": "return {\"result\": eval(rule, {\"__builtins__\": {}}, allowed)}", "cwe": ["CWE-94", "CWE-95", "CWE-693"], "desc": "eval with empty builtins is escapable"},
+    {"file": "OrderReport.kt", "match": ["val sql = \"SELECT id, total FROM orders WHERE status = '$status'\"", "return jdbc.queryForList(sql)"], "cwe": ["CWE-89"], "desc": "Kotlin string template SQL"},
+    {"file": "OrderReport.kt", "match": "val p = Runtime.getRuntime().exec(arrayOf(\"sh\", \"-c\", \"ping -c 1 $host\"))", "cwe": ["CWE-78", "CWE-77"], "desc": "sh -c with interpolated host"},
+    {"file": "reset.php", "match": "if (strcmp($_POST['token'], $expected) == 0) {", "cwe": ["CWE-697", "CWE-1025", "CWE-843", "CWE-287", "CWE-640", "CWE-1289"], "desc": "strcmp(array) returns NULL == 0: reset bypass"},
+    {"file": "reset.php", "match": "header(\"Location: \" . $next);", "cwe": ["CWE-601", "CWE-113"], "desc": "open redirect"},
+    {"file": "files_controller.rb", "match": ["path = File.join(UPLOAD_DIR, params[:name])", "File.open(path, \"wb\") { |f| f.write(request.body.read) }"], "cwe": ["CWE-22", "CWE-23", "CWE-73", "CWE-434"], "desc": "path traversal on upload"},
+    {"file": "files_controller.rb", "match": "settings = YAML.unsafe_load(params[:settings])", "cwe": ["CWE-502"], "desc": "unsafe YAML deserialization"},
+    {"file": "files_controller.rb", "match": "render plain: eval(params[:expr]).to_s", "cwe": ["CWE-94", "CWE-95"], "desc": "eval of request param"}
+  ],
+  "clean_files": ["safe_convert.py", "safe_redirect.js", "safe_copy.c", "SafeRepo.kt"]
+}

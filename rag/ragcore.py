@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 import urllib.request
 from pathlib import Path
 
@@ -50,7 +51,15 @@ def embed(texts: list[str], prefix: str) -> np.ndarray:
     out = []
     for i in range(0, len(texts), 16):
         batch = [f"{prefix}: {t}" for t in texts[i : i + 16]]
-        out.extend(_post("/api/embed", {"model": EMBED_MODEL, "input": batch})["embeddings"])
+        for attempt in range(3):   # Ollama can return a transient 500 under memory pressure
+            try:
+                out.extend(_post("/api/embed", {"model": EMBED_MODEL, "input": batch}, timeout=120)["embeddings"])
+                break
+            except (TimeoutError, OSError, KeyError) as e:
+                if attempt == 2:
+                    raise
+                print(f"    [!] embedding cagrisi basarisiz ({type(e).__name__}), {2 * (attempt + 1)} sn sonra tekrar")
+                time.sleep(2 * (attempt + 1))
     v = np.asarray(out, dtype=np.float32)
     return v / (np.linalg.norm(v, axis=1, keepdims=True) + 1e-9)
 
@@ -60,22 +69,29 @@ CHAT_TIMEOUT = int(os.environ.get("SECSCAN_TIMEOUT", "240"))
 
 def chat(system: str, user: str, json_mode: bool = True) -> str:
     """One LLM call. Output length is capped so a small model cannot loop forever
-    in JSON mode; on timeout/error it retries once with a new seed, then gives up
-    with an empty JSON object so the scan continues."""
-    for attempt, seed in enumerate((7, 11)):
+    in JSON mode. Ollama returns HTTP 500 when the model breaks the JSON grammar
+    mid-answer, so after two JSON-mode failures the last try asks for JSON in plain
+    text mode (the caller extracts the {...}). If everything fails it returns ""
+    (not "{}") so the caller can tell "model said safe" from "model never answered"."""
+    tries = [(7, json_mode), (11, json_mode), (13, False)]
+    for attempt, (seed, use_json) in enumerate(tries):
+        content = user if use_json or not json_mode else user + "\n\nAnswer with ONE JSON object only, no other text."
         payload = {
             "model": LLM_MODEL,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}],
             "stream": False,
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 700, "seed": seed},
         }
-        if json_mode:
+        if use_json:
             payload["format"] = "json"
         try:
             return _post("/api/chat", payload, timeout=CHAT_TIMEOUT)["message"]["content"]
         except (TimeoutError, OSError, KeyError, json.JSONDecodeError) as e:
-            print(f"    [!] LLM cagrisi basarisiz ({type(e).__name__}), {'tekrar deneniyor' if attempt == 0 else 'atlaniyor'}")
-    return "{}"
+            last = attempt == len(tries) - 1
+            print(f"    [!] LLM cagrisi basarisiz ({type(e).__name__}), "
+                  f"{'atlaniyor' if last else 'serbest metin modunda tekrar' if attempt == 1 else 'tekrar deneniyor'}")
+            time.sleep(2 * (attempt + 1))
+    return ""
 
 
 # --------------------------------------------------------------------------- knowledge

@@ -66,11 +66,37 @@ Bu adım internet ister. Offline makinede `ollama-linux-amd64.tgz` dosyası önc
 brew install ollama
 ```
 
-Sunucuyu başlatın (ayrı bir terminalde açık kalsın):
+Sunucuyu başlatın (ayrı bir terminalde açık kalsın). `OLLAMA_NO_CLOUD=1` Ollama'nın bulut özelliklerini kapatır, böylece hiçbir istek makineden dışarı çıkmaz:
 
 ```bash
-ollama serve
+OLLAMA_NO_CLOUD=1 ollama serve
 ```
+
+WSL/Ubuntu'da kurulum betiği Ollama'yı bir systemd servisi olarak da başlatır. Servisi kullanmak isterseniz ayarı servise verin:
+
+```bash
+sudo systemctl edit ollama        # açılan dosyaya şunları yazın:
+#   [Service]
+#   Environment="OLLAMA_NO_CLOUD=1"
+sudo systemctl restart ollama
+```
+
+macOS'ta dizüstü kapağı kapanırsa ya da harici diskteki modellerle çalışılıyorsa uyku taramayı keser; uykuyu engellemek için:
+
+```bash
+caffeinate -i env OLLAMA_NO_CLOUD=1 ollama serve
+```
+
+**İnternetsiz çalıştığını doğrulama.** Tarama sürerken başka bir terminalde:
+
+```bash
+# Linux / WSL
+ss -tnp | grep -E "ollama|python"
+# macOS
+lsof -i -P | grep -E "ollama|python"
+```
+
+Yalnızca `127.0.0.1` bağlantıları görünmelidir (python ↔ ollama). Tarayıcı kodunda tek ağ adresi `http://localhost:11434` dir.
 
 Ollama zaten Docker içinde çalışıyorsa (`ollama/ollama` imajı, port 11434) bu adım atlanır. Tarayıcı `http://localhost:11434` adresine bağlanır. Farklı bir adres için `OLLAMA_HOST` verin:
 
@@ -100,11 +126,21 @@ python build_index.py
 Beklenen çıktı:
 
 ```
-[*] 4 dosya, 38 parca bulundu. Embedding modeli: nomic-embed-text
-[+] Index yazildi: .../rag/index  (38 x 768, 3.4 sn)
+[*] 6 dosya, 70 parca bulundu. Embedding modeli: nomic-embed-text
+[+] Index yazildi: .../rag/index  (70 x 768, 5.2 sn)
 ```
 
 Bu adım `knowledge/*.md` dosyalarını `## ` başlıklarından parçalara böler, her parçayı `nomic-embed-text` ile 768 boyutlu vektöre çevirir ve `index/vectors.npy` + `index/chunks.json` olarak kaydeder.
+Ayrı bir vektör veritabanı gerekmez: 70 x 768'lik matris numpy ile bellekte tutulur, arama kosinüs benzerliğidir.
+
+| Bilgi tabanı dosyası | İçerik |
+|---|---|
+| `00_methodology.md` | Kaynak → hedef (source → sink) yöntemi, raporlama, yanlış alarmdan kaçınma |
+| `01_memory_safety.md` | C/C++: taşmalar, OOB okuma, integer overflow/underflow, UAF, double free, format string, TOCTOU, race |
+| `02_injection.md` | SQLi, komut enjeksiyonu, kod/şablon enjeksiyonu, XSS, path traversal, SSRF, XXE, deserialization, ReDoS |
+| `03_auth_crypto_logic.md` | Gömülü sır, yetki/IDOR, kimlik doğrulama, zayıf kripto, rastgelelik, TLS, CSRF, open redirect, mass assignment, upload, iş mantığı |
+| `04_more_classes.md` | Argüman enjeksiyonu, PHP include, JWT algoritma karışıklığı, negatif değerler, NoSQL injection, kontrolsüz boyut/indeks, dil bazlı tehlikeli fonksiyon tablosu |
+| `05_safe_vs_vulnerable.md` | 23 sınıf için yan yana **zafiyetli / güvenli** örnekler ve karar listesi ("şu kontrol varsa güvenli, yoksa zafiyet"), atlatılabilen sahte kontroller (`'..' not in name`, `startsWith('/')`, `url.startswith(trusted)`...). Her aday satır için modele önce bu bölüm verilir |
 Zip içinde hazır bir indeks zaten vardır. Bilgi tabanını değiştirdiğinizde komutu tekrar çalıştırmanız yeterli.
 
 ### A4. Kod tarama
@@ -127,7 +163,7 @@ Seçenekler:
 |---|---|
 | `--out rapor.md` | Markdown rapor + yanında `rapor.json` |
 | `--fast` | HUNT turunu atla, sadece recon'un işaretlediği satırları kontrol et (daha hızlı) |
-| `--no-verify` | İkinci doğrulama turunu atla (daha hızlı, daha çok yanlış alarm) |
+| `--no-verify` | HUNT adaylarının ikinci doğrulama turunu atla (daha hızlı, daha çok yanlış alarm) |
 | `--window 80` | HUNT turundaki pencerenin satır sayısı |
 | `-k 4` | HUNT turunda RAG'dan kaç parça getirileceği |
 
@@ -198,7 +234,7 @@ Ollama ve Open WebUI zaten kuruluysa:
    ```
 
 2. **Embedding'i yerelde tutun:** *Admin Panel → Settings → Documents* bölümünde *Embedding Model Engine* = **Ollama**, model = **nomic-embed-text** seçin. Open WebUI'nin internetten model indirmemesi için Docker'ı `-e OFFLINE_MODE=true` ile başlatın.
-3. **Bilgi tabanını yükleyin:** *Workspace → Knowledge → + Create* ile `SecScan KB` adlı bir koleksiyon açın ve `knowledge/` içindeki 4 `.md` dosyasını yükleyin. Open WebUI bunları otomatik embed eder.
+3. **Bilgi tabanını yükleyin:** *Workspace → Knowledge → + Create* ile `SecScan KB` adlı bir koleksiyon açın ve `knowledge/` içindeki 6 `.md` dosyasını yükleyin. Open WebUI bunları otomatik embed eder.
 4. **Modele bağlayın:** *Workspace → Models → + Create*. Base model = `secscan`, Knowledge = `SecScan KB`. Kaydedin.
 5. **Kullanın:** Yeni sohbette `SecScan` modelini seçip kodu yapıştırın, örneğin: *"Bu koddaki güvenlik açıklarını satır numarasıyla bul"*.
 
@@ -219,25 +255,72 @@ Tarayıcıdan `http://localhost:3000` adresini açın.
 ## Mimari (agentic akış)
 
 ```
-kaynak kod ──► 1. RECON (araç: regex ile riskli satırlar + girdi kaynakları;
-                     │        kesin güvenli kalıplar kodla elenir: sizeof sınırı,
-                     │        sabit string kopyası, realpath + dizin kontrolü...)
+proje ──► 0. CALL GRAPH: hangi fonksiyon hangi dosyadan, hangi argümanla çağrılıyor
+                     │        (girdi başka dosyada alınıp açık bu dosyadaysa model bunu görür)
+                     ▼
+kaynak kod ──► 1. RECON (araçlar, LLM yok):
+                     │   - tek satır kuralları: ~70 tehlikeli fonksiyon kalıbı, 10+ dil
+                     │   - çok satırlı kontroller: alt sınırı olmayan sayı, uzunluk - sabit,
+                     │     bayttan çözülen indeks, döngüde free, snprintf birikimi,
+                     │     işaretli char indeks, <= döngüsü, kilitsiz kontrol-sonra-değiştir,
+                     │     fonksiyonlar arası UAF, sahiplik kontrolü unutulmuş handler,
+                     │     yetki ara katmanı unutulmuş rota
+                     │   - kesin güvenli kalıplar kodla elenir: sizeof sınırı, sabit argüman,
+                     │     realpath/Clean + önek kontrolü, calloc, String() dönüşümü...
                      ▼
               2. RETRIEVE (nomic-embed-text): satırın CWE'sine ait bilgi tabanı
                      │        bölümü + en benzer kalıplar
                      ▼
-              3. CHECK (qwen2.5:3b, JSON): "Bu satır gerçekten sömürülebilir mi?"
-                     │
+              3. CHECK (qwen2.5:3b, JSON): her aday satır için tek odaklı soru
+                     │        "Bu satır gerçekten sömürülebilir mi?" → bulgu
                      ▼
               4. HUNT: regex'in göremediği mantık / yetki / sıfır gün açıkları
-                     │        için açık uçlu tarama
+                     │        için pencere bazlı açık uçlu tarama
                      ▼
-              5. VERIFY: her aday ikinci bir LLM çağrısıyla onaylanır/reddedilir
+              5. VERIFY: HUNT adayları şüpheci ikinci bir LLM çağrısıyla
+                     │        onaylanır/reddedilir (saldırgan girdisi gösterilemezse ret)
                      ▼
               6. REPORT (Markdown + JSON)
 ```
 
+Neden bu tasarım: 3B'lik küçük bir model bütün dosyayı tek seferde inceleyince açıkların çoğunu kaçırıyor. Aynı model **tek bir satır, o satırın CWE bilgisi ve girdi kaynakları** ile sorulduğunda isabetli cevap veriyor. Bu yüzden zor kısım (nereye bakılacağı) araçlara, karar kısmı RAG destekli modele bırakılır.
+
 Sıfır gün tespiti neden çalışıyor: Bilgi tabanı CVE imzaları yerine **zafiyet sınıflarını** (kaynak → hedef akışı, tehlikeli fonksiyonlar, güvenli/güvensiz karşılaştırmaları) öğretir. Model daha önce hiç görülmemiş bir kodda aynı kalıbı tanır.
+
+## Sıfır gün benchmark'ı (internetsiz)
+
+`benchmark/` klasöründe 6 test seti var: 77 kaynak dosya, 122 zorunlu açık, 19 temiz kontrol dosyası, 11 dil (C, C++, C#, Go, Java, JavaScript, Kotlin, PHP, Python, Ruby, Rust).
+Açıkların hiçbiri gerçek bir CVE değil; hepsi bu proje için yazılmış, modelin eğitiminde görmüş olamayacağı kodlardır. Ayrıntı: `benchmark/README.md`.
+
+```bash
+python benchmark/evaluate.py --suite suite6
+```
+
+```
+| ReportsController.cs | 20 | CWE-611 – XXE: resolver enabled | ✅ bulundu |
+| auth.go | 16 | CWE-347 – signing method not checked | ❌ kaçırıldı |
+...
+- **Recall (bulunan / zorunlu açık):** 5/14 = 36%
+- **Precision (doğru bulgu / tüm bulgular):** 62%
+- **Temiz dosyada yanlış alarm:** 3
+```
+
+**Sonuçlar** (M2, 8 GB RAM, `qwen2.5:3b`, tamamen internetsiz). Her set önce **hiç görülmeden** bir kez çalıştırıldı ("ilk görüş"), sonra eksikleri kapatmak için kullanıldı. Gerçek başarıyı gösteren sütun "ilk görüş"tür; "son sürüm" sütunu o setlere bakılarak geliştirildiği için iyimserdir.
+
+| Set | Zorunlu açık | İlk görüş (hold-out) | Son sürüm (ayarlanmış) |
+|---|---|---|---|
+| suite1 | 20 | %45 | %100 |
+| suite2 | 26 | – (ilk çalıştırmadan önce RECON kuralları bu sete bakılarak eklendi) | %100 |
+| suite3 | 25 | %32 | %88 |
+| suite4 (zor) | 23 | %70 | %91 |
+| suite5 (çok zor) | 14 | %50 | %93 |
+| suite6 | 14 | %36 | – (henüz ayarlanmadı) |
+
+Temiz kontrol dosyalarında son sürümün yanlış alarm sayısı suite1–5'te 0'dır.
+
+**Dürüst değerlendirme.** Bilinen açık sınıflarının bilinen kalıplarında (SQLi, komut enjeksiyonu, path traversal, deserialization, XXE, SSRF, zayıf kripto) tarayıcı güvenilirdir. Daha önce hiç görmediği kalıplarda başarı %30–70 arasındadır.
+Kaçırılan açıkların neredeyse tamamı RECON'un hiç aday çıkarmadığı satırlardır: 3B model aday satırı doğru değerlendiriyor ama açık uçlu HUNT turunda yeni açık bulması nadirdir.
+Bu yüzden en etkili iyileştirme yolu bilgi tabanını ve RECON kalıplarını genişletmektir (aşağıya bakın).
 
 ## Bilgi tabanını genişletme
 

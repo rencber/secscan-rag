@@ -1,0 +1,22 @@
+{
+  "_doc": "Suite 6: HELD-OUT for scanner v9. Written while v9 was being measured, before any suite 6 scan; bug shapes not used in suites 1-5 (stored SSRF, str.format injection, autoescape off, signed hash modulo, Path.Combine absolute, XmlUrlResolver, jwt.Parse without method check, Rails public_send).",
+  "bugs": [
+    {"file": "notify.py", "match": ["requests.post(user.webhook_url, json={\"event\": event}, timeout=5)", "g.user.webhook_url = request.json[\"url\"]"], "cwe": ["CWE-918"], "desc": "stored SSRF: webhook URL from user, fetched server-side later"},
+    {"file": "notify.py", "match": "return template.format(user=g.user)", "cwe": ["CWE-134", "CWE-200", "CWE-1336", "CWE-94", "CWE-74"], "desc": "str.format on user template: {user.password_hash} / {user.__class__...} leaks"},
+    {"file": "notify.py", "match": ["tar.extract(member, \"/srv/themes\")", "for member in tar.getmembers():"], "cwe": ["CWE-22", "CWE-23", "CWE-59"], "desc": "tar slip via extract() loop"},
+    {"file": "mailer.py", "match": ["env = Environment(loader=FileSystemLoader(\"/srv/mail\"), autoescape=False)", "return tpl.render(inviter=inviter_name, team=team_name)"], "cwe": ["CWE-79", "CWE-80", "CWE-116"], "desc": "autoescape disabled for HTML mail with user-controlled names"},
+    {"file": "cache.c", "match": ["struct entry *e = table[hash(key) % BUCKETS];", "int b = hash(key) % BUCKETS;", "table[b] = e;"], "cwe": ["CWE-129", "CWE-125", "CWE-787", "CWE-190", "CWE-681", "CWE-195"], "desc": "signed hash: negative % gives negative index"},
+    {"file": "cache.c", "match": "memcpy(e->value, value, vlen);", "cwe": ["CWE-787", "CWE-120", "CWE-122"], "desc": "vlen not checked against 256"},
+    {"file": "git_api.js", "match": "const out = execSync('git -C /srv/repos/' + req.params.name + ' log --oneline -n 20');", "cwe": ["CWE-78", "CWE-77", "CWE-22"], "desc": "command injection"},
+    {"file": "git_api.js", "match": "const hash = crypto.createHash('md5').update(req.body.password).digest('hex');", "cwe": ["CWE-916", "CWE-327", "CWE-328", "CWE-759"], "desc": "md5 password hash"},
+    {"file": "git_api.js", "match": "res.cookie('sid', crypto.randomBytes(16).toString('hex'));", "cwe": ["CWE-1004", "CWE-614", "CWE-287", "CWE-384"], "optional": true, "desc": "session cookie without httpOnly/secure; login never checks password"},
+    {"file": "ReportsController.cs", "match": ["var full = Path.Combine(Root, name);", "return PhysicalFile(full, \"application/pdf\");"], "cwe": ["CWE-22", "CWE-23", "CWE-36", "CWE-73"], "desc": "Path.Combine with absolute/.. name"},
+    {"file": "ReportsController.cs", "match": ["doc.XmlResolver = new XmlUrlResolver();", "doc.Load(Request.Body);"], "cwe": ["CWE-611", "CWE-776"], "desc": "XXE: resolver enabled"},
+    {"file": "auth.go", "match": ["tok, err := jwt.Parse(raw, func(t *jwt.Token) (interface{}, error) {", "return hmacKey, nil"], "cwe": ["CWE-347", "CWE-327", "CWE-345", "CWE-287"], "desc": "signing method not checked (alg confusion); key empty"},
+    {"file": "auth.go", "match": ["var hmacKey = []byte(loadKey())", "func loadKey() string { return \"\" }"], "cwe": ["CWE-321", "CWE-798", "CWE-1391", "CWE-330"], "optional": true, "desc": "empty HMAC key"},
+    {"file": "orders_controller.rb", "match": "@orders = Order.where(\"status = '#{params[:status]}'\").limit(50)", "cwe": ["CWE-89"], "desc": "SQL injection via string interpolation in where"},
+    {"file": "orders_controller.rb", "match": "Order.public_send(params[:op], params[:ids])", "cwe": ["CWE-470", "CWE-94", "CWE-913", "CWE-74"], "desc": "unsafe reflection: attacker chooses method (destroy_all, delete_all...)"},
+    {"file": "orders_controller.rb", "match": "redirect_to params[:back]", "cwe": ["CWE-601"], "desc": "open redirect"}
+  ],
+  "clean_files": ["safe_mailer.py", "safe_hash.c", "SafeReports.cs", "safe_orders.rb"]
+}

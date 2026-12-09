@@ -1,0 +1,302 @@
+[
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/DiagController.cs",
+    "line": 19,
+    "cwe": "CWE-502",
+    "title": "Deserialization Vulnerability",
+    "severity": "high",
+    "evidence": "The BinaryFormatter.Deserialize method is vulnerable to deserialization attacks if the input is not properly validated or sanitized.",
+    "fix": "Use a safer deserialization method like JsonFormatter or validate the input before deserializing.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/DiagController.cs",
+    "line": 20,
+    "cwe": "CWE-502",
+    "title": "Insecure Deserialization",
+    "severity": "high",
+    "evidence": "The code deserializes bytes from the Request.Body, which is attacker-controlled input, without using a safe pattern (SafeFormatter or SafeLoad).",
+    "fix": "Replace `formatter.Deserialize(Request.Body)` with `SafeFormatter.Deserialize(Request.Body)` and ensure SafeFormatter uses a safe deserialization mechanism.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/UserController.java",
+    "line": 17,
+    "cwe": "CWE-89",
+    "title": "SQL Injection via LIKE clause",
+    "severity": "high",
+    "evidence": "The SQL query is constructed using user-controlled input (name) concatenated directly into the SQL string, which is a common SQL injection vulnerability.",
+    "fix": "Use parameterized queries to prevent SQL injection, e.g., `jdbc.queryForList(\"SELECT id, name FROM users WHERE name LIKE ?\", new Object[]{\"%\" + name + \"%\"}, new String[]{\"%\"});\"",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/UserController.java",
+    "line": 22,
+    "cwe": "CWE-601",
+    "title": "OpenRedirect",
+    "severity": "high",
+    "evidence": "The redirect target is set to a parameter `next` which is taken from user input without any validation or sanitization.",
+    "fix": "Validate and allow only safe relative paths for the `next` parameter in the `callback` method.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/admin.php",
+    "line": 5,
+    "cwe": "CWE-621",
+    "title": "Improper Access Control",
+    "severity": "high",
+    "evidence": "The $_POST variables are extracted and can be manipulated by an attacker through the request, allowing them to control the $_POST variables.",
+    "fix": "Use parameterized queries or input validation to ensure that $_POST variables are properly sanitized and validated before use.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/admin.php",
+    "line": 7,
+    "cwe": "CWE-916",
+    "title": "WeakPasswordHashing",
+    "severity": "high",
+    "evidence": "The password is hashed using a weak hash function (md5) which is a common vulnerability (CWE-916). This makes the password hash vulnerable to precomputed hash attacks.",
+    "fix": "Use a stronger hashing algorithm like bcrypt or Argon2id for password hashing.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/admin.php",
+    "line": 7,
+    "cwe": "CWE-697",
+    "title": "Weak Password Hashing",
+    "severity": "high",
+    "evidence": "The code is comparing the MD5 hash of the password with a stored hash, which is a known insecure practice. The attacker-controlled input is used in the comparison.",
+    "fix": "Use a secure password hashing mechanism like bcrypt or Argon2 instead of MD5.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/admin.php",
+    "line": 14,
+    "cwe": "CWE-22",
+    "title": "Path Traversal via Attacker-Controlled Input",
+    "severity": "high",
+    "evidence": "The code uses an attacker-controlled input ($log) to construct a file path ('/var/log/panel/' . $log) which could potentially lead to path traversal vulnerabilities.",
+    "fix": "Use os.path.realpath or equivalent to resolve the real path of the log file and ensure it does not start with a directory separator.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/backups_controller.rb",
+    "line": 5,
+    "cwe": "CWE-78",
+    "title": "OS_Command_Injection",
+    "severity": "high",
+    "evidence": "The code uses `system` to execute a shell command with user-provided `archive` parameter, which is a potential injection point.",
+    "fix": "Use `subprocess.run` with an argument list instead of `system` to prevent shell command execution. For example: `subprocess.run(['tar', 'xzf', '/backups/' + archive, '-C', '/srv/restore'])`.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/backups_controller.rb",
+    "line": 10,
+    "cwe": "CWE-502",
+    "title": "Insecure Deserialization",
+    "severity": "high",
+    "evidence": "The code deserializes a Base64 encoded string from the cookies, which could potentially be manipulated by an attacker.",
+    "fix": "Replace Marshal with JSON.parse for deserialization, ensuring the data is validated and sanitized.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/backups_controller.rb",
+    "line": 15,
+    "cwe": "CWE-639",
+    "title": "IDOR via Client-Supplied ID",
+    "severity": "high",
+    "evidence": "The controller fetches a backup object by a client-supplied ID without any checks, allowing any user to access any backup.",
+    "fix": "Add ownership checks to ensure the user can only access their own backups.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/charset.c",
+    "line": 11,
+    "cwe": "CWE-125",
+    "title": "Out-of-bounds Read",
+    "severity": "high",
+    "evidence": "The index 'c' is used as an array index in the CLASS array, which can lead to out-of-bounds reads if 'c' is negative or out of the array bounds.",
+    "fix": "Ensure that the input character 'c' is within the bounds of the CLASS array by adding a check, e.g., `if (c >= 0 && c < 256) int k = CLASS[c];`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/converter.js",
+    "line": 13,
+    "cwe": "CWE-22",
+    "title": "Path Traversal via req.params[0]",
+    "severity": "high",
+    "evidence": "The path traversal vulnerability occurs when the path is constructed using `req.params[0]` which is attacker-controlled, and then passed to `fs.createReadStream`.",
+    "fix": "Use `path.join` with a fixed base directory and ensure the resulting path does not contain '..' or '../' sequences. For example, `fs.createReadStream(path.join(DOCS, req.params[0]), { start: 0 }).pipe(res);` to prevent path traversal.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/converter.js",
+    "line": 17,
+    "cwe": "CWE-78",
+    "title": "OS_Command_Injection",
+    "severity": "high",
+    "evidence": "The `exec` function is used to execute a command, which is vulnerable to OS Command Injection if the `req.body.file` is not properly sanitized.",
+    "fix": "Use an argument list without a shell (`exec([",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/converter.js",
+    "line": 17,
+    "cwe": "CWE-94",
+    "title": "Code Injection (exec)",
+    "severity": "high",
+    "evidence": "The `exec` function is called with a string that includes user-controlled input (`req.body.file`), which can lead to code injection if the input is not properly sanitized.",
+    "fix": "Sanitize the user-controlled input `req.body.file` to prevent code injection attacks. For example, validate the file extension or use a whitelist of allowed file types.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/converter.js",
+    "line": 23,
+    "cwe": "CWE-94",
+    "title": "Code Injection (Code in New Context)",
+    "severity": "high",
+    "evidence": "The `req.body.formula` is used in `vm.runInNewContext` which can lead to code execution if the formula is dynamically evaluated by the user.",
+    "fix": "Validate and sanitize the `req.body.formula` before passing it to `vm.runInNewContext` to prevent code execution. Use a safe mathematical library or a safe evaluation function if possible.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/log_format.c",
+    "line": 9,
+    "cwe": "CWE-787",
+    "title": "Buffer Overflow via snprintf",
+    "severity": "high",
+    "evidence": "The `snprintf` function is used to format the output string `out` with the IP address `ip`. The buffer size is determined by `LINE_MAX - off`, which is attacker-controlled as `LINE_MAX` is a constant defined in the header file and `off` is incremented in each call to `snprintf`.",
+    "fix": "Use snprintf with a minimum buffer size to prevent overflow, e.g., `snprintf(out + off, LINE_MAX, \"%s \", ip);`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/log_format.c",
+    "line": 10,
+    "cwe": "CWE-787",
+    "title": "Buffer Overflow via snprintf",
+    "severity": "high",
+    "evidence": "The `snprintf` function is used to format the output string `out` with the provided `path` and append it to the `off` position in the buffer. The buffer size is defined as `LINE_MAX` which is 256. However, the `snprintf` function is called with `LINE_MAX - off` as the second argument, which could potentially be larger than `LINE_MAX` if `off` is not properly checked or limited.",
+    "fix": "Ensure that `LINE_MAX - off` does not exceed `LINE_MAX` by adding a check to limit the number of characters written to the buffer. For example, use `snprintf` with a minimum size of `LINE_MAX` and ensure that the total length does not exceed `LINE_MAX`.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/log_format.c",
+    "line": 18,
+    "cwe": "CWE-787",
+    "title": "Out-of-bounds Write via strcat",
+    "severity": "high",
+    "evidence": "The `strcat` function is used to append a fixed-size `buf` to the `line` string, which is a potential out-of-bounds write if `buf` is larger than the remaining space in `line`.",
+    "fix": "Use `strlcat` instead of `strcat` to ensure the destination buffer does not overflow.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/media_api.py",
+    "line": 16,
+    "cwe": "CWE-22",
+    "title": "Path Traversal via Filename",
+    "severity": "high",
+    "evidence": "The file path is constructed by concatenating the 'in' directory with the filename provided in the request, which could lead to path traversal if the filename includes a path component.",
+    "fix": "Use os.path.join to construct the path and add checks to ensure the path does not exceed a certain length or directory boundaries.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/media_api.py",
+    "line": 17,
+    "cwe": "CWE-22",
+    "title": "Path Traversal via File Upload",
+    "severity": "high",
+    "evidence": "The file path used in the `dest.write_bytes(await file.read())` call is derived from the `file.filename` attribute, which is likely populated with attacker-controlled input from the `UploadFile` object. This can lead to path traversal vulnerabilities if the filename contains a path component that is not properly sanitized.",
+    "fix": "Ensure that the filename is validated and sanitized before using it to write to the destination. For example, use `os.path.join` to ensure that the filename does not start with a directory traversal sequence.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/media_api.py",
+    "line": 18,
+    "cwe": "CWE-78",
+    "title": "OS_Command_Injection",
+    "severity": "critical",
+    "evidence": "The command string is constructed using user-controlled input (file.filename) and passed to subprocess.Popen with shell=True, which can lead to arbitrary command execution.",
+    "fix": "Use subprocess.run with a list of arguments instead of shell=True, e.g., `subprocess.run(['ffmpeg', '-i', str(dest), '-vf', 'scale=320:-1', str(dest) + '.jpg'])`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/media_api.py",
+    "line": 25,
+    "cwe": "CWE-22",
+    "title": "Path Traversal via Upload File",
+    "severity": "high",
+    "evidence": "The file path used in `tmp.write_bytes(await file.read())` is derived from the `file` object, which is uploaded by the client and thus attacker-controlled. This path can be manipulated to include arbitrary paths, leading to a path traversal vulnerability.",
+    "fix": "Use `os.path.realpath` on the file path before writing to ensure it does not contain relative paths or symlinks.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/media_api.py",
+    "line": 26,
+    "cwe": "CWE-22",
+    "title": "Path Traversal via Upload",
+    "severity": "high",
+    "evidence": "The path to the archive is constructed using the `tmp` variable, which is populated with data from the request. This path can be manipulated by an attacker to include arbitrary paths, leading to a path traversal vulnerability.",
+    "fix": "Use `os.path.realpath` to resolve the real path of `tmp` and verify it starts with the base directory before unpacking the archive.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/media_api.py",
+    "line": 32,
+    "cwe": "CWE-22",
+    "title": "Path Traversal via File Path Variable",
+    "severity": "high",
+    "evidence": "The file path is derived from the 'name' variable, which is attacker-controlled input. The FileResponse function uses the path directly without any checks or safe patterns.",
+    "fix": "Use os.path.realpath to resolve the real path and verify it starts with the base directory (MEDIA directory).",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/media_api.py",
+    "line": 37,
+    "cwe": "CWE-918",
+    "title": "Server-Side Request Forgery (SSRF)",
+    "severity": "high",
+    "evidence": "The `httpx.get(url, timeout=10).content` call is making an outbound HTTP request where the URL is derived from the `url` parameter, which is attacker-controlled input.",
+    "fix": "Validate and allow-list the `url` parameter to ensure it only contains expected hostnames and paths, and does not allow for external network requests.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/media_api.py",
+    "line": 38,
+    "cwe": "CWE-22",
+    "title": "Path Traversal via URL Parameter",
+    "severity": "high",
+    "evidence": "The path to the file being written is constructed from the attacker-controlled `url` parameter, which could potentially be manipulated to include a path traversal attack.",
+    "fix": "Validate and sanitize the `url` parameter to ensure it does not contain path traversal sequences and resolve any relative paths to absolute paths before writing to the file system.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/profile.go",
+    "line": 14,
+    "cwe": "CWE-89",
+    "title": "SQL_Injection",
+    "severity": "high",
+    "evidence": "The SQL query is constructed using user-controlled input (name) concatenated directly into the SQL string, which is a vulnerable pattern for SQL injection.",
+    "fix": "Use parameterized queries to prevent SQL injection, e.g., `row := db.QueryRow(`SELECT bio FROM profiles WHERE username = ?`, name)",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/profile.go",
+    "line": 17,
+    "cwe": "CWE-79",
+    "title": "Stored Cross-Site Scripting (XSS)",
+    "severity": "high",
+    "evidence": "The code concatenates user-controlled input (`bio`) with HTML markup using `template.HTML(bio)` which disables escaping. This allows for potential XSS attacks.",
+    "fix": "Use `html/template`'s built-in escaping or manually escape the `bio` variable before passing it to `page.Execute`.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite3/signup.py",
+    "line": 16,
+    "cwe": "CWE-916",
+    "title": "Weak Cryptographic Primitive",
+    "severity": "high",
+    "evidence": "The password is hashed using a weak hashing function (SHA-256) without a salt, which is a common vulnerability when using the same function for both password storage and verification.",
+    "fix": "Use a strong hashing function like bcrypt or scrypt for password storage and ensure that the same function is not used for both storage and verification.",
+    "stage": "check"
+  }
+]
