@@ -39,6 +39,11 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"(?i)[\"']SELECT\s[^\"']*\bFROM\s+\w+\s+WHERE\s+id\s*=\s*(\?|%s|:\w+|\$1)\s*[\"']", "row fetched only by id (ownership checked?)", "CWE-639"),
+    (r"(?i)\b\w*(token|code|otp|secret|nonce|password|passwd)\w*\s*=\s*(rand|Random\.rand|mt_rand|Math\.random|random\.randint|random\.choice|random\.random)\s*\(", "security token from a non-cryptographic random generator", "CWE-338"),
+    (r"\bredirect(_to)?\s*\(?\s*params\[|\bredirect\s*\(\s*request\.(args|GET|query_params)", "redirect to a URL taken from the request", "CWE-601"),
+    (r"->(forceFill|fill|update|create)\s*\(\s*\$request->(all|except|input|post)\s*\(|\.(update|create|assign_attributes)\s*\(\s*params\.permit!", "model filled with all request fields (mass assignment)", "CWE-915"),
+    (r"TypeNameHandling\s*=\s*TypeNameHandling\.(Auto|All|Objects|Arrays)", "Json.NET type name handling enabled (deserialization gadgets)", "CWE-502"),
     (r"\.objects\b[^\n]*\.get\s*\(\s*(pk|id)\s*=\s*\w+\s*\)", "Django object fetched by id without an owner filter", "CWE-639"),
     (r"RequireSignedTokens\s*=\s*false|ValidateIssuerSigningKey\s*=\s*false|SignatureValidator\s*=\s*\(|ValidateIssuer\w*\s*=\s*false[^\n]*ValidateAudience\s*=\s*false", "JWT signature validation disabled", "CWE-347"),
     (r"\brand\.(New|Seed)\s*\(\s*(rand\.NewSource\s*\(\s*)?time\.Now\(\)|\bsrand\s*\(\s*time\s*\(", "math/rand seeded with the clock (predictable)", "CWE-338"),
@@ -232,6 +237,12 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
             names = [x for t in mm for x in t if x]
             if names and all(re.search(r"\$" + v + r"\s*=\s*(self::|static::)?[A-Z_]+\[|\$" + v + r"\s*=[^;\n]*\?\s*['\"][\w ]*['\"]\s*:\s*['\"]|in_array\s*\(\s*\$" + v, prev) for v in names):
                 return True   # every SQL fragment comes from an allow-list
+    if cwe == "CWE-639" and re.search(r"(?i)WHERE\s+id\s*=", code) and not re.search(r"\b(req|body|input|payload|dto|params)\.\w+|params\[", code):
+        prev = "\n".join(lines[max(0, n - 4):n])
+        if re.search(r"(?i)user_id|owner|uid\b", code) or not re.search(r"(?i)current_user|\buid\b|request\.user|@(app|router)\.(get|put|delete|patch)", prev):
+            return True   # already scoped, or not a request handler
+    if cwe == "CWE-79" and re.search(r"setContentType\s*\(\s*\"(text/plain|application/json)", "\n".join(lines[max(0, n - 4):n])):
+        return True   # non-HTML response
     if cwe == "CWE-129":
         m = re.search(r"\[\s*(\w+)\s*\(", code)
         if m and re.search(r"\b(unsigned(\s+(int|long|char))?|size_t|uint\d*_t)\s+\*?" + re.escape(m.group(1)) + r"\s*\(", "\n".join(lines)):

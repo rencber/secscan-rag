@@ -1,0 +1,162 @@
+[
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/AccountController.php",
+  "line": 22,
+  "cwe": "CWE-915",
+  "title": "Mass-Assignment Vulnerability",
+  "severity": "high",
+  "evidence": "The `forceFill` method is used to update the user model with the provided fields, which could include any fields from the request if not filtered properly.",
+  "fix": "Implement a whitelist of fields to be updated using `forceFill` and ensure that only allowed fields are passed from the request.",
+  "stage": "check"
+ },
+ {
+  "line": 30,
+  "cwe": "CWE-862",
+  "title": "Missing Authorization",
+  "severity": "high",
+  "evidence": "if (!Hash::check($request->input('current'), $user->password)) {",
+  "fix": "Use a secure password hashing library and ensure that the password is checked against a secure hash function (e.g., bcrypt) and that the user is authenticated before attempting to check the password.",
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/AccountController.php",
+  "stage": "hunt"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/InvoiceImportServlet.java",
+  "line": 18,
+  "cwe": "CWE-611",
+  "title": "XML External Entity (XXE) Vulnerability",
+  "severity": "high",
+  "evidence": "The DocumentBuilderFactory instance is created with default settings, which enable external entity resolution. This means the XML parser could potentially be exploited to perform an XML External Entity (XXE) attack.",
+  "fix": "Disable external entity resolution by setting the feature to false: `f.setFeature('http://apache.org/xml/features/disallow-doctype-decl', true);`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/LayoutController.cs",
+  "line": 28,
+  "cwe": "CWE-502",
+  "title": "Insecure Deserialization",
+  "severity": "high",
+  "evidence": "The LayoutController uses `TypeNameHandling = TypeNameHandling.Auto` which enables deserialization of objects from JSON, making it vulnerable to insecure deserialization if the input is not properly sanitized.",
+  "fix": "Disable `TypeNameHandling` and use `TypeNameHandling = TypeNameHandling.None` for deserialization.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/batch.c",
+  "line": 33,
+  "cwe": "CWE-787",
+  "title": "Stack Buffer Overflow",
+  "severity": "high",
+  "evidence": "The memcpy function is used to copy a fixed-size struct record from the input buffer to the allocated memory for the batch items, but the length of the copy is not bounded by the destination buffer size.",
+  "fix": "Bound the length of the memcpy call by the size of the destination buffer, e.g., `memcpy(&out->items[i], body + (size_t)i * sizeof(struct record), sizeof(struct record));` should be changed to `memcpy(&out->items[i], body + (size_t)i * sizeof(struct record), MIN(sizeof(struct record), out->items[i].count * sizeof(struct record)));` where `out->items[i].count` is the size of the struct record.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/exports.go",
+  "line": 19,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via Dataset",
+  "severity": "high",
+  "evidence": "The function `archivePath` constructs a file path using `filepath.Join` which combines the `exportRoot` directory with the `req.Dataset` and a `.tar.gz` extension. If `req.Dataset` is attacker-controlled, an attacker could potentially construct a path that leads to a sensitive location or even outside the controlled directory.",
+  "fix": "Ensure that the `req.Dataset` is validated and sanitized before constructing the file path. For example, check if the `req.Dataset` contains any '..' or '../' sequences and reject such requests. Additionally, ensure that the constructed path does not exceed the allowed directory depth.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/exports.go",
+  "line": 24,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via Query Parameter",
+  "severity": "high",
+  "evidence": "The function `download` uses the `name` parameter from the query to construct the file path using `filepath.Join(exportRoot, name)`. This can lead to path traversal if the `name` parameter contains a path traversal sequence like '../' or an absolute path.",
+  "fix": "Verify that the `name` parameter does not contain path traversal sequences and ensure it does not start with a slash. Additionally, canonicalize the path using `filepath.Clean` before joining with `exportRoot`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/exports.go",
+  "line": 33,
+  "cwe": "CWE-78",
+  "title": "OS_Command_Injection",
+  "severity": "high",
+  "evidence": "The script variable concatenates user-provided `req.Format` and `archivePath(req)` values, which are attacker-controlled, and then executes this command using `exec.Command` with `shell=True`.",
+  "fix": "Use `os.Command` instead of `exec.Command` to avoid shell execution, or parameterize the command string with placeholders and use `os.Command` with a list of arguments.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/hooks.controller.ts",
+  "line": 22,
+  "cwe": "CWE-347",
+  "title": "Unverified JWT Decoding",
+  "severity": "high",
+  "evidence": "The JWT is decoded without verifying the signature, allowing the attacker to manipulate the token.",
+  "fix": "Pin the algorithm server-side: `jwt.decode(token, key, algorithms=['RS256'])`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/hooks.controller.ts",
+  "line": 34,
+  "cwe": "CWE-918",
+  "title": "SSRF via Attacker-Controlled URL",
+  "severity": "high",
+  "evidence": "The `axios.get` call uses the `dto.target` which is an attacker-controlled input. This can lead to a Server-Side Request Forgery (SSRF) attack where the attacker-controlled URL can be used to make unintended requests to internal or external systems.",
+  "fix": "Validate and allow-list the `dto.target` to ensure it does not contain internal or external URLs that could be used for SSRF attacks.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/orders_api.py",
+  "line": 30,
+  "cwe": "CWE-89",
+  "title": "SQL Injection via ORDER BY Clause",
+  "severity": "high",
+  "evidence": "The SQL query is built by concatenating user-provided `order` variable with fixed SQL statement, which is a SQL injection vulnerability.",
+  "fix": "Use parameterized queries: `return 'SELECT id, total, status FROM orders WHERE user_id = ? AND status = ? ORDER BY ?'` and pass parameters as a tuple: `get_conn().execute(build_listing_sql(opts), (uid, opts.status, order))`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/orders_api.py",
+  "line": 41,
+  "cwe": "CWE-639",
+  "title": "IDOR via Order ID",
+  "severity": "high",
+  "evidence": "The row is fetched by the `id` parameter without a check if the user owns the order, which could lead to unauthorized access.",
+  "fix": "Add a check to ensure the user owns the order before fetching it, e.g., `row = get_conn().execute('SELECT * FROM orders WHERE id = ? AND user_id = ?', (order_id, uid)).fetchone()`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/preview.js",
+  "line": 22,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The request URL is constructed from the user-provided `url` query parameter, which is attacker-controlled. The `safeTarget` function does not validate the URL against a whitelist or perform a bounds check, making it vulnerable to SSRF attacks.",
+  "fix": "Validate the URL against a whitelist of allowed hosts and ensure the port is not specified. Additionally, block private and loopback IP addresses.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/reset.rb",
+  "line": 5,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The `DB = Sequel.connect(ENV.fetch('DATABASE_URL'))` line is making an outbound request to the database, which is controlled by the attacker through the `DATABASE_URL` environment variable. This is a potential SSRF vulnerability.",
+  "fix": "Validate and sanitize the `DATABASE_URL` environment variable to ensure it does not contain any attacker-controlled inputs that could lead to an SSRF attack.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/reset.rb",
+  "line": 10,
+  "cwe": "CWE-338",
+  "title": "Insecure Randomness",
+  "severity": "high",
+  "evidence": "The token is generated using a predictable sequence (rand(36**12)) and then converted to a string, which is not secure for use as a cryptographic token.",
+  "fix": "Use a CSPRNG like `SecureRandom` or `secrets.token_urlsafe` for generating the token.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite15/reset.rb",
+  "line": 31,
+  "cwe": "CWE-601",
+  "title": "OpenRedirect",
+  "severity": "high",
+  "evidence": "The redirect target is taken directly from the attacker-controlled `params[:next]` input, which is not sanitized or validated.",
+  "fix": "Validate and allow only relative paths for `params[:next]`, ensuring it does not start with a slash or contain a scheme.",
+  "stage": "check"
+ }
+]

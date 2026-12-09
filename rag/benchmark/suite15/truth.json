@@ -1,0 +1,19 @@
+{
+  "_doc": "Suite 15: HELD-OUT for scanner v20, written blind (author did not read the scanner or other suites).",
+  "bugs": [
+    {"file": "orders_api.py", "match": ["order = f\"{opts.sort}", "rows = get_conn().execute(build_listing_sql(opts)"], "cwe": ["CWE-89", "CWE-943", "CWE-20"], "desc": "SQL injection: user-controlled sort field concatenated into ORDER BY via helper"},
+    {"file": "orders_api.py", "match": "\"SELECT * FROM orders WHERE id = ?\", (order_id,)", "cwe": ["CWE-639", "CWE-862", "CWE-285", "CWE-284"], "desc": "IDOR: order fetched by id without checking it belongs to the current user"},
+    {"file": "exports.go", "match": "c.File(filepath.Join(exportRoot, name))", "cwe": ["CWE-22", "CWE-23", "CWE-73"], "desc": "Path traversal: query param joined to export root and served"},
+    {"file": "exports.go", "match": ["script := \"dump-dataset --format \"", "exec.Command(\"/bin/sh\", \"-c\", script)"], "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "OS command injection: JSON body fields built into sh -c string"},
+    {"file": "InvoiceImportServlet.java", "match": ["DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();", "return b.parse(in);"], "cwe": ["CWE-611", "CWE-776", "CWE-827"], "desc": "XXE: request body parsed with default DocumentBuilderFactory, entity content echoed back"},
+    {"file": "hooks.controller.ts", "match": "jwt.decode(token)", "cwe": ["CWE-347", "CWE-287", "CWE-345", "CWE-290"], "desc": "JWT decoded without signature verification and used for tenant authorization"},
+    {"file": "hooks.controller.ts", "match": "axios.get(dto.target", "cwe": ["CWE-918"], "desc": "SSRF: server fetches user-supplied URL and returns response body"},
+    {"file": "reset.rb", "match": "rand(36**12)", "cwe": ["CWE-330", "CWE-338", "CWE-340", "CWE-640"], "desc": "Password reset token generated with non-cryptographic Kernel#rand"},
+    {"file": "reset.rb", "match": "redirect params[:next]", "cwe": ["CWE-601"], "desc": "Open redirect via unvalidated next parameter"},
+    {"file": "reset.rb", "match": "session[:user_id] = row[:user_id]", "cwe": ["CWE-384"], "desc": "Session not regenerated when logging user in after reset (session fixation)", "optional": true},
+    {"file": "batch.c", "match": ["uint32_t bytes = count * (uint32_t)sizeof(struct record);", "memcpy(&out->items[i]"], "cwe": ["CWE-190", "CWE-680", "CWE-787", "CWE-122", "CWE-125", "CWE-131"], "desc": "Integer overflow in count*size allocation bypasses length check, loop overflows heap buffer"},
+    {"file": "AccountController.php", "match": "forceFill($request->except(", "cwe": ["CWE-915", "CWE-269", "CWE-639"], "desc": "Mass assignment: forceFill with all request fields lets users set role/is_admin etc."},
+    {"file": "LayoutController.cs", "match": ["TypeNameHandling = TypeNameHandling.Auto", "JsonConvert.DeserializeObject<DashboardLayout>(json, Settings)"], "cwe": ["CWE-502", "CWE-470"], "desc": "Insecure deserialization: Json.NET TypeNameHandling.Auto with List<object> on request body"}
+  ],
+  "clean_files": ["AuditLogController.kt", "thumbs.rs", "preview.js"]
+}
