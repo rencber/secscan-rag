@@ -5,16 +5,14 @@
 | | |
 |---|---|
 | **Ders** | Betik Dilleri / Güvenli Kodlama – SecScrProject2026 |
-| **Grup No** | `<GRUP NO>` |
+| **Grup No** | 1 |
 | **Lisans** | [MIT](LICENSE) |
 
 ## Grup Üyeleri
 
 | Ad Soyad | Öğrenci No | Rol |
 |---|---|---|
-| `<Ad Soyad>` | `<No>` | Grup temsilcisi, bilgi tabanı |
-| `<Ad Soyad>` | `<No>` | Tarayıcı (scan.py) |
-| `<Ad Soyad>` | `<No>` | Test ve dokümantasyon |
+| Yiğit Akçay | 24118080779 | Grup temsilcisi |
 
 ## Özet
 
