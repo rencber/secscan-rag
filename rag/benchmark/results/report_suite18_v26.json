@@ -1,0 +1,182 @@
+[
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/AccountController.java",
+  "line": 21,
+  "cwe": "CWE-639",
+  "title": "IDOR via Account ID",
+  "severity": "high",
+  "evidence": "The account is fetched by its ID from the URL, and no ownership check is performed on the fetched account object.",
+  "fix": "Add an ownership check on the fetched account object, ensuring it belongs to the authenticated user.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/AccountController.java",
+  "line": 26,
+  "cwe": "CWE-915",
+  "title": "Mass-Assignment and Prototype Pollution",
+  "severity": "high",
+  "evidence": "The request body is directly bound to the `Account` domain entity, which can lead to prototype pollution and mass assignment vulnerabilities if not properly validated or sanitized.",
+  "fix": "Implement a whitelist of allowed fields for the `Account` entity and use `CopyOnWriteArrayList` for mutable fields to prevent prototype pollution.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/AccountController.java",
+  "line": 28,
+  "cwe": "CWE-915",
+  "title": "Mass-Assignment Vulnerability",
+  "severity": "high",
+  "evidence": "The `BeanUtils.copyProperties(patch, acct, 'id', 'createdAt')` method is vulnerable because it copies all properties from the `patch` object to the `acct` object, which can include attacker-controlled fields. Since `patch` is part of the attacker-controlled input (`@RequestBody Account patch, @AuthenticationPrincipal PortalUser me)` and `BeanUtils.copyProperties` does not perform any checks on the source object's properties, it is possible for the `id` and `createdAt` fields to be overwritten with attacker-controlled values.",
+  "fix": "Implement a whitelist approach where only specific fields are copied, or use a safer method like `BeanUtils.copyProperties(patch, acct, new PropertyCopier(acct))` to ensure only safe properties are copied.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/InvoiceShareService.kt",
+  "line": 12,
+  "cwe": "CWE-338",
+  "title": "Predictable Random Generator",
+  "severity": "high",
+  "evidence": "The `Random(System.currentTimeMillis())` function uses the current time as a seed, which is predictable and thus exploitable by an attacker.",
+  "fix": "Replace `Random(System.currentTimeMillis())` with a secure random generator such as `java.security.SecureRandom` or `java.util.concurrent.ThreadLocalRandom`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/export.go",
+  "line": 32,
+  "cwe": "CWE-22",
+  "title": "Path Traversal",
+  "severity": "high",
+  "evidence": "The code is constructing a file path using `filepath.Join` which can lead to path traversal if the `req.Report` is manipulated by an attacker.",
+  "fix": "Use `os.ExpandPath` or `filepath.Clean` to ensure the path is safe and does not allow traversal.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/export.go",
+  "line": 33,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via Tenant and Report",
+  "severity": "high",
+  "evidence": "The file path 'src' is constructed by concatenating 'reportRoot', 'req.Tenant', and 'req.Report+'.csv'. If 'req.Report' is attacker-controlled, the path could be manipulated to include '../' to traverse up the directory structure.",
+  "fix": "Validate and canonicalize the 'req.Report' value before constructing the 'src' path.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/frame.c",
+  "line": 20,
+  "cwe": "CWE-787",
+  "title": "Buffer Overflow in read_full",
+  "severity": "high",
+  "evidence": "The function `read_full` reads data into a buffer `buf` starting from the position `got` and copies it up to the remaining length `n - got`. If `got` is not properly bounded, the attacker could control the length of the data being copied, leading to a buffer overflow.",
+  "fix": "Ensure that the length `n - got` is bounded by the size of the buffer `buf` and add a check to prevent overflows.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/frame.c",
+  "line": 33,
+  "cwe": "CWE-195",
+  "title": "Signed Length Decoding",
+  "severity": "high",
+  "evidence": "The length is decoded from the input bytes (header), which is attacker-controlled. This can result in a negative value for the length, leading to an out-of-bounds read.",
+  "fix": "Ensure that the length is checked against a valid upper bound, such as the maximum possible length or the actual buffer size.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/frame.c",
+  "line": 41,
+  "cwe": "CWE-416",
+  "title": "Use After Free in conn_next_frame",
+  "severity": "high",
+  "evidence": "The function `conn_next_frame` frees the `f` pointer, and if the length of the frame is greater than the size of the `f` structure, it frees `f` again. This creates a use-after-free condition.",
+  "fix": "Ensure that the pointer `f` is set to NULL after freeing it, or use a safer pattern such as using a smart pointer or reference counting.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/hooks.ts",
+  "line": 19,
+  "cwe": "CWE-915",
+  "title": "Prototype Pollution via Mass Assignment",
+  "severity": "high",
+  "evidence": "The request body is spread into the `hook` object, which can lead to prototype pollution if the request body contains properties that are also keys in the `HookConfig` interface.",
+  "fix": "Restrict the properties that can be assigned to the `HookConfig` object by using a whitelist or a more restrictive interface definition.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/hooks.ts",
+  "line": 22,
+  "cwe": "CWE-1333",
+  "title": "ReDoS (Regular Expression Denial of Service)",
+  "severity": "high",
+  "evidence": "The regex `cfg.filter` is built from user-controlled input (`req.body`), which is VULNERABLE due to the potential for nested or overlapping quantifiers.",
+  "fix": "Escape the regex pattern using `re.escape()` or equivalent to prevent user-controlled input from being interpreted as a regex.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/hooks.ts",
+  "line": 25,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The `fetch` request is made with the attacker-controlled `cfg.target` which can be any URL provided by the user, including internal or malicious URLs.",
+  "fix": "Validate and allow-list the `cfg.target` to ensure it does not contain internal or malicious URLs.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/orders.py",
+  "line": 18,
+  "cwe": "CWE-347",
+  "title": "JWT Algorithm Confusion and Unverified Tokens",
+  "severity": "high",
+  "evidence": "The JWT is being decoded without pinning the signing algorithm, which allows the attacker to specify any algorithm, including HS256, which is vulnerable to signature forgery.",
+  "fix": "Pin the algorithm server-side: `jwt.decode(raw, SIGNING_KEY, algorithms=['HS256'])`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/orders.py",
+  "line": 18,
+  "cwe": "CWE-295",
+  "title": "Improper Certificate Validation",
+  "severity": "high",
+  "evidence": "The JWT is being decoded without verifying the signature, which is a vulnerable operation as the attacker-controlled `raw` value is used without any validation or verification.",
+  "fix": "Remove the `options={",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/orders.py",
+  "line": 25,
+  "cwe": "CWE-89",
+  "title": "SQL_Injection_Order_By",
+  "severity": "high",
+  "evidence": "The ORDER BY clause is built from a variable 'order' which can be manipulated by an attacker through the 'order' parameter in the request.",
+  "fix": "Use parameterized queries for the ORDER BY clause, e.g., `return f' ORDER BY {order} {direction} LIMIT 50'` should be replaced with `return f' ORDER BY ? {direction} LIMIT 50'` and bind the 'order' parameter.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/post.php",
+  "line": 6,
+  "cwe": "CWE-502",
+  "title": "Insecure Deserialization",
+  "severity": "high",
+  "evidence": "The code is deserializing a string that is potentially provided by the attacker (via the 'ui_prefs' cookie). This deserialization is not protected by a safe pattern (e.g., using SafeLoader for YAML or a fixed class for JSON).",
+  "fix": "Replace `unserialize` with `json_decode` and ensure the data is validated or sanitized.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/post.php",
+  "line": 25,
+  "cwe": "CWE-79",
+  "title": "XSS via Unescaped GET Parameter",
+  "severity": "high",
+  "evidence": "The value of $q is used in an HTML attribute (class) without being escaped, which can lead to Cross-Site Scripting (XSS) attacks.",
+  "fix": "Ensure that all user-provided data is properly escaped or sanitized before being used in HTML attributes or content.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite18/sessions_controller.rb",
+  "line": 14,
+  "cwe": "CWE-601",
+  "title": "Open Redirect",
+  "severity": "high",
+  "evidence": "The redirect target is computed from user input (params[:return_to]) and is not checked against an allow-list of trusted hosts, allowing an attacker to redirect to any host.",
+  "fix": "Validate the `params[:return_to]` against a whitelist of trusted hosts before performing the redirect.",
+  "stage": "check"
+ }
+]

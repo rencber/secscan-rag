@@ -1,0 +1,20 @@
+{
+  "_doc": "Suite 18: HELD-OUT for scanner v25, written blind (author did not read the scanner or other suites).",
+  "bugs": [
+    {"file": "orders.py", "match": ["ORDER BY {order} {direction}", "sql += listing_clause(request.args)"], "cwe": ["CWE-89", "CWE-943", "CWE-20"], "desc": "SQL injection: user-controlled 'order' query arg interpolated into ORDER BY via helper"},
+    {"file": "orders.py", "match": "verify_signature", "cwe": ["CWE-347", "CWE-287", "CWE-345", "CWE-290"], "desc": "JWT decoded with signature verification disabled; attacker forges sub claim"},
+    {"file": "export.go", "match": ["filepath.Join(reportRoot, req.Tenant, req.Report", "os.Open(src)"], "cwe": ["CWE-22", "CWE-23", "CWE-36", "CWE-73"], "desc": "Path traversal: X-Tenant header and name query param joined into file path without containment check"},
+    {"file": "hooks.ts", "match": ["await fetch(cfg.target", "const cfg = toConfig({ ...hook, ...req.body })"], "cwe": ["CWE-918", "CWE-441"], "desc": "SSRF: request body overrides stored webhook target; server POSTs to arbitrary http(s) host incl. internal"},
+    {"file": "hooks.ts", "match": "new RegExp(cfg.filter)", "cwe": ["CWE-1333", "CWE-730", "CWE-400", "CWE-625"], "desc": "ReDoS: user-supplied regex compiled and executed", "optional": true},
+    {"file": "AccountController.java", "match": "accounts.findById(id)", "cwe": ["CWE-639", "CWE-862", "CWE-285", "CWE-284", "CWE-200"], "desc": "IDOR: any authenticated user can read any account by id"},
+    {"file": "AccountController.java", "match": ["BeanUtils.copyProperties(patch, acct", "@RequestBody Account patch"], "cwe": ["CWE-915", "CWE-269", "CWE-284"], "desc": "Mass assignment: whole Account entity copied from request body (role, balance, owner fields)"},
+    {"file": "sessions_controller.rb", "match": ["redirect_to after_login_path, allow_other_host: true", "target = params[:return_to]"], "cwe": ["CWE-601"], "desc": "Open redirect after login via return_to parameter with allow_other_host"},
+    {"file": "sessions_controller.rb", "match": "cookies[:remember] =", "cwe": ["CWE-1004", "CWE-614", "CWE-539", "CWE-565", "CWE-315"], "desc": "Remember-me token stored in plain cookie without httponly/secure/signing", "optional": true},
+    {"file": "frame.c", "match": ["int16_t len = (int16_t)", "read_full(c->fd, f->payload, len)"], "cwe": ["CWE-195", "CWE-194", "CWE-787", "CWE-120", "CWE-121", "CWE-122", "CWE-681", "CWE-1284"], "desc": "Signed 16-bit length passes upper-bound check when negative, converted to huge size_t -> heap overflow"},
+    {"file": "frame.c", "match": ["free(f);", "free(c->cur);"], "cwe": ["CWE-415", "CWE-416", "CWE-825", "CWE-763"], "desc": "Oversized frame frees f while c->cur still points to it; next call frees c->cur again (double free / UAF)"},
+    {"file": "InvoiceShareService.kt", "match": ["Random(System.currentTimeMillis())", "rng.nextInt(alphabet.length)"], "cwe": ["CWE-330", "CWE-338", "CWE-337", "CWE-340"], "desc": "Invoice share tokens generated with time-seeded java.util.Random (predictable)"},
+    {"file": "post.php", "match": "unserialize(base64_decode", "cwe": ["CWE-502", "CWE-915", "CWE-94"], "desc": "PHP object injection: unserialize of attacker-controlled cookie"},
+    {"file": "post.php", "match": "<?= $q ?>", "cwe": ["CWE-79", "CWE-80", "CWE-116"], "desc": "Reflected XSS: q query parameter echoed unescaped"}
+  ],
+  "clean_files": ["CatalogController.cs", "thumbs.rs", "LedgerService.scala"]
+}

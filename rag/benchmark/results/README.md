@@ -46,3 +46,5 @@ python benchmark/evaluate.py --suite suite4 --report benchmark/results/report_su
 | `run_s16_s8_v24.log`, `report_s16_s8_v24.json` | v24 (teslimden sonra): Scala/Swift/Dart/Groovy/Perl/Lua/Obj-C/VB/F#/Elixir/… uzantıları taranıyor; suite16 12/12, suite8 15/15 |
 | `run_suite17_heldout.log`, `report_suite17_heldout.json` | suite17 ilk görüş (kör, hold-out, v24): 9/12 |
 | `run_s17_s1_v25.log`, `report_s17_s1_v25.json` | v25 (teslimden sonra): suite17 ve suite1 yeniden ölçüm |
+| `run_suite18_heldout.log`, `report_suite18_heldout.json` | suite18 ilk görüş (kör, hold-out, v25): 10/12 |
+| `run_suite18_v26.log`, `report_suite18_v26.json` | v26 (teslimden sonra): suite18 yeniden ölçüm; 1–17. setlerde statik kontrolde kayıp yok |

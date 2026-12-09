@@ -44,6 +44,8 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"\bredirect_to\s+(?![\"':])[^,\n]+,\s*allow_other_host:\s*true", "redirect allowed to any host with a computed target", "CWE-601"),
+    (r"\b(int16_t|int8_t|short|signed\s+char|Int16|i16)\s+\w*(len|size|count|length|n)\w*\s*=\s*\(?\s*(int16_t|short)?\)?\s*\(?\s*\w+\[", "signed length decoded from input bytes (negative values pass upper-bound checks)", "CWE-195"),
     (r"\.(findUnique|findFirst|findOne|findByPk)\s*\(\s*\{\s*where\s*:\s*\{\s*id\s*:", "record fetched only by id (ownership checked?)", "CWE-639"),
     (r"\{\s*\.\.\.\s*(req|request|ctx\.request)\.body\b|\.\.\.\s*(req|request)\.body\s*[,}]", "whole request body spread into a model update (mass assignment)", "CWE-915"),
     (r"\w*(balance|Balance|stock|Stock|available|Available|limit|Limit)\w*\s*(<|>|<=|>=)\s*\w+\.(amount\w*|quantity|qty|units|cents|points|credits)\b", "amount compared with a balance but never checked to be positive", "CWE-840"),
@@ -269,6 +271,8 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
         used = re.findall(r"\b(?:req|request)\.\w+\.\w+|\b[a-z_]\w*\b", code.split("[", 1)[-1])
         if tested and not re.search(r"\b(req|request)\.", code) and any(t.split(".")[-1] in used for t in tested):
             return True   # the argument was validated by a strict pattern before use
+    if cwe == "CWE-367" and re.search(r"StartsWith|startsWith|starts_with|NotFound|404", code):
+        return True   # existence check is only a containment/404 guard, not a security decision
     if cwe == "CWE-129":
         m = re.search(r"\[\s*(\w+)\s*\(", code)
         if m and re.search(r"\b(unsigned(\s+(int|long|char))?|size_t|uint\d*_t)\s+\*?" + re.escape(m.group(1)) + r"\s*\(", "\n".join(lines)):
