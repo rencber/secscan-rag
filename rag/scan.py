@@ -39,6 +39,9 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"\bJWT\.decode\s*\(\s*\w+\s*\)", "JWT decoded without signature verification", "CWE-347"),
+    (r"(?i)\b(post|get|put|delete|patch|route)\s*\(\s*[\"']/admin\b[^\"']*[\"']", "admin endpoint (role checked?)", "CWE-862"),
+    (r"(>=|<=)\s*\w+\.(amount|quantity|qty|units)\b|\b\w+\.(amount|quantity|qty|units)\s*(<=|>=)\s*\w*(balance|stock|limit|available)", "amount compared with a balance but never checked to be positive", "CWE-840"),
     (r"(?i)[\"']SELECT\s[^\"']*\bFROM\s+\w+\s+WHERE\s+id\s*=\s*(\?|%s|:\w+|\$1)\s*[\"']", "row fetched only by id (ownership checked?)", "CWE-639"),
     (r"(?i)\b\w*(token|code|otp|secret|nonce|password|passwd)\w*\s*=\s*(rand|Random\.rand|mt_rand|Math\.random|random\.randint|random\.choice|random\.random)\s*\(", "security token from a non-cryptographic random generator", "CWE-338"),
     (r"\bredirect(_to)?\s*\(?\s*params\[|\bredirect\s*\(\s*request\.(args|GET|query_params)", "redirect to a URL taken from the request", "CWE-601"),
@@ -235,7 +238,7 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
         if mm:
             prev = "\n".join(lines[max(0, n - 12):n - 1])
             names = [x for t in mm for x in t if x]
-            if names and all(re.search(r"\$" + v + r"\s*=\s*(self::|static::)?[A-Z_]+\[|\$" + v + r"\s*=[^;\n]*\?\s*['\"][\w ]*['\"]\s*:\s*['\"]|in_array\s*\(\s*\$" + v, prev) for v in names):
+            if names and all(re.search(r"\$" + v + r"\s*=\s*(self::|static::)?[A-Z_]+\[|\$" + v + r"\s*=\s*\$\w*(?i:allow|valid|map|whitelist|permitted|sort)\w*\[|\$" + v + r"\s*=[^;\n]*\?\s*['\"][\w ]*['\"]\s*:\s*['\"]|in_array\s*\(\s*\$" + v, prev) for v in names):
                 return True   # every SQL fragment comes from an allow-list
     if cwe == "CWE-639" and re.search(r"(?i)WHERE\s+id\s*=", code) and not re.search(r"\b(req|body|input|payload|dto|params)\.\w+|params\[", code):
         prev = "\n".join(lines[max(0, n - 4):n])
@@ -243,6 +246,12 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
             return True   # already scoped, or not a request handler
     if cwe == "CWE-79" and re.search(r"setContentType\s*\(\s*\"(text/plain|application/json)", "\n".join(lines[max(0, n - 4):n])):
         return True   # non-HTML response
+    if cwe == "CWE-862" and re.search(r"[\"']/admin", code):
+        ctx = "\n".join(lines[max(0, n - 3):n + 4])
+        if re.search(r"(?i)role|is_?admin|admin_required|require_?admin|admin_?only|(?<!un)authoriz|hasRole|Forbidden|403|@Secured|@RolesAllowed|PreAuthorize|staff_member_required|superuser", ctx):
+            return True   # role checked
+    if cwe == "CWE-840" and re.search(r"(?i)(amount|quantity|qty|units)\s*(<=|<)\s*0|(amount|quantity|qty|units)\s*>\s*0|@Positive|@Min|require\s*\(\s*\w+\.(amount|quantity)\s*>", "\n".join(lines[max(0, n - 15):n + 2])):
+        return True   # positivity checked
     if cwe == "CWE-129":
         m = re.search(r"\[\s*(\w+)\s*\(", code)
         if m and re.search(r"\b(unsigned(\s+(int|long|char))?|size_t|uint\d*_t)\s+\*?" + re.escape(m.group(1)) + r"\s*\(", "\n".join(lines)):

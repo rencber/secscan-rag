@@ -1,0 +1,19 @@
+{
+  "_doc": "Suite 16: HELD-OUT for scanner v21, written blind (author did not read the scanner or other suites).",
+  "bugs": [
+    {"file": "orders.py", "match": ["opts[\"order\"] = SORTABLE.get(", "ORDER BY {order} {direction}"], "cwe": ["CWE-89", "CWE-564", "CWE-943", "CWE-20"], "desc": "Unknown sort value falls back to raw user input and is formatted into ORDER BY clause (SQL injection)"},
+    {"file": "orders.py", "match": "SELECT * FROM invoices WHERE id = ?", "cwe": ["CWE-639", "CWE-862", "CWE-284", "CWE-285", "CWE-863"], "desc": "IDOR: invoice fetched by id without checking it belongs to the session user"},
+    {"file": "webhook.ts", "match": ["const res = await fetch(cfg.target", "target: String(body?.callback"], "cwe": ["CWE-918"], "desc": "SSRF: user-supplied callback URL fetched server-side and response reflected (only scheme checked)"},
+    {"file": "webhook.ts", "match": ["ctx.redirect(next", "const next = ctx.query.return_to"], "cwe": ["CWE-601"], "desc": "Open redirect via unvalidated return_to query parameter"},
+    {"file": "uploads.go", "match": ["os.ReadFile(avatarPath(req))", "filepath.Join(avatarRoot, filepath.Base(r.Owner), r.Name)", "Name: c.Query(\"file\""], "cwe": ["CWE-22", "CWE-23", "CWE-73", "CWE-36"], "desc": "Path traversal: file query param joined unsanitized into avatar path and read"},
+    {"file": "ProfileResource.java", "match": ["Document doc = builder.parse(body);", "DocumentBuilderFactory.newInstance()"], "cwe": ["CWE-611", "CWE-776", "CWE-827"], "desc": "XXE: DocumentBuilderFactory with DTDs/external entities enabled parses request body; entity content reflected"},
+    {"file": "SessionRoutes.kt", "match": "JWT.decode(raw)", "cwe": ["CWE-347", "CWE-345", "CWE-287", "CWE-290", "CWE-863"], "desc": "JWT decoded without signature verification; subject and role trusted (forgeable admin)"},
+    {"file": "SessionRoutes.kt", "match": ["store.disable(call.parameters", "post(\"/admin/accounts/{id}/disable\")"], "cwe": ["CWE-862", "CWE-285", "CWE-284", "CWE-269", "CWE-863"], "desc": "Admin disable-account endpoint only checks authentication, not admin role"},
+    {"file": "packet.c", "match": ["uint32_t bytes = n * (uint32_t)sizeof(struct record);", "memcpy(&out->items[i]"], "cwe": ["CWE-190", "CWE-680", "CWE-787", "CWE-122", "CWE-131", "CWE-125", "CWE-120"], "desc": "Attacker count multiplied in 32 bits wraps, passes length check, small malloc then loop over n overflows heap"},
+    {"file": "reports.rb", "match": ["`bin/render-report --format #{fmt} --name #{name}`", "name = request.params[:report]"], "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "OS command injection: report name (and cookie-derived format) interpolated into backtick shell command"},
+    {"file": "reports.rb", "match": ["Marshal.load(Base64.urlsafe_decode64(blob))", "load_prefs(request.cookies[\"export_prefs\"])"], "cwe": ["CWE-502", "CWE-915"], "desc": "Insecure deserialization: Marshal.load on client-controlled cookie"},
+    {"file": "WalletController.scala", "match": ["result <- if (balance >= form.amount)", "_ <- accounts.adjust(form.to, form.amount)", "case class TransferForm(to: String, amount: BigDecimal"], "cwe": ["CWE-840", "CWE-20", "CWE-1284", "CWE-841"], "desc": "Business logic: negative transfer amount passes balance check and pulls money from the recipient"},
+    {"file": "WalletController.scala", "match": ["balance <- accounts.balanceOf(uid)", "_ <- accounts.adjust(uid, -form.amount)"], "cwe": ["CWE-362", "CWE-367", "CWE-841"], "desc": "Race: non-atomic balance check then debit allows concurrent overdraft", "optional": true}
+  ],
+  "clean_files": ["public_exports.rs", "search.php", "AccountEndpoints.cs"]
+}

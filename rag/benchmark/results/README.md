@@ -40,3 +40,5 @@ python benchmark/evaluate.py --suite suite4 --report benchmark/results/report_su
 | `run_suite14_v20.log`, `report_suite14_v20.json` | v20 (teslimden sonra, zip'te değil): suite14 yeniden ölçüm; 1–13. setlerde statik kontrolde kayıp yok |
 | `run_suite15_heldout.log`, `report_suite15_heldout.json` | suite15 ilk görüş (kör, hold-out, v20): 7/12 |
 | `run_suite15_v21.log`, `report_suite15_v21.json` | v21 (teslimden sonra, zip'te değil): suite15 12/12, 4 yanlış alarm; 1–14. setlerde statik kontrolde kayıp yok |
+| `run_suite16_heldout.log`, `report_suite16_heldout.json` | suite16 ilk görüş (kör, hold-out, v21): 9/12 |
+| `run_suite16_v22.log`, `report_suite16_v22.json` | v22 (teslimden sonra, zip'te değil): suite16 yeniden ölçüm; 1–15. setlerde statik kontrolde kayıp yok |
