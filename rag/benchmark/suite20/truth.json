@@ -1,0 +1,19 @@
+{
+  "_doc": "Suite 20: HELD-OUT for scanner v28, written blind (author did not read the scanner or other suites).",
+  "bugs": [
+    {"file": "resolvers.ts", "match": "const row = await db.invoice.findUnique({ where: { id: args.id }", "cwe": ["CWE-639", "CWE-862", "CWE-285", "CWE-284", "CWE-200"], "desc": "GraphQL invoice resolver returns any invoice by id without ownership check (IDOR)"},
+    {"file": "resolvers.ts", "match": ["const data = { ...args.input, updatedAt: new Date() };", "return db.user.update({ where: { id: user.id }, data });"], "cwe": ["CWE-915", "CWE-269", "CWE-284", "CWE-639"], "desc": "updateProfile spreads arbitrary input into user update (mass assignment, e.g. role)"},
+    {"file": "render_worker.py", "match": "state = pickle.loads(base64.b64decode(envelope[\"state\"]))", "cwe": ["CWE-502", "CWE-94"], "desc": "Queue message state field deserialized with pickle"},
+    {"file": "render_worker.py", "match": ["rc = subprocess.call(build_cmd(job), shell=True, timeout=120)", "return \"convert {src} -resize {size} {dst}\".format("], "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "Job fields formatted into shell command run with shell=True"},
+    {"file": "preview.go", "match": ["resp, err := client.Get(src)", "img, err := fetchImage(req.Source)"], "cwe": ["CWE-918", "CWE-441"], "desc": "Preview endpoint fetches arbitrary user-supplied URL (SSRF)"},
+    {"file": "ReportImportController.java", "match": "Document doc = dbf.newDocumentBuilder().parse(new ByteArrayInputStream(body));", "cwe": ["CWE-611", "CWE-776", "CWE-827", "CWE-918"], "desc": "Request body XML parsed with default DocumentBuilderFactory (XXE)"},
+    {"file": "entries.c", "match": ["uint32_t bytes = count * stride;", "e[i].id = rd32(p);"], "cwe": ["CWE-190", "CWE-680", "CWE-131", "CWE-787", "CWE-122", "CWE-125", "CWE-119"], "desc": "32-bit count*stride overflow bypasses length check, undersized malloc then heap overflow/over-read in loop"},
+    {"file": "products_controller.rb", "match": "scope = scope.where(\"name ILIKE '%#{term}%' OR sku = '#{term}'\")", "cwe": ["CWE-89", "CWE-564", "CWE-943"], "desc": "Search term interpolated into ActiveRecord where string (SQLi)"},
+    {"file": "products_controller.rb", "match": "redirect_to(params[:return_to].presence || product_path(product), allow_other_host: true)", "cwe": ["CWE-601"], "desc": "Open redirect via return_to param with allow_other_host"},
+    {"file": "PasswordResetService.kt", "match": ["private val rng = Random()", "val token = (1..32).map { ALPHABET[rng.nextInt(ALPHABET.length)] }.joinToString(\"\")"], "cwe": ["CWE-338", "CWE-330", "CWE-340", "CWE-640"], "desc": "Password reset token generated with java.util.Random (predictable)"},
+    {"file": "PasswordResetService.kt", "match": ["MessageDigest.getInstance(\"SHA-256\").digest(pw.toByteArray())", "users.updatePasswordHash(userId, digest(newPassword))"], "cwe": ["CWE-916", "CWE-759", "CWE-328", "CWE-327"], "desc": "Passwords stored as unsalted fast SHA-256 hash"},
+    {"file": "PasswordResetService.kt", "match": "if (stored.value != token) return false", "cwe": ["CWE-208", "CWE-203"], "desc": "Reset token compared with non-constant-time equality", "optional": true},
+    {"file": "manual.php", "match": ["return $base . $lang . '/' . $name;", "$raw = file_get_contents($path);"], "cwe": ["CWE-22", "CWE-23", "CWE-73", "CWE-36"], "desc": "doc query param concatenated into file path and read (path traversal)"}
+  ],
+  "clean_files": ["export.rs", "OrdersController.cs", "webhook_handler.js"]
+}

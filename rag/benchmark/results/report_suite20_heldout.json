@@ -1,0 +1,132 @@
+[
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite20/PasswordResetService.kt",
+  "line": 12,
+  "cwe": "CWE-338",
+  "title": "InsecureRandomness",
+  "severity": "high",
+  "evidence": "The random generator is used to create a token, which is sent in an email. If the attacker can control the input to the `Random` object, they can predict the generated token, which is a security risk.",
+  "fix": "Use a secure random generator like `java.security.SecureRandom` or `java.util.concurrent.ThreadLocalRandom` instead of `Random`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite20/ReportImportController.java",
+  "line": 22,
+  "cwe": "CWE-611",
+  "title": "XML External Entity (XXE)",
+  "severity": "high",
+  "evidence": "The XML parser is enabled by default, allowing external entities to be processed, which is a security risk.",
+  "fix": "Disable external entity processing by setting `DocumentBuilderFactory.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true)` before creating the DocumentBuilder.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite20/ReportImportController.java",
+  "line": 24,
+  "cwe": "CWE-611",
+  "title": "XML External Entity (XXE) Attack",
+  "severity": "high",
+  "evidence": "The XML parser is enabled to resolve external entities, which can lead to XML External Entity (XXE) attacks if the input is not properly sanitized.",
+  "fix": "Disable external entity resolution by setting `dbf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true)` before creating the DocumentBuilder.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite20/entries.c",
+  "line": 23,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Memory Allocation",
+  "severity": "high",
+  "evidence": "The multiplication of `count` and `stride` can result in an integer overflow, leading to a buffer overflow if the result is used to allocate memory.",
+  "fix": "Use unsigned types for `count` and `stride` and ensure they do not overflow. Add checks to prevent the multiplication from overflowing, such as using `size_t` for intermediate calculations.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite20/manual.php",
+  "line": 22,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via File Path Variable",
+  "severity": "high",
+  "evidence": "The path variable is constructed from attacker-controlled inputs and no safe pattern is applied to the final path before being used in file_get_contents()",
+  "fix": "Resolve the path using os.path.realpath or equivalent and ensure the path starts with the base directory before using file_get_contents()",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite20/products_controller.rb",
+  "line": 11,
+  "cwe": "CWE-639",
+  "title": "IDOR (Insecure Direct Object Reference)",
+  "severity": "high",
+  "evidence": "The `Product.find(params[:id])` call directly fetches a product object by a client-supplied ID without any checks, allowing any user to access any product.",
+  "fix": "Add ownership checks before fetching the product, e.g., `Product.find_by_id_and_user(params[:id], current_user)`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite20/products_controller.rb",
+  "line": 13,
+  "cwe": "CWE-601",
+  "title": "Open Redirect",
+  "severity": "high",
+  "evidence": "The redirect target is derived from the `params[:return_to]` which is attacker-controlled input, and the `product_path(product)` which is also attacker-controlled as it uses the `params[:id]`.",
+  "fix": "Ensure that the `params[:return_to]` is sanitized and only allows relative paths or a fixed list of allowed hosts.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite20/products_controller.rb",
+  "line": 22,
+  "cwe": "CWE-89",
+  "title": "SQL Injection via String Interpolation",
+  "severity": "high",
+  "evidence": "The SQL query is built using string interpolation which concatenates user-controlled input directly into the SQL statement, making it vulnerable to SQL injection.",
+  "fix": "Use parameterized queries to prevent SQL injection. For example: `scope = scope.where('name ILIKE ? OR sku = ?', [term, term])`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite20/render_worker.py",
+  "line": 14,
+  "cwe": "CWE-502",
+  "title": "Insecure Deserialization via Pickle",
+  "severity": "high",
+  "evidence": "The code deserializes a base64-decoded string using pickle, which is a vulnerable operation as it uses native deserialization of potentially untrusted data.",
+  "fix": "Replace pickle.loads with a safe deserialization method, such as json.loads or use a secure library like msgpack for serialization and deserialization.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite20/render_worker.py",
+  "line": 29,
+  "cwe": "CWE-78",
+  "title": "OS_Command_Injection",
+  "severity": "high",
+  "evidence": "The shell=True parameter in subprocess.call allows the shell to be used, which can lead to command injection if the job parameter is not properly sanitized.",
+  "fix": "Use subprocess.run with a list of arguments instead of shell=True. For example: `rc = subprocess.run(['convert', job['src'], '-resize', job['opts'].get('size', '800x600'), job['dst']], timeout=120)`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite20/resolvers.ts",
+  "line": 16,
+  "cwe": "CWE-639",
+  "title": "IDOR (Insecure Direct Object Reference)",
+  "severity": "high",
+  "evidence": "The code fetches a user record by their ID without checking if the user is the current authenticated user, which could allow an attacker to read any user's data.",
+  "fix": "Add a check to ensure the user accessing the record is the same as the one in the context.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite20/resolvers.ts",
+  "line": 19,
+  "cwe": "CWE-639",
+  "title": "IDOR (Insecure Direct Object Reference)",
+  "severity": "high",
+  "evidence": "The code fetches an invoice record by its ID without checking if the current user owns it, which could lead to unauthorized access.",
+  "fix": "Add a check to ensure the invoice is owned by the current user before fetching it.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite20/webhook_handler.js",
+  "line": 24,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The `fetch` request is made with the `target` URL which is derived from user input (event.body.target). This URL can be manipulated by an attacker to reach internal or external resources.",
+  "fix": "Validate and allow-list the target URLs to ensure they only point to external resources and do not include internal IP addresses or hostnames.",
+  "stage": "check"
+ }
+]

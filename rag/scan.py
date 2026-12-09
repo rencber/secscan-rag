@@ -44,6 +44,9 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"\{\s*\.\.\.\s*(args|input|params|payload|body|data)(\.(input|data|body|attributes|changes))?\s*[,}]", "client-supplied object spread into a model update (mass assignment)", "CWE-915"),
+    (r"\b(client|http|httpClient|session|requests)\.(Get|Post|Head|get|post|head)\s*\(\s*(src|url|u|target|link|source|endpoint|uri|addr|raw|href)\s*[,)]", "server-side request to a URL passed in as a parameter", "CWE-918"),
+    (r"getInstance\s*\(\s*\"(MD5|SHA-?1|SHA-?256|SHA-?512)\"\s*\)\s*\.digest\s*\(\s*(pw|pwd|pass\w*|password\w*|secret)\b|\b(sha256|sha512|SHA256|SHA512)\w*\s*\(\s*(pw|pwd|pass\w*|password\w*)\b", "password hashed with a fast unsalted hash", "CWE-916"),
     (r"(?i)Sprintf\s*\(\s*\"[^\"]*\b(select|insert|update|delete|where|order\s+by|group\s+by|limit)\b[^\"]*%[sv]", "SQL text built with Sprintf", "CWE-89"),
     (r"\.(updateValue|readerForUpdating|convertValue)\s*\(\s*\w+\s*,\s*\w+\s*\)|\bBeanUtils\.populate\s*\(", "request map merged into an entity (mass assignment)", "CWE-915"),
     (r"(return|echo|print)\s+('[^']*<\w+[^']*'|\"[^\"]*<\w+[^\"]*\")\s*\.\s*\$(?!\w*(safe|html|esc|clean))\w+", "variable concatenated into HTML without escaping", "CWE-79"),
@@ -286,6 +289,14 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
     if cwe == "CWE-88" and re.search(r"execFile|spawn", code) and \
        re.search(r"startsWith\s*\(|starts_with|\.test\s*\(", "\n".join(lines[max(0, n - 6):n])) and not re.search(r"\b(req|request)\.", code):
         return True   # path contained / name validated before use
+    if cwe == "CWE-918":
+        am = re.search(r"(?:fetch|get|post|Get|Post|request)\s*\(\s*(\w+)", code)
+        if am:
+            v = am.group(1)
+            whole = "\n".join(lines)
+            if re.search(rf"\b{v}\s*=\s*(check|validate|verify|safe|allowed|ensure)\w*\s*\(", whole) and \
+               re.search(r"\.(has|includes|contains)\s*\(\s*\w+\.host(name)?\s*\)", whole):
+                return True   # target passed through a host allow-list check
     if cwe == "CWE-129":
         m = re.search(r"\[\s*(\w+)\s*\(", code)
         if m and re.search(r"\b(unsigned(\s+(int|long|char))?|size_t|uint\d*_t)\s+\*?" + re.escape(m.group(1)) + r"\s*\(", "\n".join(lines)):
