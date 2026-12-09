@@ -1,0 +1,152 @@
+[
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/ImportController.java",
+    "line": 22,
+    "cwe": "CWE-611",
+    "title": "XML_External_Entity_Injection",
+    "severity": "high",
+    "evidence": "The DocumentBuilderFactory is instantiated with default settings which enable external entity resolution, making the XML parser vulnerable to XXE attacks.",
+    "fix": "Disable external entity resolution by setting the feature to false: `f.setFeature('http://apache.org/xml/features/disallow-doctype-decl', true);`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/Wallet.kt",
+    "line": 19,
+    "cwe": "CWE-840",
+    "title": "Business Logic Flaw - Negative Balance Check",
+    "severity": "high",
+    "evidence": "The `source.balanceCents` value is compared with the `req.cents` value in the `if` statement, which is attacker-controlled input. This allows the attacker to potentially cause a race condition or double spend.",
+    "fix": "Add a transaction or atomic operation to ensure that the balance check is atomic and does not allow for race conditions.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/batch.c",
+    "line": 34,
+    "cwe": "CWE-787",
+    "title": "Out-of-Bounds Write",
+    "severity": "high",
+    "evidence": "The memcpy function is used to copy the contents of a struct record from the input buffer to the allocated memory for items. The length of the copy is determined by the sizeof(struct record), which is a fixed size and not bounded by the destination buffer size.",
+    "fix": "Use snprintf or strlcpy to ensure the copy length is bounded by the destination buffer size, e.g., `snprintf(items[i], sizeof(struct record), \"%p\", p);`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/documents.ts",
+    "line": 12,
+    "cwe": "CWE-639",
+    "title": "IDOR via Request Parameter",
+    "severity": "high",
+    "evidence": "The `findUnique` method in Prisma assumes that the `id` field is unique and can be used to fetch a document. Since the `docId` is obtained from the request parameters without any additional checks, an attacker could potentially exploit this by providing a crafted `docId` to fetch a document they do not own.",
+    "fix": "Add a check to ensure that the `docId` is associated with the current user before fetching the document. For example, use the `where` clause to include the `ownerId` condition, or use a more secure method to fetch the document.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/documents.ts",
+    "line": 18,
+    "cwe": "CWE-915",
+    "title": "Prototype Pollution via Object.assign",
+    "severity": "high",
+    "evidence": "The request body is spread into the `changes` object, which is then used to update a user's record. This allows for arbitrary fields to be set on the user object, including fields that are not intended to be modified.",
+    "fix": "Restrict the properties that can be updated by using a whitelist of allowed fields, or use a parameterized query to prevent mass assignment.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/invite.php",
+    "line": 7,
+    "cwe": "CWE-338",
+    "title": "Predictable Random Number",
+    "severity": "high",
+    "evidence": "The function `issueInviteToken` uses `mt_rand` which is a predictable pseudo-random number generator. This can be exploited by an attacker to guess the token.",
+    "fix": "Replace `mt_rand` with a secure random number generator such as `random_int` or `random_bytes`.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/invite.php",
+    "line": 26,
+    "cwe": "CWE-916",
+    "title": "Weak Password Hashing",
+    "severity": "high",
+    "evidence": "The function `acceptInvite` uses a weak hashing algorithm (MD5) for password verification, which is vulnerable to precomputed hash attacks.",
+    "fix": "Replace MD5 with a stronger hashing algorithm such as bcrypt or Argon2id.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/orders.py",
+    "line": 18,
+    "cwe": "CWE-347",
+    "title": "JWT Algorithm Confusion and Unverified Tokens",
+    "severity": "high",
+    "evidence": "The JWT is being decoded without pinning the signing algorithm, which allows the attacker to specify any algorithm, including HS256, which is vulnerable to signature forgery.",
+    "fix": "Pin the algorithm server-side: `jwt.decode(raw, SIGNING_KEY, algorithms=['HS256'])`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/orders.py",
+    "line": 18,
+    "cwe": "CWE-295",
+    "title": "Improper Certificate Validation",
+    "severity": "high",
+    "evidence": "The JWT is being decoded without verifying the signature, which is a vulnerable operation as the attacker-controlled `raw` can be manipulated to potentially bypass authentication.",
+    "fix": "Remove the `options={",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/orders.py",
+    "line": 33,
+    "cwe": "CWE-89",
+    "title": "SQL Injection via User-Controlled Input",
+    "severity": "high",
+    "evidence": "The SQL query is built from user-controlled input (`opts['column']` and `opts['direction']`) concatenated directly into the SQL string, which is a common SQL injection vulnerability.",
+    "fix": "Use parameterized queries to prevent SQL injection, e.g., `sql = 'SELECT id, amount, created_at FROM orders WHERE customer_id = ? ORDER BY ? %s'` and pass the values as a tuple: `sql = 'SELECT id, amount, created_at FROM orders WHERE customer_id = ? ORDER BY ? %s'` and pass the values as a tuple: `db().execute(sql, (customer, opts['column'], opts['direction']))`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/preview.go",
+    "line": 19,
+    "cwe": "CWE-22",
+    "title": "Path Traversal via os.ReadFile",
+    "severity": "high",
+    "evidence": "The function `os.ReadFile` is used with a path constructed from `themeRoot` and `name`, which is attacker-controlled input.",
+    "fix": "Use `os.Lstat` to check if the file exists and is within the expected directory, or use `filepath.Clean` to ensure the path is canonicalized.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/preview.go",
+    "line": 33,
+    "cwe": "CWE-918",
+    "title": "Server-Side Request Forgery (SSRF)",
+    "severity": "high",
+    "evidence": "The URL in `req.Source` is obtained from the request body, which is attacker-controlled. The `http.Get` function can be used to make a server-side request to an arbitrary URL provided by the attacker.",
+    "fix": "Validate and allow-list the `req.Source` to ensure it does not contain internal or malicious URLs.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/sessions_controller.rb",
+    "line": 26,
+    "cwe": "CWE-502",
+    "title": "Insecure Deserialization",
+    "severity": "high",
+    "evidence": "The code deserializes a Base64 encoded string using Marshal.load, which is a vulnerable deserialization sink. The attacker-controlled input (cookies[:ui_prefs]) is used as the input to this vulnerable deserialization.",
+    "fix": "Replace Marshal.load with a safe deserialization method, such as JSON.parse or YAML.safe_load, or ensure the input is validated and sanitized.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/thumbnails.js",
+    "line": 16,
+    "cwe": "CWE-88",
+    "title": "Argument Injection via execFile",
+    "severity": "high",
+    "evidence": "The `execFile` function is used to execute the `convert` command with user-controlled `src` and `dst` paths, which could lead to command injection if the user input is not properly sanitized.",
+    "fix": "Ensure that `src` and `dst` are not user-controlled and do not contain any command injection payloads. For example, validate and sanitize the paths before passing them to `execFile`.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite17/thumbnails.js",
+    "line": 19,
+    "cwe": "CWE-601",
+    "title": "Open Redirect",
+    "severity": "high",
+    "evidence": "The redirect target is set to `req.query.next`, which is attacker-controlled input. The safe pattern is not applied to this redirect.",
+    "fix": "Validate and allow only safe paths for req.query.next, e.g., `/gallery`, `/account`, or `/`.",
+    "stage": "check"
+  }
+]

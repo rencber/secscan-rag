@@ -44,3 +44,5 @@ python benchmark/evaluate.py --suite suite4 --report benchmark/results/report_su
 | `run_suite16_v22.log`, `report_suite16_v22.json` | v22 (teslimden sonra, zip'te değil): suite16 yeniden ölçüm; 1–15. setlerde statik kontrolde kayıp yok |
 | `run_s16_s9_s14_v23.log`, `report_s16_s9_s14_v23.json` | v23 (teslimden sonra, zip'te değil): JWT/tutar adayları belirleyici; suite9 15/15, suite14 12/12, suite16 11/12 |
 | `run_s16_s8_v24.log`, `report_s16_s8_v24.json` | v24 (teslimden sonra): Scala/Swift/Dart/Groovy/Perl/Lua/Obj-C/VB/F#/Elixir/… uzantıları taranıyor; suite16 12/12, suite8 15/15 |
+| `run_suite17_heldout.log`, `report_suite17_heldout.json` | suite17 ilk görüş (kör, hold-out, v24): 9/12 |
+| `run_s17_s1_v25.log`, `report_s17_s1_v25.json` | v25 (teslimden sonra): suite17 ve suite1 yeniden ölçüm |

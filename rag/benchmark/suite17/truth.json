@@ -1,0 +1,19 @@
+{
+  "_doc": "Suite 17: HELD-OUT for scanner v24, written blind (author did not read the scanner or other suites).",
+  "bugs": [
+    {"file": "orders.py", "match": "options={\"verify_signature\": False}", "cwe": ["CWE-347", "CWE-287", "CWE-345", "CWE-290"], "desc": "JWT decoded without signature verification; forged sub claim impersonates any customer"},
+    {"file": "orders.py", "match": ["column = SORTABLE.get(key, key)", "ORDER BY %s %s"], "cwe": ["CWE-89", "CWE-943", "CWE-20"], "desc": "SQL injection via sort parameter falling through allowlist into ORDER BY string formatting"},
+    {"file": "preview.go", "match": ["filepath.Join(themeRoot, name)", "loadTheme(req.Theme)"], "cwe": ["CWE-22", "CWE-23", "CWE-73"], "desc": "Path traversal: JSON theme field joined to theme root and read"},
+    {"file": "preview.go", "match": "http.Get(req.Source)", "cwe": ["CWE-918"], "desc": "SSRF: user-supplied source URL fetched server-side and response returned"},
+    {"file": "documents.ts", "match": ["prisma.document.findUnique({ where: { id: pickDocumentId(req) } })", "res.json(doc)"], "cwe": ["CWE-639", "CWE-862", "CWE-284", "CWE-285"], "desc": "IDOR: document fetched by id without owner check"},
+    {"file": "documents.ts", "match": ["const changes = { ...req.body", "data: changes"], "cwe": ["CWE-915", "CWE-269", "CWE-284"], "desc": "Mass assignment: whole request body (role, isAdmin, etc.) written to user record"},
+    {"file": "ImportController.java", "match": ["DocumentBuilderFactory.newInstance()", "builder().parse(feed.getInputStream())"], "cwe": ["CWE-611", "CWE-776", "CWE-827"], "desc": "XXE: uploaded XML parsed with default DocumentBuilderFactory, entity content echoed back"},
+    {"file": "sessions_controller.rb", "match": "Marshal.load(Base64.urlsafe_decode64(blob))", "cwe": ["CWE-502", "CWE-94"], "desc": "Insecure deserialization of client-controlled cookie with Marshal.load"},
+    {"file": "invite.php", "match": ["mt_srand(time() + $teamId)", "mt_rand()"], "cwe": ["CWE-338", "CWE-330", "CWE-335", "CWE-340"], "desc": "Predictable invite token from time-seeded mt_rand"},
+    {"file": "invite.php", "match": "md5($invite['email'] . $password)", "cwe": ["CWE-916", "CWE-328", "CWE-327", "CWE-759", "CWE-760"], "desc": "Password stored as fast unsalted-style MD5 hash"},
+    {"file": "batch.c", "match": ["count * (uint32_t)sizeof(struct record)", "memcpy(&items[i], p, sizeof(struct record))"], "cwe": ["CWE-190", "CWE-680", "CWE-787", "CWE-122", "CWE-125", "CWE-131"], "desc": "Integer overflow in allocation size bypasses length check, loop overflows heap buffer"},
+    {"file": "Wallet.kt", "match": "if (source.balanceCents < req.cents) return false", "cwe": ["CWE-20", "CWE-840", "CWE-1284", "CWE-841"], "desc": "Negative transfer amount not rejected; attacker pulls money from target account"},
+    {"file": "Wallet.kt", "match": ["repo.setBalance(source.id, source.balanceCents - req.cents)", "repo.setBalance(target.id, target.balanceCents + req.cents)"], "cwe": ["CWE-362", "CWE-367", "CWE-366", "CWE-820"], "desc": "Non-atomic read-modify-write of balances allows double spend under concurrency", "optional": true}
+  ],
+  "clean_files": ["attachments.rs", "FeedImporter.cs", "thumbnails.js"]
+}

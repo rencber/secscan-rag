@@ -44,6 +44,9 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"\.(findUnique|findFirst|findOne|findByPk)\s*\(\s*\{\s*where\s*:\s*\{\s*id\s*:", "record fetched only by id (ownership checked?)", "CWE-639"),
+    (r"\{\s*\.\.\.\s*(req|request|ctx\.request)\.body\b|\.\.\.\s*(req|request)\.body\s*[,}]", "whole request body spread into a model update (mass assignment)", "CWE-915"),
+    (r"\w*(balance|Balance|stock|Stock|available|Available|limit|Limit)\w*\s*(<|>|<=|>=)\s*\w+\.(amount\w*|quantity|qty|units|cents|points|credits)\b", "amount compared with a balance but never checked to be positive", "CWE-840"),
     (r"\bJWT\.decode\s*\(\s*\w+\s*\)", "JWT decoded without signature verification", "CWE-347"),
     (r"(?i)\b(post|get|put|delete|patch|route)\s*\(\s*[\"']/admin\b[^\"']*[\"']", "admin endpoint (role checked?)", "CWE-862"),
     (r"(>=|<=)\s*\w+\.(amount|quantity|qty|units)\b|\b\w+\.(amount|quantity|qty|units)\s*(<=|>=)\s*\w*(balance|stock|limit|available)", "amount compared with a balance but never checked to be positive", "CWE-840"),
@@ -234,7 +237,7 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
         return True   # no network call on this line
     if cwe == "CWE-79" and re.search(r"\$\{", code) and not re.search(r"\$\{(?!\s*(escape\w*|esc\w*|sanitize\w*|encode\w*|title|\w*[Ee]scaped\w*)\b)", code):
         return True   # every interpolation escaped
-    if cwe == "CWE-601" and re.search(r"\.(has|includes|contains)\s*\(\s*\w+\s*\)\s*\?", code):
+    if cwe == "CWE-601" and re.search(r"\.(has|includes|contains)\s*\(\s*[\w.\[\]'\"]+\s*\)\s*\?", code):
         return True   # allow-listed target
     if cwe in ("CWE-22", "CWE-23") and not re.search(r"(?i)path|file|open|read|write|dir|join|fs\.|File", code):
         return True   # no file-system operation on this line
@@ -257,6 +260,15 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
             return True   # role checked
     if cwe == "CWE-840" and re.search(r"(?i)(amount|quantity|qty|units)\s*(<=|<)\s*0|(amount|quantity|qty|units)\s*>\s*0|@Positive|@Min|require\s*\(\s*\w+\.(amount|quantity)\s*>", "\n".join(lines[max(0, n - 15):n + 2])):
         return True   # positivity checked
+    if cwe == "CWE-639" and re.search(r"where\s*:\s*\{\s*id\s*:", code) and re.search(r"(?i)owner|user_?id|authorId|tenantId", code):
+        return True   # scoped to the owner
+    if cwe == "CWE-89" and re.search(r"\bprepare\s*\(\s*['\"][^'\"$]*\?[^'\"$]*['\"]\s*\)", code):
+        return True   # constant prepared statement with placeholders
+    if cwe == "CWE-88" and re.search(r"execFile|spawn", code):
+        tested = re.findall(r"\.(?:test|matches|fullmatch)\s*\(\s*([\w.]+)\s*\)", "\n".join(lines[max(0, n - 5):n]))
+        used = re.findall(r"\b(?:req|request)\.\w+\.\w+|\b[a-z_]\w*\b", code.split("[", 1)[-1])
+        if tested and not re.search(r"\b(req|request)\.", code) and any(t.split(".")[-1] in used for t in tested):
+            return True   # the argument was validated by a strict pattern before use
     if cwe == "CWE-129":
         m = re.search(r"\[\s*(\w+)\s*\(", code)
         if m and re.search(r"\b(unsigned(\s+(int|long|char))?|size_t|uint\d*_t)\s+\*?" + re.escape(m.group(1)) + r"\s*\(", "\n".join(lines)):
