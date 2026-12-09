@@ -754,6 +754,10 @@ def scan_file(path: Path, chunks, vectors, args) -> list[dict]:
             if m and not m.group(3).isupper() and not re.search(r"\?\s*$|%s|:\w+\b", sus.split(m.group(3))[0][-3:]):
                 vuln = True
                 r.setdefault("title", "SQL built by string interpolation")
+            sp = re.search(r"(?i)Sprintf\s*\(\s*\"[^\"]*\b(select|insert|update|delete|where|order\s+by|group\s+by|limit)\b[^\"]*%[sv][^\"]*\"\s*,\s*([^)]*)\)", sus)
+            if sp and any(not a.strip().split(".")[-1].isupper() for a in sp.group(2).split(",") if a.strip()):
+                vuln = True
+                r.setdefault("title", "SQL built with Sprintf")
         print(f"[CHECK]   satir {h['line']:>4} {h['cwe']:<9} RAG={refs[0]['heading'].split(':')[0]:<9} -> "
               f"{'DOGRULANAMADI' if unchecked else 'ZAFIYET' if vuln else 'guvenli'} ({time.time() - t:.0f} sn)")
         if vuln:

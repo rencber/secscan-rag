@@ -81,6 +81,16 @@
   },
   {
     "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite14/batch_decode.c",
+    "line": 24,
+    "cwe": "CWE-190",
+    "title": "Integer Overflow in Multiplication",
+    "severity": "high",
+    "evidence": "The multiplication of `count` (which is attacker-controlled) with the `sizeof(struct record)` (which is a fixed size) can result in an overflow if `count` is very large.",
+    "fix": "Use unsigned types for `count` and `sizeof(struct record)` to prevent overflow. Use a safe pattern like `if (count * sizeof(struct record) > SIZE_MAX / sizeof(uint32_t)) return -1;` to ensure the result is within bounds.",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite14/batch_decode.c",
     "line": 30,
     "cwe": "CWE-787",
     "title": "Buffer Overflow via memcpy",
@@ -107,6 +117,16 @@
     "severity": "high",
     "evidence": "The order object is fetched by its ID (`order_id`) without any check to ensure it belongs to the current user, allowing any authenticated user to access any order.",
     "fix": "Add a check to ensure the order belongs to the current user before fetching it, e.g., `order = Order.objects.select_related('shipping').filter(customer_id=request.user.id).get(pk=order_id)`",
+    "stage": "check"
+  },
+  {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite14/profileRoutes.ts",
+    "line": 12,
+    "cwe": "CWE-1321",
+    "title": "Prototype Pollution via Mass Assignment",
+    "severity": "high",
+    "evidence": "The request body is spread into the `user` object, which can lead to Prototype Pollution if the request body contains properties that are also properties of the `user` object's prototype chain.",
+    "fix": "Restrict the properties that can be assigned to the `user` object, for example by using a whitelist of allowed properties.",
     "stage": "check"
   },
   {

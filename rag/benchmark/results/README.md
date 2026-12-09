@@ -50,3 +50,4 @@ python benchmark/evaluate.py --suite suite4 --report benchmark/results/report_su
 | `run_suite18_v26.log`, `report_suite18_v26.json` | v26 (teslimden sonra): suite18 yeniden ölçüm; 1–17. setlerde statik kontrolde kayıp yok |
 | `run_suite19_heldout.log`, `report_suite19_heldout.json` | suite19 ilk görüş (kör, hold-out, v26): 8/12 |
 | `run_suite19_v27.log`, `report_suite19_v27.json` | v27 (teslimden sonra): suite19 yeniden ölçüm; 1–18. setlerde statik kontrolde kayıp yok |
+| `run_s19_s14_v28.log`, `report_s19_s14_v28.json` | v28 (teslimden sonra): Sprintf SQL belirleyici; suite19 12/12, suite14 12/12 |
