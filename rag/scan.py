@@ -34,6 +34,11 @@ LANG = {
     ".js": "JavaScript", ".mjs": "JavaScript", ".ts": "TypeScript", ".jsx": "JavaScript",
     ".tsx": "TypeScript", ".php": "PHP", ".java": "Java", ".go": "Go", ".rb": "Ruby",
     ".rs": "Rust", ".cs": "C#", ".kt": "Kotlin", ".sh": "Shell",
+    ".cxx": "C++", ".hh": "C++", ".cjs": "JavaScript", ".vue": "JavaScript", ".svelte": "JavaScript",
+    ".scala": "Scala", ".sc": "Scala", ".swift": "Swift", ".kts": "Kotlin", ".groovy": "Groovy", ".gradle": "Groovy",
+    ".dart": "Dart", ".pl": "Perl", ".pm": "Perl", ".lua": "Lua", ".m": "Objective-C", ".mm": "Objective-C",
+    ".vb": "VB.NET", ".fs": "F#", ".ex": "Elixir", ".exs": "Elixir", ".erl": "Erlang", ".jl": "Julia",
+    ".r": "R", ".ps1": "PowerShell", ".bash": "Shell", ".zsh": "Shell",
 }
 SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "build", "vendor"}
 

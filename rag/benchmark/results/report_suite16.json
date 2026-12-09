@@ -40,6 +40,16 @@
     "stage": "check"
   },
   {
+    "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite16/WalletController.scala",
+    "line": 29,
+    "cwe": "CWE-840",
+    "title": "Positive Value Check Missing",
+    "severity": "high",
+    "evidence": "The balance is compared with the form.amount, which is attacker-controlled, without a check for positive values, allowing for potential exploitation.",
+    "fix": "Add a check to ensure form.amount is positive before comparing it with balance.",
+    "stage": "check"
+  },
+  {
     "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite16/orders.py",
     "line": 29,
     "cwe": "CWE-89",
