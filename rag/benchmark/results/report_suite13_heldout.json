@@ -1,0 +1,172 @@
+[
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/FieldProtector.cs",
+  "line": 15,
+  "cwe": "CWE-327",
+  "title": "WeakCipherMode",
+  "severity": "high",
+  "evidence": "The AES cipher is initialized in ECB mode, which is vulnerable to pattern leaks and should be used with an authenticated mode like GCM.",
+  "fix": "Change the CipherMode to CipherMode.CBC or CipherMode.GCM with a random IV.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/HostTools.kt",
+  "line": 26,
+  "cwe": "CWE-78",
+  "title": "OS_Command_Injection",
+  "severity": "high",
+  "evidence": "The attacker-controlled input 'host' is concatenated with the static 'base' command to form the command to be executed by the ProcessBuilder, which is then started. This allows for command injection if 'host' is attacker-controlled.",
+  "fix": "Validate the 'host' input against a safe pattern or allow-list before constructing the command. Use ProcessBuilder with a list of arguments instead of a single concatenated string.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/ProfileController.java",
+  "line": 23,
+  "cwe": "CWE-915",
+  "title": "Mass Assignment",
+  "severity": "high",
+  "evidence": "The request body is directly bound to the User entity, allowing for mass assignment which can lead to Prototype Pollution (CWE-1321).",
+  "fix": "Restrict mass assignment by using a DTO or a whitelist of fields that can be updated. For example, `User update(@AuthenticationPrincipal User principal, @Validated @RequestBody UserUpdateDto changes) {` where `UserUpdateDto` is a DTO with only the fields that are allowed to be updated.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/ProfileController.java",
+  "line": 25,
+  "cwe": "CWE-915",
+  "title": "Mass-Assignment Vulnerability",
+  "severity": "high",
+  "evidence": "The `BeanUtils.copyProperties(changes, current, 'id', 'createdAt')` method is used to copy properties from the `changes` object to the `current` object, which can lead to mass assignment vulnerabilities if `changes` contains fields that are not explicitly whitelisted.",
+  "fix": "Implement a whitelist of fields that can be copied, ensuring that only allowed fields are updated from the `changes` object.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/ProfileController.java",
+  "line": 31,
+  "cwe": "CWE-639",
+  "title": "IDOR via Path Variable",
+  "severity": "high",
+  "evidence": "The object is fetched by an ID from the URL path without checking if it belongs to the current user, which is a potential IDOR vulnerability.",
+  "fix": "Enforce ownership checks on every object access; server-side role checks; deny by default.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/archive_app.rb",
+  "line": 10,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The `params.fetch(\"context\", \"2\").to_i` part is used to construct a command to run a grep command with a context parameter, which can be manipulated by an attacker to run arbitrary commands.",
+  "fix": "Validate and allow-list the context parameter to ensure it does not contain malicious values.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/archive_app.rb",
+  "line": 15,
+  "cwe": "CWE-78",
+  "title": "OS_Command_Injection",
+  "severity": "high",
+  "evidence": "The command string is constructed by concatenating user-provided data (`opts[:pattern]`) with a fixed command (`grep -rn -C #{opts[:ctx]} ...`), which is a common pattern for OS Command Injection (CWE-78).",
+  "fix": "Use `subprocess.run` or `Open3.capture3` to avoid shell injection. For example: `subprocess.run(['grep', '-rn', '-C', str(opts[:ctx]), opts[:pattern], ARCHIVE_DIR])`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/comments.php",
+  "line": 8,
+  "cwe": "CWE-502",
+  "title": "Insecure Deserialization",
+  "severity": "high",
+  "evidence": "The function `fetch_comments` uses `unserialize` on data that comes from `$_COOKIE['prefs']`, which is attacker-controlled input.",
+  "fix": "Replace `unserialize` with `json_decode` and ensure the data is validated or sanitized.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/docsRouter.js",
+  "line": 22,
+  "cwe": "CWE-79",
+  "title": "Cross-Site Scripting (XSS)",
+  "severity": "high",
+  "evidence": "The title and text are being concatenated into an HTML string without proper escaping, which could allow for XSS attacks if the title or text contains user-controlled input.",
+  "fix": "Use template engines or built-in escaping functions to safely render the title and text, such as using `res.render` with a template file or `res.send` with a parameterized query.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/docsRouter.js",
+  "line": 30,
+  "cwe": "CWE-601",
+  "title": "Open Redirect",
+  "severity": "high",
+  "evidence": "The redirect target is determined by the attacker-controlled `req.query.to` parameter, which can be an attacker-controlled URL like 'https://evil.com'. Without proper validation or an allow-list of trusted destinations, this can lead to an open redirect vulnerability.",
+  "fix": "Validate the `req.query.to` parameter against a whitelist of trusted destinations or use a fixed redirect target like '/home'.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/invoices.py",
+  "line": 29,
+  "cwe": "CWE-89",
+  "title": "SQL Injection via Dynamic WHERE Clause",
+  "severity": "high",
+  "evidence": "The SQL query is constructed by concatenating the `where` clause with a fixed string, which allows for SQL injection if `where` is built dynamically with user input.",
+  "fix": "Use parameterized queries to prevent SQL injection, e.g., `sql = 'SELECT id, total, status FROM invoices WHERE ' + where + ' AND tenant_id = %s'` and pass `current_user.tenant_id` as a parameter.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/invoices.py",
+  "line": 40,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via send_file",
+  "severity": "high",
+  "evidence": "The `send_file` function uses the `os.path.join(EXPORT_ROOT, name)` to construct the file path, which could lead to path traversal if the `name` variable is manipulated by an attacker.",
+  "fix": "Resolve the path using `os.path.realpath` and ensure it stays within the base directory: `os.path.realpath(os.path.join(EXPORT_ROOT, name))`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/rgba_decode.c",
+  "line": 24,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Buffer Calculation",
+  "severity": "high",
+  "evidence": "The multiplication of `stride` and `out->height` can result in an integer overflow, leading to a buffer overflow if `out->height` is large enough to cause the product to wrap around and become negative or too large for the `uint32_t` type.",
+  "fix": "Use `size_t` for the calculation and ensure that the product does not overflow. For example, use `size_t total = (size_t)stride * (size_t)out->height;` and check for overflow conditions.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/rgba_decode.c",
+  "line": 30,
+  "cwe": "CWE-787",
+  "title": "Stack Buffer Overflow",
+  "severity": "high",
+  "evidence": "The memcpy function is used to copy data from `out->pixels + off` to `dst + off` with a length of `stride`. The `stride` is calculated as `out->width * 4` which is attacker-controlled as it is derived from the `out->width` which is read from the input buffer `buf`.",
+  "fix": "Add a check to ensure that `stride` does not exceed the buffer size before using it in the memcpy function.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/vault.rs",
+  "line": 32,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via File Path Operation",
+  "severity": "high",
+  "evidence": "The `open` function is called with a slice of bytes (`&[u8]`), which could potentially be a file path. If this input is not properly sanitized, it could lead to path traversal vulnerabilities.",
+  "fix": "Ensure that the input to the `open` function is validated and sanitized to prevent path traversal attacks. This could involve checking if the input contains any path-related characters or using a secure method to handle the input.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/webhookRelay.ts",
+  "line": 18,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The `axios.post` call in line 18 sends an HTTP request to the `job.target` which is set to the `callbackUrl` provided in the webhook payload. Since the `callbackUrl` is set from the user's request body, it is attacker-controlled.",
+  "fix": "Validate and allow-list the `callbackUrl` to ensure it does not contain internal or loopback addresses.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite13/webhookRelay.ts",
+  "line": 35,
+  "cwe": "CWE-601",
+  "title": "OpenRedirect",
+  "severity": "high",
+  "evidence": "The `res.redirect(next);` line uses user-provided `next` parameter which can be manipulated by an attacker to redirect to an arbitrary URL.",
+  "fix": "Validate and allow only relative paths in the `next` parameter, e.g., `next.startsWith('/') && next !== '//'` and ensure it does not contain any scheme or authority components.",
+  "stage": "check"
+ }
+]

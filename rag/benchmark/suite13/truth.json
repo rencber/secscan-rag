@@ -1,0 +1,20 @@
+{
+  "_doc": "Suite 13: HELD-OUT for scanner v18, written blind (author did not read the scanner or other suites).",
+  "bugs": [
+    {"file": "invoices.py", "match": ["clauses.append(\"{} = '{}'\".format(key, params[key]))", "rows = get_db().execute(sql, (current_user.tenant_id,))"], "cwe": ["CWE-89", "CWE-564", "CWE-943"], "desc": "SQL injection: query args formatted into WHERE clause via filter-builder helper"},
+    {"file": "invoices.py", "match": "send_file(os.path.join(EXPORT_ROOT, name), as_attachment=True)", "cwe": ["CWE-22", "CWE-23", "CWE-36", "CWE-73"], "desc": "Path traversal in export download (only .csv suffix checked)"},
+    {"file": "webhookRelay.ts", "match": ["target: body.callbackUrl", "axios.post(job.target, job.payload"], "cwe": ["CWE-918"], "desc": "SSRF: user-supplied callbackUrl passed via job struct to axios.post"},
+    {"file": "webhookRelay.ts", "match": "res.redirect(next);", "cwe": ["CWE-601"], "desc": "Open redirect via next query parameter", "optional": true},
+    {"file": "ProfileController.java", "match": "BeanUtils.copyProperties(changes, current, \"id\", \"createdAt\");", "cwe": ["CWE-915", "CWE-269", "CWE-284", "CWE-639"], "desc": "Mass assignment: request-bound User copied onto entity (role, password etc.)"},
+    {"file": "ProfileController.java", "match": "return documents.findById(docId).orElseThrow();", "cwe": ["CWE-639", "CWE-284", "CWE-285", "CWE-862", "CWE-863"], "desc": "IDOR: document fetched by id without ownership check"},
+    {"file": "rgba_decode.c", "match": ["uint32_t total = stride * out->height;", "memcpy(dst + off, out->pixels + off, stride);"], "cwe": ["CWE-190", "CWE-680", "CWE-787", "CWE-122", "CWE-131", "CWE-120"], "desc": "32-bit overflow in allocation size from header width/height leads to heap overflow in row copy"},
+    {"file": "session.go", "match": ["rand.New(rand.NewSource(time.Now().UnixNano()))", "i.rng.Uint64(), i.rng.Uint64()"], "cwe": ["CWE-338", "CWE-330", "CWE-331", "CWE-340", "CWE-6"], "desc": "Session tokens from time-seeded math/rand"},
+    {"file": "session.go", "match": "http.SetCookie(w, &http.Cookie{Name: \"sid\"", "cwe": ["CWE-614", "CWE-1004", "CWE-1275", "CWE-16"], "desc": "Session cookie lacks Secure/HttpOnly/SameSite", "optional": true},
+    {"file": "FieldProtector.cs", "match": "aes.Mode = CipherMode.ECB;", "cwe": ["CWE-327", "CWE-326", "CWE-696"], "desc": "AES in ECB mode for sensitive field encryption"},
+    {"file": "FieldProtector.cs", "match": "Encoding.UTF8.GetBytes(\"pK9#vL2!qR7$tW4@\")", "cwe": ["CWE-798", "CWE-321", "CWE-259"], "desc": "Hardcoded encryption key"},
+    {"file": "archive_app.rb", "match": ["cmd = \"grep -rn -C #{opts[:ctx]} '#{opts[:pattern]}'", "`#{cmd}`"], "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "OS command injection: search query interpolated into shell command run via backticks"},
+    {"file": "comments.php", "match": "return unserialize(base64_decode($_COOKIE['prefs']));", "cwe": ["CWE-502", "CWE-915"], "desc": "Insecure deserialization of cookie value"},
+    {"file": "comments.php", "match": "<?= $row['body'] ?>", "cwe": ["CWE-79", "CWE-80", "CWE-116"], "desc": "Stored XSS: comment body echoed unescaped"}
+  ],
+  "clean_files": ["HostTools.kt", "docsRouter.js", "vault.rs"]
+}
