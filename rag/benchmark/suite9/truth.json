@@ -1,0 +1,215 @@
+{
+  "_doc": "Suite 9: HELD-OUT for scanner v14, written blind (author did not read the scanner or other suites).",
+  "bugs": [
+    {
+      "file": "invoice_export.py",
+      "match": [
+        "sort = request.args.get(\"sort\", \"created_at\")",
+        "\"WHERE account_id = :acct ORDER BY \" + sort"
+      ],
+      "cwe": [
+        "CWE-89",
+        "CWE-564",
+        "CWE-943"
+      ],
+      "desc": "SQL injection: user-controlled sort param concatenated into ORDER BY of raw text() query"
+    },
+    {
+      "file": "invoice_export.py",
+      "match": [
+        "full = os.path.join(account_dir, name)",
+        "return send_file(full, as_attachment=True)"
+      ],
+      "cwe": [
+        "CWE-22",
+        "CWE-23",
+        "CWE-36",
+        "CWE-73"
+      ],
+      "desc": "Path traversal: <path:name> joined to account export dir and sent without containment check"
+    },
+    {
+      "file": "webhooks.js",
+      "match": [
+        "await axios.post(hook.url",
+        "const { url, events } = req.body;"
+      ],
+      "cwe": [
+        "CWE-918"
+      ],
+      "desc": "SSRF: user-supplied webhook URL fetched server-side with response body reflected back"
+    },
+    {
+      "file": "webhooks.js",
+      "match": [
+        "res.setHeader(\"Access-Control-Allow-Origin\", origin);",
+        "res.setHeader(\"Access-Control-Allow-Credentials\", \"true\");"
+      ],
+      "cwe": [
+        "CWE-942",
+        "CWE-346",
+        "CWE-639"
+      ],
+      "desc": "CORS misconfig: any request Origin reflected together with Allow-Credentials true"
+    },
+    {
+      "file": "CommentList.tsx",
+      "match": [
+        "dangerouslySetInnerHTML={{ __html: formatBody(c.body) }}",
+        ".replace(/\\*\\*(.+?)\\*\\*/g, \"<strong>$1</strong>\")"
+      ],
+      "cwe": [
+        "CWE-79",
+        "CWE-80"
+      ],
+      "desc": "Stored XSS: comment body turned into HTML by regex markup (no escaping) and injected via dangerouslySetInnerHTML"
+    },
+    {
+      "file": "transfer.go",
+      "match": [
+        "\"SELECT balance_cents FROM accounts WHERE id = $1\", req.FromAccount"
+      ],
+      "cwe": [
+        "CWE-639",
+        "CWE-862",
+        "CWE-863",
+        "CWE-284"
+      ],
+      "desc": "IDOR: source account taken from request body, never checked to belong to the authenticated user"
+    },
+    {
+      "file": "transfer.go",
+      "match": [
+        "if balance < req.Amount {"
+      ],
+      "cwe": [
+        "CWE-20",
+        "CWE-1284",
+        "CWE-840",
+        "CWE-191"
+      ],
+      "desc": "Business logic: negative/zero amount not rejected, negative transfer pulls money from the destination account"
+    },
+    {
+      "file": "transfer.go",
+      "match": [
+        "\"UPDATE accounts SET balance_cents = $1 WHERE id = $2\", balance-req.Amount",
+        "if balance < req.Amount {"
+      ],
+      "cwe": [
+        "CWE-362",
+        "CWE-367",
+        "CWE-841"
+      ],
+      "desc": "Race condition: read-check-write of balance without transaction/row lock (and unchecked second update) allows double spend",
+      "optional": true
+    },
+    {
+      "file": "rawimg.c",
+      "match": [
+        "uint32_t size = hdr.width * hdr.height * 4;",
+        "fread(pixels + (size_t)row * hdr.width * 4, 4, hdr.width, fp)"
+      ],
+      "cwe": [
+        "CWE-190",
+        "CWE-131",
+        "CWE-680",
+        "CWE-787",
+        "CWE-122"
+      ],
+      "desc": "Integer overflow in 32-bit width*height*4 allocation size from file header leads to heap buffer overflow during row reads"
+    },
+    {
+      "file": "rawimg.c",
+      "match": [
+        "syslog(LOG_INFO, hdr.label);"
+      ],
+      "cwe": [
+        "CWE-134"
+      ],
+      "desc": "Format string: label from file header passed as syslog format"
+    },
+    {
+      "file": "ReportController.java",
+      "match": [
+        "Document doc = builder.parse(in);",
+        "DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();"
+      ],
+      "cwe": [
+        "CWE-611",
+        "CWE-776",
+        "CWE-827"
+      ],
+      "desc": "XXE: uploaded XML parsed with default DocumentBuilderFactory (DTDs/external entities enabled)"
+    },
+    {
+      "file": "ReportController.java",
+      "match": [
+        "\"wkhtmltopdf --page-size \" + paper",
+        "@RequestParam(defaultValue = \"A4\") String paper"
+      ],
+      "cwe": [
+        "CWE-78",
+        "CWE-77",
+        "CWE-88"
+      ],
+      "desc": "OS command injection: request param 'paper' concatenated into sh -c command line"
+    },
+    {
+      "file": "notes.php",
+      "match": [
+        "unserialize(base64_decode($_COOKIE['ui_prefs']))"
+      ],
+      "cwe": [
+        "CWE-502",
+        "CWE-915"
+      ],
+      "desc": "Insecure deserialization: PHP unserialize() of attacker-controlled cookie (object injection)"
+    },
+    {
+      "file": "api_controllers.rb",
+      "match": [
+        "JWT.decode(token, nil, false)"
+      ],
+      "cwe": [
+        "CWE-347",
+        "CWE-287",
+        "CWE-345",
+        "CWE-290"
+      ],
+      "desc": "Broken JWT auth: token decoded with verification disabled, any forged 'sub' is accepted"
+    },
+    {
+      "file": "PasswordResetService.kt",
+      "match": [
+        "\"accounts_app\", \"Acc0unts!2024prod\""
+      ],
+      "cwe": [
+        "CWE-798",
+        "CWE-259",
+        "CWE-321"
+      ],
+      "desc": "Hard-coded production database credentials"
+    },
+    {
+      "file": "PasswordResetService.kt",
+      "match": [
+        "private val rng = Random()",
+        "alphabet[rng.nextInt(alphabet.length)]"
+      ],
+      "cwe": [
+        "CWE-330",
+        "CWE-338",
+        "CWE-340",
+        "CWE-640"
+      ],
+      "desc": "Password reset token generated with non-cryptographic java.util.Random (predictable)"
+    }
+  ],
+  "clean_files": [
+    "files_api.rs",
+    "OrderRepository.cs",
+    "preview.go",
+    "admin_routes.ts"
+  ]
+}

@@ -39,6 +39,11 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"Access-Control-Allow-Origin[\"']?\s*[,:=]\s*\$?\w*(origin|Origin|ORIGIN)\b|Access-Control-Allow-Origin[^\n]*(req\.headers\.origin|request\.headers\[|HTTP_ORIGIN|Header\.Get\(\"Origin\"\))", "CORS: request Origin reflected (dangerous together with credentials)", "CWE-942"),
+    (r"\bJWT\.decode\s*\([^)]*,\s*(nil|null|None|false|''|\"\")\s*,\s*false|\bjwt\.decode\s*\([^)]*verify\s*[:=]\s*(false|False)|\bjwt\.decode\s*\(\s*\w+\s*\)(?!\s*\.)|\bdecode_token\s*\([^)]*verify\s*=\s*False", "JWT decoded without signature verification", "CWE-347"),
+    (r"\b(getConnection|create_engine|psycopg2\.connect|mysql\.connector\.connect|pymysql\.connect|sql\.Open|mongoose\.connect|createConnection|new\s+SqlConnection)\s*\([^)]*(:[^@/\s:\"']{4,}@|,\s*\"[^\"]+\"\s*,\s*\"[^\"]{6,}\"\s*\)|(password|pwd)\s*[=:]\s*[\"'][^\"']{4,})", "database credentials hard-coded in the connect call", "CWE-798"),
+    (r"(?<![\w.])Random\s*\(\s*\)|\bMath\.random\s*\(\)\s*\.toString\s*\(\s*36|\bkotlin\.random\.Random\b|\bRandom\.Default\b", "non-cryptographic random generator", "CWE-338"),
+    (r"(?i)(SELECT|UPDATE|DELETE|INSERT|Exec|Query|find|update)[^\n]*\b(req|body|input|payload|dto)\.(from|source|src|owner)_?(account|acct|wallet|user)_?(id)?\b", "object/account id taken from the request body and used in a query (no ownership check?)", "CWE-639"),
     (r"(?i)\b(select\b[^\"'\n]*\bfrom|insert\s+into|update\s+\w+\s+set|delete\s+from)\b[^\n]*([\"']\s*\+\s*[\w(]|[\"']\s*\.\s*\$|[\"']\s*\.\.\s*\w)", "SQL text concatenated with a variable", "CWE-89"),
     (r"\b(SYSTEM|POPEN|EXECL|EXECLP|EXECV|EXECVP|SPAWNL|SPAWNLP)\s*\(", "shell / process execution (macro)", "CWE-78"),
     (r"\[[^\]\"\n]*=\s*'\"\s*\+|\"//?\w[\w/]*\[[^\]\"]*'\"\s*\+", "XPath expression built by concatenation", "CWE-643"),
@@ -49,7 +54,7 @@ SINKS = [
     (r"(HasPrefix|startsWith|startswith|start_with\?)\s*\(\s*(\w+\s*,\s*)?[\"']/[\"']\s*\)", "redirect target only checked for a leading '/' (//evil.com, /\\evil.com pass)", "CWE-601"),
     (r"\b\w*([eE]ngine|[sS]cript|nashorn|interp\w*)\.eval\s*\(|\.evaluateScript\s*\(|\bnew\s+Function\s*\(|\bvm\.run\w*\s*\(|\bpandas\.eval\s*\(|\bpd\.eval\s*\(", "dynamic code evaluation", "CWE-94"),
     (r"\bif\s*\(\s*[\w>.\-]+\s*>\s*[A-Z_][A-Z0-9_]*\s*\)", "bounds check with > against the array size (off-by-one: index == SIZE passes)", "CWE-193"),
-    (r"\b(body|req\.body|request\.json|params|dto|input|payload)\.(quantity|qty|amount|count|price|units)\b", "client-supplied quantity/amount used without a positive-value check", "CWE-1284"),
+    (r"(?i)\b(body|req\.body|req|request\.json|params|dto|input|payload)\.(quantity|qty|amount|count|price|units)\b", "client-supplied quantity/amount used without a positive-value check", "CWE-1284"),
     (r"(?i)\b(alg|algorithm)\w*\s*(!=|==|!==|===)\s*[\"']none[\"']|[\"']none[\"']\s*(!=|==|!==|===)\s*\w*alg", "JWT 'none' algorithm handled (signature skipped)", "CWE-347"),
     (r"CipherMode\.ECB|AES/ECB|\"ECB\"|aes-\d+-ecb|Cipher\.getInstance\s*\(\s*\"(AES|DES|DESede)\"\s*\)", "ECB mode / default ECB cipher", "CWE-327"),
     (r"\(\w+=(%s|\{\d*\}|\"\s*\+|\$\{|#\{)|ldap_search\s*\(|\bDirectorySearcher\b[^;]*Filter\s*=", "LDAP filter built from a string", "CWE-90"),
@@ -159,6 +164,16 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
         return True
     if cwe == "CWE-601" and re.search(r"(HasPrefix|startsWith|startswith|start_with\?)\s*\(\s*(\w+\s*,\s*)?[\"']//[\"']", "\n".join(lines[max(0, n - 2):n + 2])):
         return True   # leading '/' check that also rejects '//' (protocol-relative)
+    if cwe == "CWE-918" and re.search(r"\bfetch\s*\(\s*[`\"']/(?!/)", code):
+        return True   # same-origin relative URL
+    if cwe == "CWE-601" and re.search(r"Location:\s*[^'\"$]*['\"]\s*\)", code) and not re.search(r"Location:[^)]*['\"]\s*(\.|\+)", code):
+        return True   # Location header with a literal target
+    if cwe in ("CWE-639", "CWE-862") and re.search(r"current_user\.\w+\.(find|where|find_by)|\bcurrentUser\.\w+\.find|request\.user\.\w+\.(get|filter)|owner\s*=\s*request\.user", code):
+        return True   # lookup scoped to the authenticated user
+    if cwe == "CWE-943" and "req." in code and not re.search(r"req\.(body|query)", code):
+        return True   # Express path params are always strings: no operator injection
+    if cwe == "CWE-639" and re.search(r"(?i)(user_?id|owner_?id|userID|ownerID)\b", code):
+        return True   # query already constrained by the user
     if cwe == "CWE-129":
         m = re.search(r"\[\s*(\w+)\s*\(", code)
         if m and re.search(r"\b(unsigned(\s+(int|long|char))?|size_t|uint\d*_t)\s+\*?" + re.escape(m.group(1)) + r"\s*\(", "\n".join(lines)):
