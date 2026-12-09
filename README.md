@@ -20,7 +20,7 @@
 - **Embedding:** `nomic-embed-text` (~274 MB)
 - **Ticari ürün ve internet kullanılmaz.** Bütün çağrılar `localhost:11434` üzerinden yerel Ollama'ya gider.
 - **Bağımlılık:** Python 3.9+ ve `numpy`. Vektör veritabanı yerine tek bir `.npy` dosyası kullanılır.
-- **Agentic akış:** recon (regex aracı) → retrieve (RAG) → analyze (LLM) → verify (LLM ikinci tur) → report
+- **Agentic akış:** recon (regex + girdi kaynağı araçları) → retrieve (RAG) → check (LLM, satır bazlı) → hunt (LLM, mantık/yetki açıkları) → verify (LLM ikinci tur) → report
 
 ## Teslim İçeriği
 
