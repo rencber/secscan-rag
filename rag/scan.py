@@ -706,7 +706,7 @@ def scan_file(path: Path, chunks, vectors, args) -> list[dict]:
         raw = chat(CHECK_SYS, user)
         r = parse_json(raw)
         unchecked = not raw.strip()   # model never answered: keep the candidate, do not call it safe
-        if h["cwe"] in NO_INPUT_CWES | {"CWE-329", "CWE-321"}:
+        if h["cwe"] in NO_INPUT_CWES | {"CWE-329", "CWE-321", "CWE-347", "CWE-840"}:
             # no attacker input is needed for these: only an explicit safe pattern clears the recon hit
             vuln = unchecked or not truthy(r.get("safe_pattern"))
         else:

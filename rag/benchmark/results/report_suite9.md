@@ -3,7 +3,7 @@
 - Model: `qwen2.5:3b`  
 - Taranan dosya: 13  
 - Bulgu: **23**  
-- Sure: 212 sn
+- Sure: 215 sn
 
 ## 1. [CRITICAL] CWE-798 - Hard-coded Credentials
 - Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/PasswordResetService.kt:15`
@@ -75,15 +75,15 @@
 - Kanit: The multiplication of hdr.width and hdr.height can result in an overflow, leading to a size that is too small for the allocation in line 33, resulting in a buffer overflow.
 - Duzeltme: Use unsigned types for width and height, and ensure that the multiplication does not overflow by checking for overflow conditions.
 
-## 15. [HIGH] CWE-416 - Use After Free
+## 15. [HIGH] CWE-416 - Use After Free in fread loop
 - Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/rawimg.c:35`
-- Kanit: The function `free(pixels);` is called inside a loop where `fread` is used to read data into `pixels`. If the loop is not properly controlled and the data is read correctly, the `free` call might be vulnerable to a use-after-free if the loop is not properly guarded against the possibility of `fread` failing or not reading the expected amount of data.
-- Duzeltme: Ensure that the loop is properly guarded against the possibility of `fread` failing or not reading the expected amount of data, and consider using a safe pattern like bounds checking or parameterized queries if applicable.
+- Kanit: The function `free(pixels);` is called inside a loop where `fread` is used to read data into `pixels`. If the loop exits early due to a condition in `fread`, the `free` call will be made even if `pixels` is not yet fully allocated or initialized, leading to a use after free condition.
+- Duzeltme: Ensure that `pixels` is fully allocated and initialized before calling `free(pixels)` inside the loop.
 
-## 16. [HIGH] CWE-639 - IDOR via Request Body
+## 16. [HIGH] CWE-639 - IDOR via ID
 - Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/transfer.go:26`
-- Kanit: The object/account id is taken directly from the request body and used in a query without an ownership check, allowing any user to read any account balance.
-- Duzeltme: Add an ownership check to ensure the account ID belongs to the current user before querying the balance.
+- Kanit: The query uses the `id` of the `FromAccount` field from the request to fetch the balance, which is not checked for ownership or authorization.
+- Duzeltme: Add an authorization check to ensure the `FromAccount` is owned by the current user before querying the balance.
 
 ## 17. [HIGH] CWE-1284 - Unchecked Client-Supplied Amount
 - Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/transfer.go:31`

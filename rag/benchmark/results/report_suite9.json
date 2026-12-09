@@ -143,20 +143,20 @@
     "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/rawimg.c",
     "line": 35,
     "cwe": "CWE-416",
-    "title": "Use After Free",
+    "title": "Use After Free in fread loop",
     "severity": "high",
-    "evidence": "The function `free(pixels);` is called inside a loop where `fread` is used to read data into `pixels`. If the loop is not properly controlled and the data is read correctly, the `free` call might be vulnerable to a use-after-free if the loop is not properly guarded against the possibility of `fread` failing or not reading the expected amount of data.",
-    "fix": "Ensure that the loop is properly guarded against the possibility of `fread` failing or not reading the expected amount of data, and consider using a safe pattern like bounds checking or parameterized queries if applicable.",
+    "evidence": "The function `free(pixels);` is called inside a loop where `fread` is used to read data into `pixels`. If the loop exits early due to a condition in `fread`, the `free` call will be made even if `pixels` is not yet fully allocated or initialized, leading to a use after free condition.",
+    "fix": "Ensure that `pixels` is fully allocated and initialized before calling `free(pixels)` inside the loop.",
     "stage": "check"
   },
   {
     "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/transfer.go",
     "line": 26,
     "cwe": "CWE-639",
-    "title": "IDOR via Request Body",
+    "title": "IDOR via ID",
     "severity": "high",
-    "evidence": "The object/account id is taken directly from the request body and used in a query without an ownership check, allowing any user to read any account balance.",
-    "fix": "Add an ownership check to ensure the account ID belongs to the current user before querying the balance.",
+    "evidence": "The query uses the `id` of the `FromAccount` field from the request to fetch the balance, which is not checked for ownership or authorization.",
+    "fix": "Add an authorization check to ensure the `FromAccount` is owned by the current user before querying the balance.",
     "stage": "check"
   },
   {
