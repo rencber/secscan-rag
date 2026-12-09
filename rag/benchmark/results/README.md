@@ -19,3 +19,7 @@ python benchmark/evaluate.py --suite suite4 --report benchmark/results/report_su
 ```
 | `run_suite7_heldout.log`, `report_suite7_heldout.json` | suite7 ilk görüş (kör, hold-out): 8/15 |
 | `run_all_v11.log`, `run_suite7_v11.log`, `report_all_v11.json`, `score_all_v11.md` | **Son sürüm (v11)**, 7 set: 137/137 |
+| `run_suite8_heldout.log`, `report_suite8_heldout.json` | suite8 ilk görüş (kör, hold-out): 6/15 |
+| `run_all_v12.log`, `report_all_v12.json` | **Son sürüm (v12)**, 8 set: 152/152 |
+| `run_juliet_v11.log`, `report_juliet_v11.json` | NIST Juliet ilk görüş: 18/39 |
+| `run_juliet_v13.log`, `report_juliet_v13.json` | NIST Juliet, v13 kurallarıyla |

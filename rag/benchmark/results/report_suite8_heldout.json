@@ -1,0 +1,122 @@
+[
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/OrderController.kt",
+  "line": 34,
+  "cwe": "CWE-862",
+  "title": "IDOR via Object Fetching",
+  "severity": "high",
+  "evidence": "The handler fetches an object by ID and modifies it without checking if the current user owns the object.",
+  "fix": "Add ownership check before saving the object.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/RuleEngine.java",
+  "line": 33,
+  "cwe": "CWE-78",
+  "title": "OS_Command_Injection",
+  "severity": "high",
+  "evidence": "The command string is constructed by concatenating user-provided `sku` parameter with the `sh -c` command, which is vulnerable to OS command injection if `sku` is attacker-controlled.",
+  "fix": "Use a safe pattern for command execution, such as using a parameterized query or a whitelist of allowed commands.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/export_v2.py",
+  "line": 37,
+  "cwe": "CWE-88",
+  "title": "Argument Injection",
+  "severity": "high",
+  "evidence": "The `tar` command is vulnerable to option injection as the user-controlled `out` path is passed as an argument to the `tar` command without a `--` separator, allowing the user to inject options like `--checkpoint-action=exec=sh evil.sh`.",
+  "fix": "Add a `--` before the user-controlled `out` path in the `tar` command, e.g., `proc = subprocess.run(['tar', '--', 'czf', out, '-C', EXPORT_ROOT, 'data'], ...`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/feed_import.rb",
+  "line": 14,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The `fetch` method is used to get a value from the `manifest` JSON object, which could potentially lead to an outbound request to a URL specified in the `source` field, which is attacker-controlled.",
+  "fix": "Validate and allow-list the `source` field to ensure it only contains trusted URLs or paths.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/feed_import.rb",
+  "line": 19,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via File Path",
+  "severity": "high",
+  "evidence": "The file path 'location' is used to open a file, which is potentially attacker-controlled if the input is not properly sanitized.",
+  "fix": "Verify that the 'location' path is a safe path (e.g., starts with the expected base directory) before opening the file.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/image_proxy.ts",
+  "line": 22,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The `fetch` request is made with the attacker-controlled `target` which can be any URL provided by the user. This allows the attacker to potentially reach internal or malicious URLs.",
+  "fix": "Validate and allow-list the `target` to ensure it does not contain internal or malicious URLs.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/invoice.php",
+  "line": 20,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The SQL query uses a parameterized query, which is safe from SQL injection. However, the static tool flags the line as a potential SSRF due to the use of `$_GET['number']` which is attacker-controlled.",
+  "fix": "Validate and sanitize the input for `$_GET['number']` to ensure it does not contain any malicious URLs or redirects.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/invoice.php",
+  "line": 33,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via User-Controlled Filename",
+  "severity": "high",
+  "evidence": "The path variable $path is derived from user-controlled input ($row['file_name']) and is not checked for potential path traversal vulnerabilities.",
+  "fix": "Validate $path to ensure it starts with the base directory (INVOICE_DIR) or use a secure_filename function to generate the path.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/record.c",
+  "line": 26,
+  "cwe": "CWE-787",
+  "title": "Out-of-Bounds Write via memcpy",
+  "severity": "high",
+  "evidence": "The memcpy function is used to copy data from the 'src' pointer to the 'buf' pointer, but the length 'len' is not checked or bounded by the destination buffer size. This allows for an out-of-bounds write if 'len' is greater than the size of 'buf'.",
+  "fix": "Add a check to ensure that 'len' is less than or equal to the size of 'buf' before calling memcpy.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/report_export.py",
+  "line": 11,
+  "cwe": "CWE-502",
+  "title": "Insecure Deserialization",
+  "severity": "high",
+  "evidence": "The `yaml.load(body, Loader=yaml.Loader)` function is deserializing untrusted input (body) without any safe pattern, which can lead to arbitrary code execution if the input is crafted by an attacker.",
+  "fix": "Use `yaml.safe_load(body, Loader=yaml.Loader)` to prevent deserialization of untrusted data.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/report_export.py",
+  "line": 31,
+  "cwe": "CWE-78",
+  "title": "OS Command Injection",
+  "severity": "high",
+  "evidence": "The command string `cmd` is constructed by concatenating user input (`_archive_label(profile)`) with a fixed command string, which is a potential for OS Command Injection (CWE-78).",
+  "fix": "Use subprocess.run() with an argument list instead of os.popen() to avoid shell command execution.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/thumbs.rs",
+  "line": 19,
+  "cwe": "CWE-22",
+  "title": "Path Traversal",
+  "severity": "high",
+  "evidence": "The file path is constructed from the input `path` which is derived from the attacker-controlled `name` parameter. This path is then opened using `fs::File::open(path)?`.",
+  "fix": "Use `resolve` function to ensure the path is canonicalized and starts with the base directory before opening the file.",
+  "stage": "check"
+ }
+]

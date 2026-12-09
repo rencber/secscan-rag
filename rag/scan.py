@@ -39,6 +39,19 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"(?i)\b(select\b[^\"'\n]*\bfrom|insert\s+into|update\s+\w+\s+set|delete\s+from)\b[^\n]*([\"']\s*\+\s*[\w(]|[\"']\s*\.\s*\$|[\"']\s*\.\.\s*\w)", "SQL text concatenated with a variable", "CWE-89"),
+    (r"\b(SYSTEM|POPEN|EXECL|EXECLP|EXECV|EXECVP|SPAWNL|SPAWNLP)\s*\(", "shell / process execution (macro)", "CWE-78"),
+    (r"\[[^\]\"\n]*=\s*'\"\s*\+|\"//?\w[\w/]*\[[^\]\"]*'\"\s*\+", "XPath expression built by concatenation", "CWE-643"),
+    (r"\b(STAT|LSTAT|access|stat|lstat)\s*\([^)]*\)[^;\n]*(==|!=)\s*-?\d|\bFile\.Exists\s*\(|os\.path\.(exists|isfile)\s*\([^)]*\)\s*:", "check of a file before using it (time-of-check / time-of-use race)", "CWE-367"),
+    (r"\b(printf|vprintf|syslog)\s*\(\s*[a-z_]\w*\s*\)|\b(fprintf|sprintf|vfprintf)\s*\(\s*\w+\s*,\s*[a-z_]\w*\s*\)|\bsnprintf\s*\([^,]+,[^,]+,\s*[a-z_]\w*\s*\)", "format string is a variable", "CWE-134"),
+    (r"`[^`]*(^|\s)--?\w[\w-]*[\s=]+[\"']?\$\{|\b(execAsync|execP|run|sh|shell)\s*\(\s*`[^`]*\$\{|promisify\s*\(\s*(child_process\.)?exec\s*\)", "shell command line built from interpolated values", "CWE-78"),
+    (r"^\s*\"text/template\"", "HTML rendered with text/template (no auto-escaping)", "CWE-79"),
+    (r"(HasPrefix|startsWith|startswith|start_with\?)\s*\(\s*(\w+\s*,\s*)?[\"']/[\"']\s*\)", "redirect target only checked for a leading '/' (//evil.com, /\\evil.com pass)", "CWE-601"),
+    (r"\b\w*([eE]ngine|[sS]cript|nashorn|interp\w*)\.eval\s*\(|\.evaluateScript\s*\(|\bnew\s+Function\s*\(|\bvm\.run\w*\s*\(|\bpandas\.eval\s*\(|\bpd\.eval\s*\(", "dynamic code evaluation", "CWE-94"),
+    (r"\bif\s*\(\s*[\w>.\-]+\s*>\s*[A-Z_][A-Z0-9_]*\s*\)", "bounds check with > against the array size (off-by-one: index == SIZE passes)", "CWE-193"),
+    (r"\b(body|req\.body|request\.json|params|dto|input|payload)\.(quantity|qty|amount|count|price|units)\b", "client-supplied quantity/amount used without a positive-value check", "CWE-1284"),
+    (r"(?i)\b(alg|algorithm)\w*\s*(!=|==|!==|===)\s*[\"']none[\"']|[\"']none[\"']\s*(!=|==|!==|===)\s*\w*alg", "JWT 'none' algorithm handled (signature skipped)", "CWE-347"),
+    (r"CipherMode\.ECB|AES/ECB|\"ECB\"|aes-\d+-ecb|Cipher\.getInstance\s*\(\s*\"(AES|DES|DESede)\"\s*\)", "ECB mode / default ECB cipher", "CWE-327"),
     (r"\(\w+=(%s|\{\d*\}|\"\s*\+|\$\{|#\{)|ldap_search\s*\(|\bDirectorySearcher\b[^;]*Filter\s*=", "LDAP filter built from a string", "CWE-90"),
     (r"\b\w*[xX][pP]ath\w*\.(evaluate|compile)\s*\(\s*(?![\"'])|\bselect(Nodes|SingleNode)\s*\(\s*(?![\"'])|\.xpath\s*\(\s*(?![\"'])|\[@\w+='\"\s*[+)]|\.append\(\s*\"'\]", "XPath expression built from a variable", "CWE-643"),
     (r"\b\w+\[(key|k|prop|p|name|attr)\]\s*=\s*\w+\[\1\]|\b(merge|deepAssign|deepMerge|extend|assignDeep|setPath|setIn)\w*\s*\(\s*\w+(\.\w+)*\s*,\s*req\.(body|query)", "recursive merge / dynamic key assignment from user object (prototype pollution)", "CWE-1321"),
@@ -136,6 +149,16 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
         checked = {v for v in vars_ if re.search(rf"\.has\(\s*\w+\s*\)\s*\?\s*{v}\b|{v}\s*=\s*\w+\.has\(|\b{v}\s+(not\s+)?in\s+[A-Z_]+|/\^[^/]*\$/\.test\(\s*{v}\s*\)|fullmatch\([^)]*{v}\)|{v}\.matches\(\s*\"\^", ctx)}
         if checked and all(v in checked for v in vars_):
             return True
+    if cwe == "CWE-918" and re.search(r"(->|stmt\.|cursor\.|cur\.|result\.)fetch\w*\s*\(", code):
+        return True   # database fetch, not an HTTP request
+    if cwe == "CWE-193":
+        m = re.search(r">\s*([A-Z_][A-Z0-9_]*)\s*\)", code)
+        if not (m and re.search(rf"\[\s*{m.group(1)}\s*\]", "\n".join(lines))):
+            return True   # constant is not an array size
+    if cwe == "CWE-1284" and re.search(r"(?i)(quantity|qty|amount|count|price|units)\s*(<=?|>=?)\s*[01]\b|@(Positive|Min|DecimalMin)|require\(\s*\w+\.(quantity|qty|amount)", "\n".join(lines)):
+        return True
+    if cwe == "CWE-601" and re.search(r"(HasPrefix|startsWith|startswith|start_with\?)\s*\(\s*(\w+\s*,\s*)?[\"']//[\"']", "\n".join(lines[max(0, n - 2):n + 2])):
+        return True   # leading '/' check that also rejects '//' (protocol-relative)
     if cwe == "CWE-129":
         m = re.search(r"\[\s*(\w+)\s*\(", code)
         if m and re.search(r"\b(unsigned(\s+(int|long|char))?|size_t|uint\d*_t)\s+\*?" + re.escape(m.group(1)) + r"\s*\(", "\n".join(lines)):
@@ -239,8 +262,8 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
             return True
         # sanitizer recognised in the 10 lines before the sink: canonicalise + base-dir check
         ctx = "\n".join(lines[max(0, n - 11):n + 3])
-        if re.search(r"realpath|\.resolve\(\)|getCanonicalPath|path\.resolve|filepath\.(Clean|Abs)|normpath|path\.normalize|GetFullPath", ctx) and \
-           re.search(r"is_relative_to|startswith|startsWith|StartsWith|HasPrefix|commonpath|relative_to", ctx):
+        if re.search(r"realpath|\.resolve\(\)|getCanonicalPath|path\.resolve|filepath\.(Clean|Abs)|normpath|path\.normalize|GetFullPath|canonicalize", ctx) and \
+           re.search(r"is_relative_to|starts_with|strpos\s*\(|startswith|startsWith|StartsWith|HasPrefix|commonpath|relative_to", ctx):
             return True
     if cwe == "CWE-416":
         m = re.search(r"\bfree\s*\(\s*([\w.>-]+)\s*\)", code)
@@ -344,7 +367,7 @@ def logic_tools(lines: list[str]) -> list[dict]:
         for start, body in blocks:
             text = "\n".join(body[:25])
             if fetch.search(text) and mutate.search(text) and not owner_chk.search(text):
-                ln = start + next((k for k, l in enumerate(body) if mutate.search(l)), 0)
+                ln = start + next((k for k, l in enumerate(body) if fetch.search(l)), 0)
                 hits.append({"line": ln, "hint": "handler fetches an object by id and modifies it without the ownership check sibling handlers do", "cwe": "CWE-862"})
     # check-then-act on shared state without a lock (race / double spend)
     for i, l in enumerate(lines, 1):

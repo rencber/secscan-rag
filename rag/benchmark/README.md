@@ -34,6 +34,8 @@ Sonuçlar `results/score_<set>.md` ve `results/report_<set>.json|md` dosyaların
 | suite5 (çok zor) | dosyalar arası SQLi, yanlış değişkeni temizleme, race, JWT kid, ReDoS, fonksiyonlar arası UAF | 12 | 14 |
 | suite6 | saklanmış SSRF, str.format enjeksiyonu, autoescape kapalı, negatif hash indeksi, C# XXE, Rails public_send | 11 | 14 |
 | suite7 | **kör yazıldı** (yazar tarayıcıyı ve diğer setleri görmedi): LDAP, XPath, prototype pollution, korumasız admin rotası, 32-bit boyut taşması, mass assignment, sabit-zamanlı olmayan karşılaştırma, Marshal.load, XXE | 13 | 15 |
+| suite8 | **kör yazıldı**, en zor: veri 2–3 yardımcı fonksiyondan geçiyor; yaml.load, os.popen, promisify(exec), Go text/template, ScriptEngine.eval, Runtime.exec sh -c, off-by-one, size_t→int kesme, IDOR, eksi miktar, Ruby open pipe, JWT none, ECB, SSRF önek kontrolü | 13 | 15 |
+| suite_juliet | NIST Juliet 1.3'ten 39 dosya (bilinen açıklar, sıfır gün değil); `build_juliet.py` ile üretildi | 39 | 39 |
 
 ## Dürüstlük notu
 

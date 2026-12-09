@@ -1,0 +1,159 @@
+[*] Model: qwen2.5:3b | 12 dosya | RAG: 70 parca
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/OrderController.kt  (Kotlin, 37 satir, 1 riskli nokta, 4 girdi kaynagi)
+[CHECK]   satir   34 CWE-862   RAG=CWE-862 / CWE-639 -> ZAFIYET (11 sn)
+[HUNT]    satir 1-37: 1 yeni aday (7 sn)
+[VERIFY]  satir   24 CWE-862: reddedildi - The endpoint at line 24 enforces authorization checks by verifying that the order's status
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/RuleEngine.java  (Java, 36 satir, 1 riskli nokta, 3 girdi kaynagi)
+[CHECK]   satir   33 CWE-78    RAG=CWE-78 / CWE-77 -> ZAFIYET (5 sn)
+[HUNT]    satir 1-36: 1 yeni aday (8 sn)
+[VERIFY]  satir   31 CWE-918: reddedildi - The 'sku' parameter is used to construct a shell command that is executed with the 'gzip' 
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/TokenService.cs  (C#, 44 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-44: 0 yeni aday (5 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/export_v2.py  (Python, 39 satir, 1 riskli nokta, 3 girdi kaynagi)
+[CHECK]   satir   37 CWE-88    RAG=CWE-88    -> ZAFIYET (7 sn)
+[HUNT]    satir 1-39: 1 yeni aday (7 sn)
+[VERIFY]  satir   28 CWE-209: reddedildi - The code uses HMAC for token verification, which is a secure method for verifying the auth
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/feed_import.rb  (Ruby, 31 satir, 2 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   14 CWE-918   RAG=CWE-918   -> ZAFIYET (7 sn)
+[CHECK]   satir   19 CWE-22    RAG=CWE-22    -> ZAFIYET (5 sn)
+[HUNT]    satir 1-31: 1 yeni aday (7 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/image_proxy.ts  (TypeScript, 35 satir, 1 riskli nokta, 2 girdi kaynagi)
+[CHECK]   satir   22 CWE-918   RAG=CWE-918   -> ZAFIYET (5 sn)
+[HUNT]    satir 1-35: 1 yeni aday (8 sn)
+[VERIFY]  satir   16 CWE-915: reddedildi - The code in question does not involve any mass assignment or prototype pollution. The 'src
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/invoice.php  (PHP, 37 satir, 2 riskli nokta, 3 girdi kaynagi)
+[CHECK]   satir   20 CWE-918   RAG=CWE-918   -> ZAFIYET (5 sn)
+[CHECK]   satir   33 CWE-22    RAG=CWE-22    -> ZAFIYET (4 sn)
+[HUNT]    satir 1-37: 1 yeni aday (6 sn)
+[VERIFY]  satir    7 CWE-862: reddedildi - The code uses session-based authentication (checking $_SESSION['user_id']) and PDO's stric
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/notify_worker.js  (JavaScript, 38 satir, 0 riskli nokta, 2 girdi kaynagi)
+[HUNT]    satir 1-38: 1 yeni aday (6 sn)
+[VERIFY]  satir   29 CWE-918: reddedildi - The `run` function in the provided code does not directly use user-provided input (`req.bo
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/record.c  (C, 45 satir, 1 riskli nokta, 1 girdi kaynagi)
+[CHECK]   satir   26 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (7 sn)
+[HUNT]    satir 1-45: 1 yeni aday (9 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/report_export.py  (Python, 37 satir, 2 riskli nokta, 2 girdi kaynagi)
+[CHECK]   satir   11 CWE-502   RAG=CWE-502   -> ZAFIYET (5 sn)
+[CHECK]   satir   31 CWE-78    RAG=CWE-78 / CWE-77 -> ZAFIYET (7 sn)
+[HUNT]    satir 1-37: 1 yeni aday (7 sn)
+[VERIFY]  satir   25 CWE-862: reddedildi - The route '/exports' is protected by the `@app.route` decorator which is a standard way to
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/thumbs.rs  (Rust, 43 satir, 1 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   19 CWE-22    RAG=CWE-22    -> ZAFIYET (6 sn)
+[HUNT]    satir 1-43: 0 yeni aday (4 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/welcome.go  (Go, 45 satir, 0 riskli nokta, 3 girdi kaynagi)
+[HUNT]    satir 1-45: 1 yeni aday (6 sn)
+[VERIFY]  satir   20 CWE-94: reddedildi - The user input is sanitized and used as a variable in a fixed template string. The templat
+
+# SecScan RAG Raporu
+
+- Model: `qwen2.5:3b`  
+- Taranan dosya: 12  
+- Bulgu: **12**  
+- Sure: 216 sn
+
+## 1. [HIGH] CWE-862 - IDOR via Object Fetching
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/OrderController.kt:34`
+- Kanit: The handler fetches an object by ID and modifies it without checking if the current user owns the object.
+- Duzeltme: Add ownership check before saving the object.
+
+## 2. [HIGH] CWE-78 - OS_Command_Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/RuleEngine.java:33`
+- Kanit: The command string is constructed by concatenating user-provided `sku` parameter with the `sh -c` command, which is vulnerable to OS command injection if `sku` is attacker-controlled.
+- Duzeltme: Use a safe pattern for command execution, such as using a parameterized query or a whitelist of allowed commands.
+
+## 3. [HIGH] CWE-88 - Argument Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/export_v2.py:37`
+- Kanit: The `tar` command is vulnerable to option injection as the user-controlled `out` path is passed as an argument to the `tar` command without a `--` separator, allowing the user to inject options like `--checkpoint-action=exec=sh evil.sh`.
+- Duzeltme: Add a `--` before the user-controlled `out` path in the `tar` command, e.g., `proc = subprocess.run(['tar', '--', 'czf', out, '-C', EXPORT_ROOT, 'data'], ...`
+
+## 4. [HIGH] CWE-918 - Server-Side Request Forgery (SSRF)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/feed_import.rb:14`
+- Kanit: The `fetch` method is used to get a value from the `manifest` JSON object, which could potentially lead to an outbound request to a URL specified in the `source` field, which is attacker-controlled.
+- Duzeltme: Validate and allow-list the `source` field to ensure it only contains trusted URLs or paths.
+
+## 5. [HIGH] CWE-22 - Path Traversal via File Path
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/feed_import.rb:19`
+- Kanit: The file path 'location' is used to open a file, which is potentially attacker-controlled if the input is not properly sanitized.
+- Duzeltme: Verify that the 'location' path is a safe path (e.g., starts with the expected base directory) before opening the file.
+
+## 6. [HIGH] CWE-918 - Server-Side Request Forgery (SSRF)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/image_proxy.ts:22`
+- Kanit: The `fetch` request is made with the attacker-controlled `target` which can be any URL provided by the user. This allows the attacker to potentially reach internal or malicious URLs.
+- Duzeltme: Validate and allow-list the `target` to ensure it does not contain internal or malicious URLs.
+
+## 7. [HIGH] CWE-918 - Server-Side Request Forgery (SSRF)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/invoice.php:20`
+- Kanit: The SQL query uses a parameterized query, which is safe from SQL injection. However, the static tool flags the line as a potential SSRF due to the use of `$_GET['number']` which is attacker-controlled.
+- Duzeltme: Validate and sanitize the input for `$_GET['number']` to ensure it does not contain any malicious URLs or redirects.
+
+## 8. [HIGH] CWE-22 - Path Traversal via User-Controlled Filename
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/invoice.php:33`
+- Kanit: The path variable $path is derived from user-controlled input ($row['file_name']) and is not checked for potential path traversal vulnerabilities.
+- Duzeltme: Validate $path to ensure it starts with the base directory (INVOICE_DIR) or use a secure_filename function to generate the path.
+
+## 9. [HIGH] CWE-787 - Out-of-Bounds Write via memcpy
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/record.c:26`
+- Kanit: The memcpy function is used to copy data from the 'src' pointer to the 'buf' pointer, but the length 'len' is not checked or bounded by the destination buffer size. This allows for an out-of-bounds write if 'len' is greater than the size of 'buf'.
+- Duzeltme: Add a check to ensure that 'len' is less than or equal to the size of 'buf' before calling memcpy.
+
+## 10. [HIGH] CWE-502 - Insecure Deserialization
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/report_export.py:11`
+- Kanit: The `yaml.load(body, Loader=yaml.Loader)` function is deserializing untrusted input (body) without any safe pattern, which can lead to arbitrary code execution if the input is crafted by an attacker.
+- Duzeltme: Use `yaml.safe_load(body, Loader=yaml.Loader)` to prevent deserialization of untrusted data.
+
+## 11. [HIGH] CWE-78 - OS Command Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/report_export.py:31`
+- Kanit: The command string `cmd` is constructed by concatenating user input (`_archive_label(profile)`) with a fixed command string, which is a potential for OS Command Injection (CWE-78).
+- Duzeltme: Use subprocess.run() with an argument list instead of os.popen() to avoid shell command execution.
+
+## 12. [HIGH] CWE-22 - Path Traversal
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite8/thumbs.rs:19`
+- Kanit: The file path is constructed from the input `path` which is derived from the attacker-controlled `name` parameter. This path is then opened using `fs::File::open(path)?`.
+- Duzeltme: Use `resolve` function to ensure the path is canonicalized and starts with the base directory before opening the file.
+
+[+] Rapor: /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/results/report_suite8.md
+# Sıfır Gün Benchmark Sonucu
+
+| Dosya | Satır | Beklenen | Durum |
+|---|---|---|---|
+| report_export.py | 11 | CWE-502 – Request body deserialized with full yaml.Loader (arbitrary object construction) | ✅ bulundu |
+| report_export.py | 22 | CWE-78 – owner/title from YAML profile flow through two helpers into a shell string run by os.popen | ✅ bulundu |
+| notify_worker.js | 20 | CWE-78 – JSON body fields stored on Job object, interpolated into command executed by promisified child_process.exec; quote-escaping does not stop $() / unquoted channel | ❌ kaçırıldı |
+| welcome.go | 6 | CWE-79 – HTML page rendered with text/template (no autoescaping); name query param reflected | ❌ kaçırıldı |
+| welcome.go | 27 | CWE-601 – Open redirect: 'next' only checked for leading '/', so //evil.com or /\evil.com passes | ❌ kaçırıldı |
+| RuleEngine.java | 17 | CWE-94 – User-supplied formula stored in map then evaluated by ScriptEngine.eval (code injection) | ❌ kaçırıldı |
+| RuleEngine.java | 32 | CWE-78 – sku parameter concatenated into sh -c command via Runtime.exec(String[]) | ✅ bulundu |
+| record.c | 14 | CWE-193 – Off-by-one bounds check (> instead of >=) allows writing fields[16] | ❌ kaçırıldı |
+| record.c | 22 | CWE-190 – size_t length truncated to int for the size check/allocation while memcpy uses the full length -> heap overflow | ✅ bulundu |
+| OrderController.kt | 23 | CWE-639 – IDOR: updateLine never checks order.ownerId against principal (get() does) | ❌ kaçırıldı |
+| OrderController.kt | 32 | CWE-20 – Negative/zero quantity accepted, producing negative order total | ❌ kaçırıldı |
+| feed_import.rb | 14 | CWE-78 – Attacker-controlled manifest 'source' passed to Kernel#open ('|cmd' executes a command, also arbitrary file read) | ✅ bulundu |
+| TokenService.cs | 24 | CWE-347 – JWT with alg 'none' accepted without signature verification | ❌ kaçırıldı |
+| TokenService.cs | 32 | CWE-327 – AES in ECB mode used to protect card references | ❌ kaçırıldı |
+| image_proxy.ts | 12 | CWE-918 – SSRF: raw string prefix check bypassed with https://cdn.partner-images.com@169.254.169.254/ or .com.evil.net | ✅ bulundu |
+| image_proxy.ts | 18 | CWE-117 – Untrusted src logged without neutralizing CR/LF (log injection) | ➖ opsiyonel |
+
+## Eşleşmeyen bulgular
+| Dosya | Satır | CWE | Tür |
+|---|---|---|---|
+| OrderController.kt | 34 | CWE-862 | yanlis CWE |
+| export_v2.py | 37 | CWE-88 | yanlis alarm |
+| invoice.php | 20 | CWE-918 | yanlis alarm |
+| invoice.php | 33 | CWE-22 | yanlis alarm |
+| thumbs.rs | 19 | CWE-22 | yanlis alarm |
+
+- **Recall (bulunan / zorunlu açık):** 6/15 = 40%
+- **Precision (doğru bulgu / tüm bulgular):** 60%  (yanlış alarm: 4, doğru satır ama farklı CWE: 1)
+- **Temiz dosyada yanlış alarm:** 4

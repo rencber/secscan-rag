@@ -22,6 +22,8 @@ RAG = HERE.parent
 
 def locate(bug: dict, cases: Path) -> list[int]:
     """Line numbers of the bug: each 'match' fragment must occur exactly once."""
+    if "lines" in bug:          # generated suites (Juliet) give line numbers directly
+        return bug["lines"]
     lines = (cases / bug["file"]).read_text().splitlines()
     out = []
     for m in ([bug["match"]] if isinstance(bug["match"], str) else bug["match"]):

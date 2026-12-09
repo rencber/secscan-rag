@@ -1,0 +1,640 @@
+{
+ "_doc": "NIST Juliet 1.3 (public domain) _01 cases, comments and bad/good names removed. KNOWN-vulnerability test, not zero-day: these files are public and may be in the model's training data. Findings in the former good() variants count as false alarms.",
+ "bugs": [
+  {
+   "file": "c01.c",
+   "lines": [
+    32,
+    41
+   ],
+   "cwe": [
+    "CWE-78",
+    "CWE-77",
+    "CWE-88"
+   ],
+   "desc": "CWE78_OS_Command_Injection (Juliet CWE78_OS_Command_Injection__char_file_system_01)"
+  },
+  {
+   "file": "c02.c",
+   "lines": [
+    23,
+    38
+   ],
+   "cwe": [
+    "CWE-78",
+    "CWE-77",
+    "CWE-88"
+   ],
+   "desc": "CWE78_OS_Command_Injection (Juliet CWE78_OS_Command_Injection__char_console_system_01)"
+  },
+  {
+   "file": "c03.c",
+   "lines": [
+    24
+   ],
+   "cwe": [
+    "CWE-134"
+   ],
+   "desc": "CWE134_Uncontrolled_Format_String (Juliet CWE134_Uncontrolled_Format_String__char_console_vprintf_01)"
+  },
+  {
+   "file": "c04.c",
+   "lines": [
+    23,
+    32
+   ],
+   "cwe": [
+    "CWE-134"
+   ],
+   "desc": "CWE134_Uncontrolled_Format_String (Juliet CWE134_Uncontrolled_Format_String__char_file_fprintf_01)"
+  },
+  {
+   "file": "c05.c",
+   "lines": [
+    6,
+    8
+   ],
+   "cwe": [
+    "CWE-190",
+    "CWE-680",
+    "CWE-681",
+    "CWE-787",
+    "CWE-122",
+    "CWE-191"
+   ],
+   "desc": "CWE190_Integer_Overflow (Juliet CWE190_Integer_Overflow__short_fscanf_add_01)"
+  },
+  {
+   "file": "c06.c",
+   "lines": [
+    8,
+    10
+   ],
+   "cwe": [
+    "CWE-190",
+    "CWE-680",
+    "CWE-681",
+    "CWE-787",
+    "CWE-122",
+    "CWE-191"
+   ],
+   "desc": "CWE190_Integer_Overflow (Juliet CWE190_Integer_Overflow__int64_t_max_square_01)"
+  },
+  {
+   "file": "c07.c",
+   "lines": [
+    6,
+    9
+   ],
+   "cwe": [
+    "CWE-191",
+    "CWE-190",
+    "CWE-681"
+   ],
+   "desc": "CWE191_Integer_Underflow (Juliet CWE191_Integer_Underflow__int_rand_multiply_01)"
+  },
+  {
+   "file": "c08.c",
+   "lines": [
+    6,
+    8
+   ],
+   "cwe": [
+    "CWE-191",
+    "CWE-190",
+    "CWE-681"
+   ],
+   "desc": "CWE191_Integer_Underflow (Juliet CWE191_Integer_Underflow__short_rand_postdec_01)"
+  },
+  {
+   "file": "c09.c",
+   "lines": [
+    8,
+    12
+   ],
+   "cwe": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-121",
+    "CWE-122",
+    "CWE-124",
+    "CWE-125",
+    "CWE-126",
+    "CWE-127",
+    "CWE-131",
+    "CWE-193",
+    "CWE-787",
+    "CWE-680",
+    "CWE-789",
+    "CWE-190",
+    "CWE-805",
+    "CWE-806"
+   ],
+   "desc": "CWE121_Stack_Based_Buffer_Overflow (Juliet CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cat_01)"
+  },
+  {
+   "file": "c10.c",
+   "lines": [
+    7,
+    20
+   ],
+   "cwe": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-121",
+    "CWE-122",
+    "CWE-124",
+    "CWE-125",
+    "CWE-126",
+    "CWE-127",
+    "CWE-131",
+    "CWE-193",
+    "CWE-787",
+    "CWE-680",
+    "CWE-789",
+    "CWE-190",
+    "CWE-805",
+    "CWE-806"
+   ],
+   "desc": "CWE121_Stack_Based_Buffer_Overflow (Juliet CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_loop_01)"
+  },
+  {
+   "file": "c11.c",
+   "lines": [
+    10,
+    14
+   ],
+   "cwe": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-121",
+    "CWE-122",
+    "CWE-124",
+    "CWE-125",
+    "CWE-126",
+    "CWE-127",
+    "CWE-131",
+    "CWE-193",
+    "CWE-787",
+    "CWE-680",
+    "CWE-789",
+    "CWE-190",
+    "CWE-805",
+    "CWE-806"
+   ],
+   "desc": "CWE122_Heap_Based_Buffer_Overflow (Juliet CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_01)"
+  },
+  {
+   "file": "c12.c",
+   "lines": [
+    6,
+    15
+   ],
+   "cwe": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-121",
+    "CWE-122",
+    "CWE-124",
+    "CWE-125",
+    "CWE-126",
+    "CWE-127",
+    "CWE-131",
+    "CWE-193",
+    "CWE-787",
+    "CWE-680",
+    "CWE-789",
+    "CWE-190",
+    "CWE-805",
+    "CWE-806"
+   ],
+   "desc": "CWE122_Heap_Based_Buffer_Overflow (Juliet CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fscanf_01)"
+  },
+  {
+   "file": "c13.c",
+   "lines": [
+    12,
+    17
+   ],
+   "cwe": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-121",
+    "CWE-122",
+    "CWE-124",
+    "CWE-125",
+    "CWE-126",
+    "CWE-127",
+    "CWE-131",
+    "CWE-193",
+    "CWE-787",
+    "CWE-680",
+    "CWE-789",
+    "CWE-190",
+    "CWE-805",
+    "CWE-806"
+   ],
+   "desc": "CWE126_Buffer_Overread (Juliet CWE126_Buffer_Overread__char_alloca_memmove_01)"
+  },
+  {
+   "file": "c14.c",
+   "lines": [
+    12,
+    19
+   ],
+   "cwe": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-121",
+    "CWE-122",
+    "CWE-124",
+    "CWE-125",
+    "CWE-126",
+    "CWE-127",
+    "CWE-131",
+    "CWE-193",
+    "CWE-787",
+    "CWE-680",
+    "CWE-789",
+    "CWE-190",
+    "CWE-805",
+    "CWE-806"
+   ],
+   "desc": "CWE126_Buffer_Overread (Juliet CWE126_Buffer_Overread__char_declare_loop_01)"
+  },
+  {
+   "file": "c15.c",
+   "lines": [
+    12,
+    18
+   ],
+   "cwe": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-121",
+    "CWE-122",
+    "CWE-124",
+    "CWE-125",
+    "CWE-126",
+    "CWE-127",
+    "CWE-131",
+    "CWE-193",
+    "CWE-787",
+    "CWE-680",
+    "CWE-789",
+    "CWE-190",
+    "CWE-805",
+    "CWE-806"
+   ],
+   "desc": "CWE127_Buffer_Underread (Juliet CWE127_Buffer_Underread__malloc_char_cpy_01)"
+  },
+  {
+   "file": "c16.c",
+   "lines": [
+    12,
+    18
+   ],
+   "cwe": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-121",
+    "CWE-122",
+    "CWE-124",
+    "CWE-125",
+    "CWE-126",
+    "CWE-127",
+    "CWE-131",
+    "CWE-193",
+    "CWE-787",
+    "CWE-680",
+    "CWE-789",
+    "CWE-190",
+    "CWE-805",
+    "CWE-806"
+   ],
+   "desc": "CWE127_Buffer_Underread (Juliet CWE127_Buffer_Underread__malloc_char_memcpy_01)"
+  },
+  {
+   "file": "c17.c",
+   "lines": [
+    9,
+    10
+   ],
+   "cwe": [
+    "CWE-415",
+    "CWE-416",
+    "CWE-763"
+   ],
+   "desc": "CWE415_Double_Free (Juliet CWE415_Double_Free__malloc_free_char_01)"
+  },
+  {
+   "file": "c18.c",
+   "lines": [
+    9,
+    10
+   ],
+   "cwe": [
+    "CWE-415",
+    "CWE-416",
+    "CWE-763"
+   ],
+   "desc": "CWE415_Double_Free (Juliet CWE415_Double_Free__malloc_free_struct_01)"
+  },
+  {
+   "file": "c19.c",
+   "lines": [
+    16,
+    17
+   ],
+   "cwe": [
+    "CWE-416",
+    "CWE-415",
+    "CWE-825"
+   ],
+   "desc": "CWE416_Use_After_Free (Juliet CWE416_Use_After_Free__malloc_free_int_01)"
+  },
+  {
+   "file": "c20.c",
+   "lines": [
+    32
+   ],
+   "cwe": [
+    "CWE-367",
+    "CWE-362"
+   ],
+   "desc": "CWE367_TOC_TOU (Juliet CWE367_TOC_TOU__stat_01)"
+  },
+  {
+   "file": "c21.c",
+   "lines": [
+    37
+   ],
+   "cwe": [
+    "CWE-367",
+    "CWE-362"
+   ],
+   "desc": "CWE367_TOC_TOU (Juliet CWE367_TOC_TOU__access_01)"
+  },
+  {
+   "file": "c22.c",
+   "lines": [
+    6,
+    10
+   ],
+   "cwe": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-121",
+    "CWE-122",
+    "CWE-124",
+    "CWE-125",
+    "CWE-126",
+    "CWE-127",
+    "CWE-131",
+    "CWE-193",
+    "CWE-787",
+    "CWE-680",
+    "CWE-789",
+    "CWE-190",
+    "CWE-805",
+    "CWE-806"
+   ],
+   "desc": "CWE680_Integer_Overflow_to_Buffer_Overflow (Juliet CWE680_Integer_Overflow_to_Buffer_Overflow__malloc_rand_01)"
+  },
+  {
+   "file": "c23.c",
+   "lines": [
+    6,
+    10
+   ],
+   "cwe": [
+    "CWE-119",
+    "CWE-120",
+    "CWE-121",
+    "CWE-122",
+    "CWE-124",
+    "CWE-125",
+    "CWE-126",
+    "CWE-127",
+    "CWE-131",
+    "CWE-193",
+    "CWE-787",
+    "CWE-680",
+    "CWE-789",
+    "CWE-190",
+    "CWE-805",
+    "CWE-806"
+   ],
+   "desc": "CWE680_Integer_Overflow_to_Buffer_Overflow (Juliet CWE680_Integer_Overflow_to_Buffer_Overflow__malloc_fixed_01)"
+  },
+  {
+   "file": "c24.c",
+   "lines": [
+    10,
+    13
+   ],
+   "cwe": [
+    "CWE-789",
+    "CWE-770",
+    "CWE-400",
+    "CWE-190",
+    "CWE-680"
+   ],
+   "desc": "CWE789_Uncontrolled_Mem_Alloc (Juliet CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_01)"
+  },
+  {
+   "file": "c25.c",
+   "lines": [
+    10,
+    13
+   ],
+   "cwe": [
+    "CWE-789",
+    "CWE-770",
+    "CWE-400",
+    "CWE-190",
+    "CWE-680"
+   ],
+   "desc": "CWE789_Uncontrolled_Mem_Alloc (Juliet CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_01)"
+  },
+  {
+   "file": "Case26.java",
+   "lines": [
+    11,
+    19
+   ],
+   "cwe": [
+    "CWE-89",
+    "CWE-564"
+   ],
+   "desc": "CWE89_SQL_Injection (Juliet CWE89_SQL_Injection__Environment_executeQuery_01)"
+  },
+  {
+   "file": "Case27.java",
+   "lines": [
+    22,
+    65
+   ],
+   "cwe": [
+    "CWE-22",
+    "CWE-23",
+    "CWE-36",
+    "CWE-73"
+   ],
+   "desc": "CWE23_Relative_Path_Traversal (Juliet CWE23_Relative_Path_Traversal__console_readLine_01)"
+  },
+  {
+   "file": "Case28.java",
+   "lines": [
+    25,
+    68
+   ],
+   "cwe": [
+    "CWE-22",
+    "CWE-23",
+    "CWE-36",
+    "CWE-73"
+   ],
+   "desc": "CWE36_Absolute_Path_Traversal (Juliet CWE36_Absolute_Path_Traversal__database_01)"
+  },
+  {
+   "file": "Case29.java",
+   "lines": [
+    29,
+    79
+   ],
+   "cwe": [
+    "CWE-90"
+   ],
+   "desc": "CWE90_LDAP_Injection (Juliet CWE90_LDAP_Injection__File_01)"
+  },
+  {
+   "file": "Case30.java",
+   "lines": [
+    12,
+    33
+   ],
+   "cwe": [
+    "CWE-643"
+   ],
+   "desc": "CWE643_Xpath_Injection (Juliet CWE643_Xpath_Injection__Property_01)"
+  },
+  {
+   "file": "Case31.java",
+   "lines": [
+    16
+   ],
+   "cwe": [
+    "CWE-327",
+    "CWE-328",
+    "CWE-326"
+   ],
+   "desc": "CWE327_Use_Broken_Crypto (Juliet CWE327_Use_Broken_Crypto__3DES_01)"
+  },
+  {
+   "file": "Case32.java",
+   "lines": [
+    9,
+    10
+   ],
+   "cwe": [
+    "CWE-328",
+    "CWE-327",
+    "CWE-916",
+    "CWE-759"
+   ],
+   "desc": "CWE328_Reversible_One_Way_Hash (Juliet CWE328_Reversible_One_Way_Hash__MD5_01)"
+  },
+  {
+   "file": "Case33.java",
+   "lines": [
+    9
+   ],
+   "cwe": [
+    "CWE-338",
+    "CWE-330",
+    "CWE-331"
+   ],
+   "desc": "CWE338_Weak_PRNG (Juliet CWE338_Weak_PRNG__util_01)"
+  },
+  {
+   "file": "Case34.java",
+   "lines": [
+    12,
+    16
+   ],
+   "cwe": [
+    "CWE-259",
+    "CWE-798",
+    "CWE-321"
+   ],
+   "desc": "CWE259_Hard_Coded_Password (Juliet CWE259_Hard_Coded_Password__kerberosKey_01)"
+  },
+  {
+   "file": "Case35.java",
+   "lines": [
+    14,
+    19
+   ],
+   "cwe": [
+    "CWE-321",
+    "CWE-798",
+    "CWE-259"
+   ],
+   "desc": "CWE321_Hard_Coded_Cryptographic_Key (Juliet CWE321_Hard_Coded_Cryptographic_Key__basic_01)"
+  },
+  {
+   "file": "Case36.java",
+   "lines": [
+    23
+   ],
+   "cwe": [
+    "CWE-329",
+    "CWE-330",
+    "CWE-1204"
+   ],
+   "desc": "CWE329_Not_Using_Random_IV_with_CBC_Mode (Juliet CWE329_Not_Using_Random_IV_with_CBC_Mode__basic_01)"
+  },
+  {
+   "file": "Case37.java",
+   "lines": [
+    9,
+    11
+   ],
+   "cwe": [
+    "CWE-129",
+    "CWE-125",
+    "CWE-787",
+    "CWE-193"
+   ],
+   "desc": "CWE129_Improper_Validation_of_Array_Index (Juliet CWE129_Improper_Validation_of_Array_Index__large_fixed_array_read_check_min_01)"
+  },
+  {
+   "file": "Case38.java",
+   "lines": [
+    9,
+    12
+   ],
+   "cwe": [
+    "CWE-190",
+    "CWE-191",
+    "CWE-681"
+   ],
+   "desc": "CWE190_Integer_Overflow (Juliet CWE190_Integer_Overflow__short_max_multiply_01)"
+  },
+  {
+   "file": "Case39.java",
+   "lines": [
+    10
+   ],
+   "cwe": [
+    "CWE-759",
+    "CWE-916",
+    "CWE-328",
+    "CWE-327"
+   ],
+   "desc": "CWE759_Unsalted_One_Way_Hash (Juliet CWE759_Unsalted_One_Way_Hash__basic_01)"
+  }
+ ],
+ "clean_files": []
+}

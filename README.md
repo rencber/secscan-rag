@@ -21,7 +21,7 @@
 - **Ticari ürün ve internet kullanılmaz.** Bütün çağrılar `localhost:11434` üzerinden yerel Ollama'ya gider.
 - **Bağımlılık:** Python 3.9+ ve `numpy`. Vektör veritabanı yerine tek bir `.npy` dosyası kullanılır.
 - **Agentic akış:** call graph (dosyalar arası çağrılar) → recon (regex + çok satırlı analiz araçları) → retrieve (RAG: güvenli/zafiyetli karşılaştırma + sınıf bilgisi) → check (LLM, satır bazlı) → hunt (LLM, mantık/yetki açıkları) → verify (hunt adayları için LLM ikinci tur) → report
-- **Benchmark:** 7 set, 90 dosya, 137 açık, 12 dil; hiç görülmemiş setlerde ilk denemede %32–70 (kör yazılmış suite7: %53), son sürümde 137/137, %97 doğruluk (ayrıntı ve dürüstlük notu: [rag/INSTALL.md](rag/INSTALL.md#sıfır-gün-benchmarkı-internetsiz))
+- **Benchmark:** 8 sıfır gün seti (116 dosya, 152 açık, 13 dil) + NIST Juliet ek testi; hiç görülmemiş, kör yazılmış setlerde ilk denemede %40–53, son sürümde 152/152, %96 doğruluk (ayrıntı ve dürüstlük notu: [rag/INSTALL.md](rag/INSTALL.md#sıfır-gün-benchmarkı-internetsiz))
 
 ## Teslim İçeriği
 

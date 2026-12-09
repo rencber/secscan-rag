@@ -289,7 +289,7 @@ Sıfır gün tespiti neden çalışıyor: Bilgi tabanı CVE imzaları yerine **z
 
 ## Sıfır gün benchmark'ı (internetsiz)
 
-`benchmark/` klasöründe 7 test seti var: 90 kaynak dosya, 137 zorunlu açık, 23 temiz kontrol dosyası, 12 dil (C, C++, C#, Go, Java, JavaScript, TypeScript, Kotlin, PHP, Python, Ruby, Rust).
+`benchmark/` klasöründe 8 sıfır gün test seti var: 116 kaynak dosya, 152 zorunlu açık, 27 temiz kontrol dosyası, 13 dil (C, C++, C#, Go, Java, JavaScript, TypeScript, Kotlin, PHP, Python, Ruby, Rust, Swift). Ayrıca NIST Juliet'ten 39 dosyalık bir bilinen-açık seti var.
 Açıkların hiçbiri gerçek bir CVE değil; hepsi bu proje için yazılmış, modelin eğitiminde görmüş olamayacağı kodlardır. Ayrıntı: `benchmark/README.md`.
 
 ```bash
@@ -309,7 +309,7 @@ Kayıtlı bir raporu Ollama olmadan yeniden puanlamak için: `python benchmark/e
 
 **Sonuçlar** (M2, 8 GB RAM, `qwen2.5:3b`, tamamen internetsiz). Her set önce **hiç görülmeden** bir kez çalıştırıldı ("ilk görüş"), sonra eksikleri kapatmak için kullanıldı. Gerçek başarıyı gösteren sütun "ilk görüş"tür; "son sürüm" sütunu o setlere bakılarak geliştirildiği için iyimserdir.
 
-| Set | Zorunlu açık | İlk görüş (hold-out) | Son sürüm (v11) |
+| Set | Zorunlu açık | İlk görüş (hold-out) | Son sürüm |
 |---|---|---|---|
 | suite1 | 20 | %45 | 20/20 |
 | suite2 | 26 | – (RECON kuralları bu sete bakılarak yazıldı) | 26/26 |
@@ -318,10 +318,24 @@ Kayıtlı bir raporu Ollama olmadan yeniden puanlamak için: `python benchmark/e
 | suite5 (çok zor) | 14 | %50 | 14/14 |
 | suite6 (çok zor) | 14 | %36 | 14/14 |
 | suite7 (kör yazıldı) | 15 | %53 | 15/15 |
-| **Toplam** | **137** | | **137/137 (%100)** |
+| suite8 (kör yazıldı, en zor) | 15 | %40 | 15/15 |
+| **Toplam** | **152** | | **152/152 (%100)** |
 
-Son sürümde bulguların %97'si doğru (precision); 23 temiz kontrol dosyasında toplam 2 yanlış alarm var. 7 set bir arada yaklaşık 35 dakika sürer (M2, 8 GB RAM, şarjda).
-suite7, tarayıcının kodunu ve diğer setleri hiç görmeyen ayrı bir yazar tarafından "kör" yazıldı; ilk görüş sonucu (%53) tarayıcının gerçekten yeni koddaki başarısının en dürüst ölçüsüdür.
+Son sürümde bulguların %96'sı doğru (precision); 27 temiz kontrol dosyasında toplam 3 yanlış alarm var. 8 set bir arada yaklaşık 40 dakika sürer (M2, 8 GB RAM, şarjda).
+suite7 ve suite8, tarayıcının kodunu ve diğer setleri hiç görmeyen ayrı bir yazar tarafından "kör" yazıldı. Bu iki setin ilk görüş sonuçları (%53 ve %40), tarayıcının gerçekten yeni koddaki başarısının en dürüst ölçüsüdür: **hiç görmediği kodda açıkların kabaca yarısını buluyor**; her yeni açık sınıfı için RECON kuralı ve bilgi tabanı eklendikçe bu oran artıyor.
+
+### Ek değerlendirme: bilinen açıklar (NIST Juliet 1.3)
+
+`benchmark/suite_juliet/`: NIST SARD Juliet Test Suite 1.3'ten (kamu malı) seçilen 39 test dosyası (25 C, 14 Java, 26 CWE). Cevabı ele veren tüm yorumlar (`FLAW`, `FIX`) ve `bad()` / `good()` adları silindi; her dosyada açıklı fonksiyonun yanında ona çok benzeyen güvenli varyantlar var ve bunlardaki bulgular yanlış alarm sayılır.
+Bu set **sıfır gün testi değildir**: Juliet herkese açık olduğu için modelin eğitim verisinde olabilir. Setin oluşturulma betiği: `benchmark/build_juliet.py`.
+
+| | Bulunan | Doğruluk (precision) |
+|---|---|---|
+| İlk görüş (v11) | 18/39 (%46) | %29 |
+| v13 kurallarıyla (Juliet'e bakarak 5 genel kural eklendi) | 23/39 (%59) | %32 |
+
+Juliet'te doğruluk düşük, çünkü her dosyada açıklı kodun neredeyse aynısı olan güvenli varyantlar var. Küçük model "veri nereden geliyor" farkını bu kadar ince ayırt etmekte zorlanıyor. Bu, tarayıcının en zayıf yanı ve geliştirmeye en açık alanı.
+Not: v13 kuralları 1–8. setlerde statik olarak kontrol edildi (temiz dosyalarda yeni aday çıkmadı); LLM'li tam ölçüm v12 ile yapıldı.
 
 **Dürüst değerlendirme.** Bilinen açık sınıflarının bilinen kalıplarında (SQLi, komut enjeksiyonu, path traversal, deserialization, XXE, SSRF, zayıf kripto) tarayıcı güvenilirdir. Daha önce hiç görmediği kalıplarda başarı %30–70 arasındadır.
 Kaçırılan açıkların neredeyse tamamı RECON'un hiç aday çıkarmadığı satırlardır: 3B model aday satırı doğru değerlendiriyor ama açık uçlu HUNT turunda yeni açık bulması nadirdir.
