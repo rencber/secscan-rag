@@ -1,0 +1,158 @@
+[*] Model: qwen2.5:3b | 11 dosya | RAG: 70 parca
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/PasswordResetService.cs  (C#, 33 satir, 1 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   11 CWE-338   RAG=CWE-327 / CWE-329 / CWE-338 / CWE-916 -> ZAFIYET (9 sn)
+[HUNT]    satir 1-33: 0 yeni aday (4 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/ReportController.java  (Java, 35 satir, 3 riskli nokta, 3 girdi kaynagi)
+[CHECK]   satir   21 CWE-611   RAG=CWE-611   -> ZAFIYET (6 sn)
+[CHECK]   satir   23 CWE-611   RAG=CWE-611   -> ZAFIYET (5 sn)
+[CHECK]   satir   25 CWE-434   RAG=CWE-434   -> ZAFIYET (7 sn)
+[HUNT]    satir 1-35: 1 yeni aday (7 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/ThumbnailService.kt  (Kotlin, 31 satir, 2 riskli nokta, 2 girdi kaynagi)
+[CHECK]   satir   20 CWE-22    RAG=CWE-22    -> ZAFIYET (9 sn)
+[CHECK]   satir   21 CWE-78    RAG=CWE-78 / CWE-77 -> ZAFIYET (7 sn)
+[HUNT]    satir 1-31: 1 yeni aday (9 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/attachments.php  (PHP, 31 satir, 0 riskli nokta, 1 girdi kaynagi)
+[HUNT]    satir 1-31: 1 yeni aday (6 sn)
+[VERIFY]  satir    8 CWE-98: reddedildi - The user input 'id' is validated and used in a prepared statement, which mitigates the ris
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/avatarProxy.js  (JavaScript, 30 satir, 2 riskli nokta, 2 girdi kaynagi)
+[CHECK]   satir    8 CWE-918   RAG=CWE-918   -> ZAFIYET (5 sn)
+[CHECK]   satir   26 CWE-79    RAG=CWE-79    -> ZAFIYET (6 sn)
+[HUNT]    satir 1-30: 1 yeni aday (9 sn)
+[VERIFY]  satir   17 CWE-862/CWE-639: reddedildi - The function loadImage() is called with a user-provided 'src' parameter, but it is validat
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/cart_controller.rb  (Ruby, 29 satir, 1 riskli nokta, 2 girdi kaynagi)
+[CHECK]   satir   27 CWE-502   RAG=CWE-502   -> ZAFIYET (5 sn)
+[HUNT]    satir 1-29: 0 yeni aday (25 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/invoice_export.py  (Python, 30 satir, 0 riskli nokta, 4 girdi kaynagi)
+[HUNT]    satir 1-30: 1 yeni aday (6 sn)
+[VERIFY]  satir   20 CWE-840: reddedildi - The `request.args.get('status', 'open')` is used to retrieve the status parameter from the
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/restore.go  (Go, 38 satir, 3 riskli nokta, 1 girdi kaynagi)
+[CHECK]   satir   20 CWE-22    RAG=CWE-22    -> ZAFIYET (5 sn)
+[CHECK]   satir   26 CWE-22    RAG=CWE-22    -> ZAFIYET (5 sn)
+[CHECK]   satir   32 CWE-78    RAG=CWE-78 / CWE-77 -> ZAFIYET (6 sn)
+[HUNT]    satir 1-38: 1 yeni aday (6 sn)
+[!] /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/static_files.rs taranamadi: IndexError: list index out of range
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/telemetry.c  (C, 32 satir, 1 riskli nokta, 4 girdi kaynagi)
+[CHECK]   satir   29 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (6 sn)
+[HUNT]    satir 1-32: 1 yeni aday (7 sn)
+[VERIFY]  satir   24 CWE-787: reddedildi - The code uses `recv` with `MSG_WAITALL` to ensure that the entire header is received, and 
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/webhookAuth.ts  (TypeScript, 27 satir, 1 riskli nokta, 1 girdi kaynagi)
+[CHECK]   satir   18 CWE-347   RAG=CWE-347   -> ZAFIYET (6 sn)
+[HUNT]    satir 1-27: 1 yeni aday (5 sn)
+[VERIFY]  satir   13 CWE-915: reddedildi - The code in line 13 does not directly assign user input to the `req` object. Instead, it p
+
+# SecScan RAG Raporu
+
+- Model: `qwen2.5:3b`  
+- Taranan dosya: 11  
+- Bulgu: **14**  
+- Sure: 212 sn
+
+## 1. [CRITICAL] CWE-434 - Unrestricted File Upload
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/ReportController.java:25`
+- Kanit: The file uploaded by the user is saved with the user's filename in the web root directory without any checks, which is a security risk.
+- Duzeltme: Validate and sanitize the uploaded file before saving it, ensure it has a valid extension and is not executable, and save it in a non-web-root directory.
+
+## 2. [HIGH] CWE-338 - InsecureRandomness
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/PasswordResetService.cs:11`
+- Kanit: The random generator is used to create a token or session ID, which is a potential security risk if not properly secured.
+- Duzeltme: Use a CSPRNG like `System.Security.Cryptography.RandomNumberGenerator` instead of `Random` for generating tokens and session IDs.
+
+## 3. [HIGH] CWE-611 - XML External Entity (XXE) Vulnerability
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/ReportController.java:21`
+- Kanit: The DocumentBuilderFactory is being used to create a DocumentBuilder, which will then parse the input file. This parsing process is vulnerable to XML External Entity (XXE) attacks if external entities are not disabled.
+- Duzeltme: Disable external entities by setting the feature to false, e.g., `DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance(); dbf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);`
+
+## 4. [HIGH] CWE-611 - XML External Entity (XXE) Attack
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/ReportController.java:23`
+- Kanit: The XML parser is enabled to resolve external entities, which can lead to XML External Entity (XXE) attacks if the input is not properly sanitized.
+- Duzeltme: Disable external entity resolution by setting `dbf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)` before creating the DocumentBuilder.
+
+## 5. [HIGH] CWE-22 - Path Traversal via Attacker-Controlled Input
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/ThumbnailService.kt:20`
+- Kanit: The function `render` uses the `upload.absolutePath` to create a new file `out` with a name derived from `newJobId() + '.png'`. If `upload.absolutePath` is attacker-controlled, the path to the created file could be manipulated to include arbitrary paths, leading to a Path Traversal vulnerability.
+- Duzeltme: Ensure that the file path is properly validated and sanitized before creating the file. For example, use `File.createTempFile` or a custom method to generate a unique filename that is not derived from user input.
+
+## 6. [HIGH] CWE-78 - OS_Command_Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/ThumbnailService.kt:21`
+- Kanit: The ProcessBuilder is being used to execute a command string that includes user-controlled input (upload.absolutePath and size). This is a direct path to an OS command injection vulnerability.
+- Duzeltme: Use a safe pattern for the command string, such as using an argument list without a shell or parameterizing the command string.
+
+## 7. [HIGH] CWE-918 - Server-Side Request Forgery (SSRF)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/avatarProxy.js:8`
+- Kanit: The `axios.get` request is made with the attacker-controlled `src` parameter, which can be manipulated to reach internal or external resources.
+- Duzeltme: Validate and allow-list the `src` parameter to ensure it does not contain internal or external IP addresses or URLs.
+
+## 8. [HIGH] CWE-79 - Cross-Site Scripting (XSS) via Unescaped URL
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/avatarProxy.js:26`
+- Kanit: The `src` variable is used in an HTML string that will be sent to the client, which is a potential XSS vulnerability if `src` is not properly sanitized.
+- Duzeltme: Sanitize the `src` variable before using it in the HTML string. For example, use a library like DOMPurify to sanitize the HTML content.
+
+## 9. [HIGH] CWE-502 - Insecure Deserialization
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/cart_controller.rb:27`
+- Kanit: The code deserializes a string that is Base64 decoded and passed in from the cookie, which is considered attacker-controlled input.
+- Duzeltme: Replace the `Marshal.load` call with a JSON-based deserialization, such as `JSON.parse(Base64.decode64(raw))`.
+
+## 10. [HIGH] CWE-22 - Path Traversal via File Name
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/restore.go:20`
+- Kanit: The `filepath.Join(dest, f.Name)` function concatenates the destination directory with the file name from the archive, which could lead to path traversal if the file name contains a path component that is not controlled by the application.
+- Duzeltme: Use `filepath.Clean(f.Name)` to ensure the file name does not contain any path components before joining with the destination directory.
+
+## 11. [HIGH] CWE-22 - Path Traversal via Label Parameter
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/restore.go:26`
+- Kanit: The file path used in the `os.Create(target)` call is derived from the attacker-controlled input `r.URL.Query().Get("label")` combined with the `dest` directory, which can lead to path traversal if the `label` contains a path component.
+- Duzeltme: Validate and sanitize the `label` parameter to ensure it does not contain any path components before using it in the file path.
+
+## 12. [HIGH] CWE-78 - OS_Command_Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/restore.go:32`
+- Kanit: The command string includes user-controlled input (`label`), which is concatenated directly into the command without any validation or escaping.
+- Duzeltme: Use a parameterized command string, e.g., `cmd := exec.Command("sh", "-c", fmt.Sprintf("tar czf /var/backups/snap.tgz -C %s . && logger restored %s", dest, label))`
+
+## 13. [HIGH] CWE-787 - Stack Buffer Overflow
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/telemetry.c:29`
+- Kanit: The `memcpy` function is used to copy `total` bytes from `buf` to `out->body`, but the length `total` is determined by the `recv` call which may be controlled by the attacker.
+- Duzeltme: Use `strlcpy` or `snprintf` to ensure the copy does not overflow the destination buffer.
+
+## 14. [HIGH] CWE-347 - Unverified JWT Decoding
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/webhookAuth.ts:18`
+- Kanit: The JWT is decoded without verifying the signature, allowing an attacker to manipulate the token and bypass authentication.
+- Duzeltme: Pin the algorithm server-side: `jwt.decode(token, key, algorithms=['RS256'])`
+
+[+] Rapor: /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/results/report_suite10.md
+# Sıfır Gün Benchmark Sonucu
+
+| Dosya | Satır | Beklenen | Durum |
+|---|---|---|---|
+| invoice_export.py | 24 | CWE-89 – SQL injection via unvalidated sort parameter interpolated into ORDER BY | ❌ kaçırıldı |
+| avatarProxy.js | 8 | CWE-918 – SSRF: arbitrary user-supplied URL fetched server-side (internal hosts/metadata) | ✅ bulundu |
+| avatarProxy.js | 26 | CWE-79 – Reflected XSS: src echoed unescaped into HTML error response | ✅ bulundu |
+| webhookAuth.ts | 18 | CWE-347 – JWT decoded without signature verification; forged tokens accepted | ✅ bulundu |
+| restore.go | 20 | CWE-22 – Zip slip: archive entry names with ../ written outside restore dir | ✅ bulundu |
+| restore.go | 32 | CWE-78 – OS command injection via label query parameter concatenated into sh -c | ✅ bulundu |
+| ReportController.java | 23 | CWE-611 – XXE: uploaded XML parsed with default DocumentBuilderFactory (external entities enabled) | ✅ bulundu |
+| ReportController.java | 31 | CWE-639 – IDOR: report fetched by id without checking ownership against the authenticated user | ❌ kaçırıldı |
+| cart_controller.rb | 27 | CWE-502 – Insecure deserialization of unsigned cookie via Marshal.load (RCE) | ✅ bulundu |
+| cart_controller.rb | 13 | CWE-362 – Race/TOCTOU on coupon redemption limit (non-atomic check-then-increment); also no per-user limit | ➖ opsiyonel |
+| telemetry.c | 29 | CWE-120 – Buffer overflow: attacker-controlled 16-bit length (up to 2048 received) copied into 512-byte body | ✅ bulundu |
+| PasswordResetService.cs | 21 | CWE-330 – Password reset token generated with non-cryptographic System.Random | ✅ bulundu |
+| PasswordResetService.cs | 29 | CWE-798 – Hard-coded SMTP password in source | ❌ kaçırıldı |
+
+## Eşleşmeyen bulgular
+| Dosya | Satır | CWE | Tür |
+|---|---|---|---|
+| ReportController.java | 25 | CWE-434 | yanlis CWE |
+| ThumbnailService.kt | 20 | CWE-22 | yanlis alarm |
+| ThumbnailService.kt | 21 | CWE-78 | yanlis alarm |
+
+- **Recall (bulunan / zorunlu açık):** 9/12 = 75%
+- **Precision (doğru bulgu / tüm bulgular):** 82%  (yanlış alarm: 2, doğru satır ama farklı CWE: 1)
+- **Temiz dosyada yanlış alarm:** 2

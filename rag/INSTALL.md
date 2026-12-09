@@ -320,10 +320,11 @@ Kayıtlı bir raporu Ollama olmadan yeniden puanlamak için: `python benchmark/e
 | suite7 (kör yazıldı) | 15 | %53 | 15/15 |
 | suite8 (kör yazıldı, en zor) | 15 | %40 | 15/15 |
 | suite9 (kör yazıldı, günlük kod incelemesi karışımı) | 15 | **%60** | 15/15 |
-| **Toplam** | **167** | | **167/167 (%100)** |
+| **Toplam (suite1–9)** | **167** | | **167/167 (%100)** |
+| suite10 (kör yazıldı, v15'in ilk görüşü) | 12 | **%75** | – (ayarlanmadı) |
 
 Son sürümde (v15) bulguların %95'i doğru (precision); 31 temiz kontrol dosyasında toplam 4 yanlış alarm var. 9 set bir arada yaklaşık 45 dakika sürer (M2, 8 GB RAM, şarjda).
-suite7, suite8 ve suite9, tarayıcının kodunu ve diğer setleri hiç görmeyen ayrı bir yazar tarafından "kör" yazıldı. Bu setlerin ilk görüş sonuçları (%53, %40, %60), tarayıcının gerçekten yeni koddaki başarısının en dürüst ölçüsüdür: **hiç görmediği kodda açıkların yarısını ile üçte ikisini arasında buluyor**. Son kör set (suite9) öncekilerden yüksek çıktı; yani her yeni açık sınıfı için eklenen RECON kuralları ve bilgi tabanı yeni koda da genelleniyor.
+suite7, suite8 ve suite9, tarayıcının kodunu ve diğer setleri hiç görmeyen ayrı bir yazar tarafından "kör" yazıldı. suite10 da aynı şekilde yazıldı. Bu setlerin ilk görüş sonuçları sırasıyla %53, %40, %60 ve %75, tarayıcının gerçekten yeni koddaki başarısının en dürüst ölçüsüdür: **hiç görmediği kodda açıkların yarısı ile dörtte üçü arasını buluyor**. Son kör setler (suite9 %60, suite10 %75) öncekilerden yüksek çıktı; yani her yeni açık sınıfı için eklenen RECON kuralları ve bilgi tabanı yeni koda da genelleniyor.
 
 ### Ek değerlendirme: bilinen açıklar (NIST Juliet 1.3)
 

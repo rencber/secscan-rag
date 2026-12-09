@@ -36,6 +36,7 @@ Sonuçlar `results/score_<set>.md` ve `results/report_<set>.json|md` dosyaların
 | suite7 | **kör yazıldı** (yazar tarayıcıyı ve diğer setleri görmedi): LDAP, XPath, prototype pollution, korumasız admin rotası, 32-bit boyut taşması, mass assignment, sabit-zamanlı olmayan karşılaştırma, Marshal.load, XXE | 13 | 15 |
 | suite8 | **kör yazıldı**, en zor: veri 2–3 yardımcı fonksiyondan geçiyor; yaml.load, os.popen, promisify(exec), Go text/template, ScriptEngine.eval, Runtime.exec sh -c, off-by-one, size_t→int kesme, IDOR, eksi miktar, Ruby open pipe, JWT none, ECB, SSRF önek kontrolü | 13 | 15 |
 | suite9 | **kör yazıldı**, günlük kod incelemesi karışımı: ORDER BY SQLi, send_file traversal, webhook SSRF, CORS + credentials, dangerouslySetInnerHTML, IDOR, eksi tutar, 32-bit taşma, syslog format, XXE, sh -c, unserialize, doğrulamasız JWT, gömülü DB parolası, java.util.Random | 13 | 15 |
+| suite10 | **kör yazıldı** (v15 için hold-out): ORDER BY f-string SQLi, axios SSRF, hata sayfasında XSS, jwt.decode, zip slip, sh -c, XXE, IDOR, Marshal.load cookie, memcpy taşması, System.Random token, gömülü SMTP parolası | 11 | 12 |
 | suite_juliet | NIST Juliet 1.3'ten 39 dosya (bilinen açıklar, sıfır gün değil); `build_juliet.py` ile üretildi | 39 | 39 |
 
 ## Dürüstlük notu
