@@ -200,6 +200,9 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
     if cwe == "CWE-190":
         # calloc(n, size) checks n*size itself; "sizeof *p" is a dereference, not a multiplication
         stripped = re.sub(r"sizeof\s*\(?\s*\*?\s*[\w.>-]+\s*\)?", "S", code)
+        m = re.search(r"\b(malloc|calloc|realloc|alloca|ALLOCA)\s*\((.*)\)", stripped)
+        if m and re.fullmatch(r"[\s\d()+*S,-]*", m.group(2)):
+            return True   # size made only of literals and sizeof: computed at compile time
         prod = re.match(r"\s*(?:u?int(?:8|16|32)?_t|unsigned(?:\s+int)?|int|long)\s+(\w+)\s*=\s*[^;]*\*", stripped)
         if prod:
             # a product stored in a fixed-width int is only dangerous if it later sizes an allocation / copy
@@ -253,6 +256,8 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
         if re.search(r"[\"']--[\"']", code) or not re.search(r"\[[^\]]*\b[a-zA-Z_][\w.\[\]'\"]*\s*[,\]]", re.sub(r"[\"'][^\"']*[\"']", "''", code)):
             return True
     if cwe == "CWE-22":
+        if re.search(r"\b(fopen|open|FileInputStream|File|ifstream)\s*\(\s*[A-Z_][A-Z0-9_]*\s*[,)]", code):
+            return True   # path is a compile-time constant
         # every path argument is a string literal: open("/etc/app/key.pem")
         m = re.search(r"\b(open|fopen|File|readFile|readFileSync|os\.Open)\s*\(\s*([\"'][^\"']*[\"'])\s*[,)]", code)
         if m and not re.search(r"[\"']\s*(\+|\.|%)", code[m.end(2) - 1:m.end(2) + 3]):

@@ -1,0 +1,582 @@
+[
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case26.java",
+  "line": 19,
+  "cwe": "CWE-89",
+  "title": "SQL Injection via User-Controlled Data",
+  "severity": "high",
+  "evidence": "The SQL query is constructed by concatenating the user-controlled `data` variable with the SQL string, which is a common SQL injection vulnerability.",
+  "fix": "Use parameterized queries to prevent SQL injection, e.g., `sqlStatement.executeQuery(\"select * from users where name='\" + data + \"'\"` should be changed to `sqlStatement.executeQuery(\"select * from users where name='\" + data + \"'\"` with parameterized queries.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case26.java",
+  "line": 79,
+  "cwe": "CWE-89",
+  "title": "SQL Injection via User-Controlled Data",
+  "severity": "high",
+  "evidence": "The SQL query is constructed by concatenating the user-controlled `data` variable with the SQL string, which is a common SQL injection vulnerability.",
+  "fix": "Use parameterized queries instead of concatenating user-controlled data into the SQL string. For example: `sqlStatement.executeQuery(\"select * from users where name='\" + data + \"'\"` should be changed to `sqlStatement.executeQuery(\"select * from users where name='\" + data + \"'\"` with parameterized queries.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case27.java",
+  "line": 65,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via Data",
+  "severity": "high",
+  "evidence": "The path is constructed by concatenating the attacker-controlled 'data' with the root directory, which is set to either 'C:\\uploads\\' or '/home/user/uploads/'. If the attacker-controlled 'data' contains a path traversal attack vector, it could lead to unauthorized file access or disclosure.",
+  "fix": "Validate and sanitize the 'data' input to prevent path traversal attacks. Use a safe pattern for path construction, such as using `Path` objects or canonicalizing paths.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case27.java",
+  "line": 73,
+  "cwe": "CWE-22",
+  "title": "Path Traversal",
+  "severity": "high",
+  "evidence": "The file path is constructed using the attacker-controlled input 'data' and the attacker-controlled root directory. If the attacker-controlled input is manipulated to include a path traversal attack, the file system can be exploited.",
+  "fix": "Use safe pattern like File.separator or secure_filename to ensure the path does not contain '..' or absolute paths.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case27.java",
+  "line": 140,
+  "cwe": "CWE-22",
+  "title": "Path Traversal",
+  "severity": "high",
+  "evidence": "The file path is constructed by concatenating the attacker-controlled 'data' with the 'root' variable, which is set based on the operating system. If 'data' contains a path traversal attack vector, it can be used to access files outside the intended directory.",
+  "fix": "Use File.separator instead of '+' to concatenate paths and ensure the resulting path does not contain '..' or other path traversal sequences. Additionally, validate and sanitize the 'data' input to prevent path traversal attacks.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case28.java",
+  "line": 70,
+  "cwe": "CWE-22",
+  "title": "Path Traversal",
+  "severity": "high",
+  "evidence": "The `File` object is created with the attacker-controlled `data` parameter, which could be a path to a file or directory.",
+  "fix": "Use `File` with a safe pattern, e.g., `File file = new File(secureFilename(data));` where `secureFilename` ensures the path is safe and does not contain '..' or absolute paths.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case28.java",
+  "line": 78,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via File Parameter",
+  "severity": "high",
+  "evidence": "The file path is constructed using `new File(data)` where `data` is a parameter from the input, which can be attacker-controlled. This allows for path traversal attacks.",
+  "fix": "Use `File`'s `getCanonicalPath()` method to resolve the file path and ensure it does not contain any traversal sequences.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case28.java",
+  "line": 136,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via File Creation",
+  "severity": "high",
+  "evidence": "The code is attempting to create a File object from a string input `data`, which could be attacker-controlled. If the attacker-controlled input is not properly sanitized, it could lead to path traversal vulnerabilities.",
+  "fix": "Sanitize the input `data` to ensure it does not contain any path traversal characters and verify that the resulting path does not exceed the allowed directory structure.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case28.java",
+  "line": 144,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via File Input",
+  "severity": "high",
+  "evidence": "The file path is constructed using the attacker-controlled input 'data', which can be manipulated to include arbitrary paths leading to potential path traversal vulnerabilities.",
+  "fix": "Use File object's isAbsolute() method to check if the path is absolute and ensure it does not start with a '..', then use File's getCanonicalPath() method to canonicalize the path and verify it does not contain '..' or '../' sequences.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case29.java",
+  "line": 26,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via File Path Construction",
+  "severity": "high",
+  "evidence": "The file path is constructed using `new File(\"C:\\data.txt\")` which is directly controlled by the attacker through the input source. The file path can be manipulated to include arbitrary paths, leading to a path traversal vulnerability.",
+  "fix": "Use `File`'s `getCanonicalPath()` method to resolve the file path and ensure it does not contain any traversal sequences. Additionally, validate and sanitize the file path before using it.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case29.java",
+  "line": 79,
+  "cwe": "CWE-90",
+  "title": "LDAP Injection",
+  "severity": "high",
+  "evidence": "The LDAP filter is constructed from the attacker-controlled input `data`, which can be manipulated by an attacker to inject malicious LDAP queries.",
+  "fix": "Use parameterized queries to construct the LDAP filter, e.g., `String search = ",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case30.java",
+  "line": 36,
+  "cwe": "CWE-643",
+  "title": "XPath Injection",
+  "severity": "high",
+  "evidence": "The XPath expression is built from the attacker-controlled input (username and password), which is concatenated directly into the query string.",
+  "fix": "Use parameterized XPath queries to prevent direct string concatenation with attacker-controlled inputs.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case30.java",
+  "line": 71,
+  "cwe": "CWE-643",
+  "title": "XPath Injection",
+  "severity": "high",
+  "evidence": "The XPath expression is built from the attacker-controlled input (username and password), which is concatenated directly into the query string.",
+  "fix": "Use parameterized XPath queries to prevent direct string concatenation with attacker-controlled inputs.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case30.java",
+  "line": 101,
+  "cwe": "CWE-643",
+  "title": "XPath Injection",
+  "severity": "high",
+  "evidence": "The XPath expression is built from the attacker-controlled input (username and password), which is concatenated directly into the query string.",
+  "fix": "Use parameterized XPath queries to prevent direct string concatenation with attacker-controlled inputs.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case31.java",
+  "line": 17,
+  "cwe": "CWE-327",
+  "title": "DESede ECB Mode",
+  "severity": "high",
+  "evidence": "The code uses DESede cipher in ECB mode, which is vulnerable to plaintext recovery attacks due to the lack of an initialization vector (IV). ECB mode is known to leak patterns and is not secure for encryption.",
+  "fix": "Replace the DESede cipher with a cipher that uses an IV, such as AES-GCM or DESede in CBC mode.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case31.java",
+  "line": 34,
+  "cwe": "CWE-327",
+  "title": "BrokenOrWeakCryptography",
+  "severity": "high",
+  "evidence": "The code uses AES in ECB mode, which is vulnerable to pattern leaking attacks.",
+  "fix": "Use AES in GCM mode instead of ECB.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case32.java",
+  "line": 9,
+  "cwe": "CWE-327",
+  "title": "WeakHashing",
+  "severity": "high",
+  "evidence": "The code uses MD5 for hashing, which is considered weak and vulnerable to precomputed hash attacks.",
+  "fix": "Replace MD5 with a stronger hashing algorithm such as bcrypt, scrypt, or Argon2.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case33.java",
+  "line": 9,
+  "cwe": "CWE-338",
+  "title": "Insecure Randomness",
+  "severity": "high",
+  "evidence": "The code creates a new instance of the `Random` class, which is used to generate a random integer and printed. This random number is not cryptographically secure and can be predictable or biased.",
+  "fix": "Replace the `Random` class with a secure random number generator such as `SecureRandom` or `java.security.SecureRandom`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case35.java",
+  "line": 20,
+  "cwe": "CWE-327",
+  "title": "BrokenOrWeakCryptographyECBMode",
+  "severity": "high",
+  "evidence": "The code uses AES in ECB mode, which is vulnerable to pattern leaking attacks due to the lack of an initialization vector (IV). ECB mode does not use an IV, leading to predictable ciphertexts for identical plaintext blocks.",
+  "fix": "Replace the Cipher.getInstance(\"AES\") with Cipher.getInstance(\"AES/ECB/PKCS5Padding\") to ensure that the AES cipher is used in a secure mode with an IV.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case35.java",
+  "line": 49,
+  "cwe": "CWE-327",
+  "title": "BrokenOrWeakCryptography",
+  "severity": "high",
+  "evidence": "The code uses AES in ECB mode, which is vulnerable to pattern leaking attacks due to the deterministic nature of ECB mode.",
+  "fix": "Use AES in GCM mode instead of ECB. Ensure the key is securely generated and used.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c01.c",
+  "line": 41,
+  "cwe": "CWE-78",
+  "title": "OS Command Injection",
+  "severity": "high",
+  "evidence": "The `SYSTEM(data)` function is called with the attacker-controlled `data` as input, which is a potential command injection vulnerability.",
+  "fix": "Validate and sanitize the `data` input before passing it to the `SYSTEM` function, or use a safe method for command execution.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c01.c",
+  "line": 53,
+  "cwe": "CWE-78",
+  "title": "OS Command Injection via SYSTEM Macro",
+  "severity": "critical",
+  "evidence": "The `SYSTEM(data)` macro is executed with user-controlled `data` which is concatenated to a fixed command `FULL_COMMAND` and then passed to the shell, leading to command execution with user-controlled input.",
+  "fix": "Ensure that `data` is not concatenated with user-controlled input before passing it to `SYSTEM(data)`. Use parameterized commands or secure alternatives for command execution.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c02.c",
+  "line": 38,
+  "cwe": "CWE-78",
+  "title": "OS_Command_Injection",
+  "severity": "high",
+  "evidence": "The `SYSTEM(data)` function is called with the potentially attacker-controlled `data` variable, which could lead to command injection if `data` contains a shell command.",
+  "fix": "Validate and sanitize the `data` variable before passing it to the `SYSTEM` function, or use a safe method for command execution such as `system` with a parameterized query.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c02.c",
+  "line": 50,
+  "cwe": "CWE-78",
+  "title": "OS Command Injection via SYSTEM Macro",
+  "severity": "high",
+  "evidence": "The `SYSTEM(data)` macro is executed with user-controlled `data` which is concatenated to a fixed command `FULL_COMMAND` and passed to the shell, leading to command execution with user-controlled input.",
+  "fix": "Ensure that `data` is not concatenated with user-controlled input before passing it to `SYSTEM(data)`. Use parameterized commands or secure alternatives for command execution.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c04.c",
+  "line": 32,
+  "cwe": "CWE-134",
+  "title": "Uncontrolled Format String",
+  "severity": "high",
+  "evidence": "The suspect line uses `fprintf(stdout, data);` where `data` is derived from user-controlled input through `fgets` calls, which is a format string vulnerability.",
+  "fix": "Use `snprintf` instead of `fprintf` to ensure the buffer size is checked and controlled.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c04.c",
+  "line": 40,
+  "cwe": "CWE-134",
+  "title": "Uncontrolled Format String",
+  "severity": "high",
+  "evidence": "The `fprintf` call in line 40 uses an attacker-controlled `data` variable as the format string, which is not a string literal.",
+  "fix": "Replace `fprintf(stdout, data);` with `fprintf(stdout, \"%s\", data);`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c09.c",
+  "line": 12,
+  "cwe": "CWE-787",
+  "title": "Unbounded Copy",
+  "severity": "high",
+  "evidence": "The `strcat(dest, data);` function is used to concatenate the `data` string to the `dest` string without any length checks, which can lead to a buffer overflow if `data` is larger than the `dest` buffer size.",
+  "fix": "Use `snprintf` or `strlcpy` to ensure the destination buffer is not overflowed.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c09.c",
+  "line": 25,
+  "cwe": "CWE-787",
+  "title": "Buffer Overflow (Stack)",
+  "severity": "high",
+  "evidence": "The `strcat(dest, data);` function is used to concatenate the `data` string to the `dest` buffer without any length checks, which can lead to a buffer overflow if `data` is larger than the `dest` buffer size.",
+  "fix": "Use `snprintf` or `strlcpy` to ensure the destination buffer is not overflowed.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c11.c",
+  "line": 14,
+  "cwe": "CWE-787",
+  "title": "Buffer Overflow (Stack)",
+  "severity": "high",
+  "evidence": "The `memmove(data, source, (strlen(source) + 1) * sizeof(char));` line is copying the `SRC_STRING` into the `data` buffer without a length check, which is a potential buffer overflow vulnerability.",
+  "fix": "Add a length check before copying, e.g., `memmove(data, source, strlen(source) * sizeof(char));`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c11.c",
+  "line": 27,
+  "cwe": "CWE-787",
+  "title": "Buffer Overflow (Stack)",
+  "severity": "high",
+  "evidence": "The `memmove(data, source, (strlen(source) + 1) * sizeof(char));` line is copying data from `source` to `data` without a length check, which is a potential buffer overflow vulnerability.",
+  "fix": "Add a length check before the memmove call, e.g., `memmove(data, source, strlen(source) * sizeof(char));`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c13.c",
+  "line": 17,
+  "cwe": "CWE-787",
+  "title": "Buffer Overflow (Stack)",
+  "severity": "high",
+  "evidence": "The `memmove(dest, data, strlen(dest)*sizeof(char));` line is copying data from `data` to `dest` without a length check, which is a potential buffer overflow vulnerability.",
+  "fix": "Add a length check before the memmove call, e.g., `memmove(dest, data, min(strlen(dest), strlen(data)) * sizeof(char));`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c13.c",
+  "line": 36,
+  "cwe": "CWE-787",
+  "title": "Buffer Overflow (Stack)",
+  "severity": "high",
+  "evidence": "The `memmove(dest, data, strlen(dest)*sizeof(char));` line is copying data from `data` to `dest` without a length check, which is a potential buffer overflow vulnerability.",
+  "fix": "Add a length check before the memmove call, e.g., `memmove(dest, data, min(strlen(dest), strlen(data)) * sizeof(char));`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c15.c",
+  "line": 18,
+  "cwe": "CWE-787",
+  "title": "strcpy Buffer Overflow",
+  "severity": "high",
+  "evidence": "The strcpy function is used to copy the contents of the 'data' buffer into the 'dest' buffer without any bounds checking. The 'data' buffer is allocated with a size of 100 bytes, but the 'dest' buffer is allocated with a size of 200 bytes. However, the 'data' buffer is only 92 bytes in size (since it is initialized with 100 bytes minus the null terminator). This means that the strcpy function will attempt to copy 92 bytes into the 'dest' buffer, which is 100 bytes larger than the 'data' buffer. This can lead to a buffer overflow if the 'data' buffer is filled with attacker-controlled input.",
+  "fix": "Use snprintf or strlcpy to ensure the destination buffer is not overflowed.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c15.c",
+  "line": 37,
+  "cwe": "CWE-787",
+  "title": "strcpy Buffer Overflow",
+  "severity": "high",
+  "evidence": "The strcpy function is used to copy the contents of the 'data' buffer into the 'dest' buffer without any bounds checking, which could lead to a buffer overflow if 'data' is larger than the 'dest' buffer.",
+  "fix": "Use snprintf or strlcpy to ensure the destination buffer is not overflowed.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c16.c",
+  "line": 18,
+  "cwe": "CWE-787",
+  "title": "Stack Buffer Overflow",
+  "severity": "high",
+  "evidence": "The memcpy function is used to copy data from the 'data' buffer to the 'dest' buffer. The size of the destination buffer is 100 bytes, but the size of the source data is not checked or bounded by the destination size.",
+  "fix": "Add a check to ensure the size of 'data' is less than or equal to 100 before calling memcpy(dest, data, 100*sizeof(char));",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c16.c",
+  "line": 38,
+  "cwe": "CWE-787",
+  "title": "Out-of-Bounds Write via memcpy",
+  "severity": "high",
+  "evidence": "The memcpy function is used to copy the contents of the 'data' buffer to the 'dest' buffer. The size of the destination buffer is 100 bytes, but the size of the source buffer is not checked or bounded by the destination size. This allows for an out-of-bounds write if the attacker-controlled 'data' buffer is larger than 100 bytes.",
+  "fix": "Add a check to ensure the length of the 'data' buffer is less than or equal to 100 before calling memcpy. For example, use memcpy(dest, data, strlen(data));",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c17.c",
+  "line": 9,
+  "cwe": "CWE-416",
+  "title": "Use After Free",
+  "severity": "high",
+  "evidence": "The code attempts to free the same memory location twice, which is a use-after-free vulnerability.",
+  "fix": "Ensure that data is only freed once, or use a smart pointer to manage memory.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c18.c",
+  "line": 9,
+  "cwe": "CWE-416",
+  "title": "Use After Free",
+  "severity": "high",
+  "evidence": "The code attempts to free the `data` pointer twice, which is a use-after-free vulnerability.",
+  "fix": "Remove the second call to free(data) in step1() function.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c19.c",
+  "line": 16,
+  "cwe": "CWE-416",
+  "title": "Use After Free",
+  "severity": "high",
+  "evidence": "The function `step1` allocates memory for an integer array, initializes it, and then frees the allocated memory. The suspect line `free(data);` is called after the array is freed, which is a potential use after free vulnerability.",
+  "fix": "Ensure that the pointer is set to NULL after freeing the memory to avoid use after free vulnerabilities. For example, `data = NULL;` should be added after `free(data);`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c20.c",
+  "line": 32,
+  "cwe": "CWE-367",
+  "title": "TOCTOU Race Condition",
+  "severity": "high",
+  "evidence": "The code checks if the file exists before attempting to open it, which can lead to a race condition if another process can create or rename the file between the check and the open.",
+  "fix": "Use `O_NOFOLLOW` when opening the file to prevent symbolic links. Ensure the file exists before opening it by using `stat` first and then opening the file.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c22.c",
+  "line": 10,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Allocation Size",
+  "severity": "high",
+  "evidence": "The arithmetic operation `data * sizeof(int)` in the `malloc` call can result in an integer overflow, leading to a tiny allocation size.",
+  "fix": "Use `calloc` instead of `malloc` to ensure a valid allocation size. For example, `intPointer = (int*)calloc(data, sizeof(int));`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c22.c",
+  "line": 28,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Allocation Size",
+  "severity": "high",
+  "evidence": "The arithmetic in the allocation size (data * sizeof(int)) can wrap around, leading to a tiny allocation which is vulnerable to buffer overflow.",
+  "fix": "Use unsigned type for the multiplication: `intPointer = (int*)malloc((unsigned)data * sizeof(int));`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c23.c",
+  "line": 10,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Allocation Size",
+  "severity": "high",
+  "evidence": "The arithmetic operation `data * sizeof(int)` in the `malloc` call can result in an integer overflow, leading to a tiny allocation size which is vulnerable to buffer overflow.",
+  "fix": "Use `calloc` instead of `malloc` to ensure a valid allocation size. For example, `intPointer = (int*)calloc(data, sizeof(int));`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c23.c",
+  "line": 28,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Allocation Size",
+  "severity": "high",
+  "evidence": "The arithmetic used in the allocation size (data * sizeof(int)) can wrap around, leading to a tiny allocation which is vulnerable to buffer overflow.",
+  "fix": "Use unsigned type for the size calculation: `intPointer = (int*)malloc((unsigned)data * sizeof(int));`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c",
+  "line": 10,
+  "cwe": "CWE-78",
+  "title": "Random Number Generator Misuse",
+  "severity": "high",
+  "evidence": "The function `rand()` is used to generate a random number, which is then used to allocate memory dynamically. If the attacker-controlled input is used as the size for the memory allocation, it can lead to a buffer overflow.",
+  "fix": "Use a secure random number generator like `rand_r` or `random` from `<stdlib.h>` instead of `rand()` for memory allocation.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c",
+  "line": 15,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Allocation Size",
+  "severity": "high",
+  "evidence": "The arithmetic operation `data * sizeof(char)` can result in an integer overflow if `data` is a large value, leading to a tiny allocation size for `myString`.",
+  "fix": "Use `calloc` instead of `malloc` to ensure proper allocation size handling. For example, `myString = (char *)calloc(1, data * sizeof(char));`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c",
+  "line": 17,
+  "cwe": "CWE-787",
+  "title": "strcpy with unbounded copy",
+  "severity": "high",
+  "evidence": "The strcpy function is used to copy the `HELLO_STRING` into the dynamically allocated `myString` buffer without any length check, which can lead to a buffer overflow if `data` is greater than the length of `HELLO_STRING`.",
+  "fix": "Use snprintf or strlcpy to ensure the copy is bounded by the destination buffer size.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c",
+  "line": 36,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Allocation Size",
+  "severity": "high",
+  "evidence": "The arithmetic in the allocation size (data * sizeof(char)) can wrap around, leading to a tiny allocation which is vulnerable to buffer overflow.",
+  "fix": "Use unsigned size_t for data and ensure data is within a safe range before allocation.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c",
+  "line": 38,
+  "cwe": "CWE-787",
+  "title": "Unbounded Copy",
+  "severity": "high",
+  "evidence": "The strcpy function is used to copy the HELLO_STRING into the dynamically allocated myString buffer without any length check, which could lead to a buffer overflow if HELLO_STRING is longer than the allocated buffer size.",
+  "fix": "Add a length check before calling strcpy, ensuring that the length of HELLO_STRING does not exceed the allocated buffer size.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c",
+  "line": 52,
+  "cwe": "CWE-338",
+  "title": "Insecure Randomness",
+  "severity": "high",
+  "evidence": "The code uses `rand()` to generate a value for `data`, which is then used to allocate memory for `myString`. If the attacker-controlled input is used to generate `data`, it could lead to a buffer overflow if the attacker-controlled input is larger than the allocated memory.",
+  "fix": "Replace `rand()` with a secure random function such as `crypto/rand` or `secrets.randbits`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c",
+  "line": 57,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Allocation Size",
+  "severity": "high",
+  "evidence": "The arithmetic in the allocation size (data * sizeof(char)) can wrap around, leading to a tiny allocation which is vulnerable to buffer overflow.",
+  "fix": "Use unsigned `size_t` for the data variable and ensure data is within a safe range before allocating memory.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c",
+  "line": 59,
+  "cwe": "CWE-787",
+  "title": "Unbounded Copy",
+  "severity": "high",
+  "evidence": "The strcpy function is used to copy the contents of the HELLO_STRING into the dynamically allocated myString buffer without any bounds check, which could lead to a buffer overflow if data is too large.",
+  "fix": "Add a bounds check to ensure that the length of HELLO_STRING is less than the allocated size of myString before calling strcpy.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c25.c",
+  "line": 15,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Allocation Size",
+  "severity": "high",
+  "evidence": "The arithmetic operation `data * sizeof(char)` can result in an integer overflow if `data` is a large value, leading to a tiny allocation size for `myString`.",
+  "fix": "Use `calloc` instead of `malloc` to ensure proper allocation size handling. For example, `myString = (char *)calloc(data, sizeof(char));`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c25.c",
+  "line": 17,
+  "cwe": "CWE-787",
+  "title": "Stack Buffer Overflow",
+  "severity": "high",
+  "evidence": "The strcpy function is used to copy the contents of the HELLO_STRING literal into the dynamically allocated myString buffer without any bounds check on the data size.",
+  "fix": "Use snprintf or strlcpy to ensure the copy is bounded by the destination buffer size.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c25.c",
+  "line": 36,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Allocation Size",
+  "severity": "high",
+  "evidence": "The arithmetic operation `data * sizeof(char)` can wrap around, leading to a tiny allocation size for `myString` which could result in a buffer overflow.",
+  "fix": "Use `calloc` instead of `malloc` to ensure a valid allocation size, or add a check to prevent wrapping: `data = data > SIZE_MAX / sizeof(char) ? SIZE_MAX / sizeof(char) : data;`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c25.c",
+  "line": 38,
+  "cwe": "CWE-787",
+  "title": "strcpy with unbounded copy",
+  "severity": "high",
+  "evidence": "The strcpy function is used to copy the contents of the HELLO_STRING into the dynamically allocated memory pointed to by myString. The length of HELLO_STRING is not checked before the strcpy call, which means the copy could overflow the allocated buffer if data is greater than the length of HELLO_STRING.",
+  "fix": "Use snprintf or strlcpy to ensure the copy is bounded by the destination size.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c25.c",
+  "line": 57,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Allocation Size",
+  "severity": "high",
+  "evidence": "The arithmetic operation `data * sizeof(char)` could result in an integer overflow if `data` is a large value, leading to a tiny allocation for `myString`.",
+  "fix": "Use unsigned `size_t` for `data` and ensure it is within a safe range before multiplying, e.g., `if (data <= UINT_MAX / sizeof(char)) { ... }`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c25.c",
+  "line": 59,
+  "cwe": "CWE-787",
+  "title": "Stack Buffer Overflow",
+  "severity": "high",
+  "evidence": "The strcpy function is used to copy the contents of the HELLO_STRING into the dynamically allocated myString buffer without any bounds check on the data size.",
+  "fix": "Use snprintf or strlcpy to ensure the copy is bounded by the destination buffer size.",
+  "stage": "check"
+ }
+]

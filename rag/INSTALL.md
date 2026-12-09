@@ -333,9 +333,10 @@ Bu set **sıfır gün testi değildir**: Juliet herkese açık olduğu için mod
 |---|---|---|
 | İlk görüş (v11) | 18/39 (%46) | %29 |
 | v13 kurallarıyla (Juliet'e bakarak 5 genel kural eklendi) | 23/39 (%59) | %32 |
+| v14: derleme zamanı sabit boyut/yol filtreleri | 23/39 (%59) | %41 |
 
 Juliet'te doğruluk düşük, çünkü her dosyada açıklı kodun neredeyse aynısı olan güvenli varyantlar var. Küçük model "veri nereden geliyor" farkını bu kadar ince ayırt etmekte zorlanıyor. Bu, tarayıcının en zayıf yanı ve geliştirmeye en açık alanı.
-Not: v13 kuralları 1–8. setlerde statik olarak kontrol edildi (temiz dosyalarda yeni aday çıkmadı); LLM'li tam ölçüm v12 ile yapıldı.
+v13 kuralları 1–8. setlerde modelle de ölçüldü: yine 152/152, %96 doğruluk (`run_all_v13.log`). v14 yalnızca yanlış alarm eleyen filtreler ekler; 1–8. setlerde hiçbir açığın adayı kaybolmadı (statik kontrol).
 
 **Dürüst değerlendirme.** Bilinen açık sınıflarının bilinen kalıplarında (SQLi, komut enjeksiyonu, path traversal, deserialization, XXE, SSRF, zayıf kripto) tarayıcı güvenilirdir. Daha önce hiç görmediği kalıplarda başarı %30–70 arasındadır.
 Kaçırılan açıkların neredeyse tamamı RECON'un hiç aday çıkarmadığı satırlardır: 3B model aday satırı doğru değerlendiriyor ama açık uçlu HUNT turunda yeni açık bulması nadirdir.

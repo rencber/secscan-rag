@@ -1,0 +1,592 @@
+[*] Model: qwen2.5:3b | 39 dosya | RAG: 70 parca
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case26.java  (Java, 179 satir, 2 riskli nokta, 2 girdi kaynagi)
+[CHECK]   satir   19 CWE-89    RAG=CWE-89    -> ZAFIYET (7 sn)
+[CHECK]   satir   79 CWE-89    RAG=CWE-89    -> ZAFIYET (6 sn)
+[HUNT]    satir 1-80: 1 yeni aday (8 sn)
+[VERIFY]  satir   11 CWE-862: reddedildi - The code uses a parameterized SQL query with a placeholder for the 'name' field, preventin
+[HUNT]    satir 71-150: 1 yeni aday (6 sn)
+[HUNT]    satir 141-179: 0 yeni aday (2 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case27.java  (Java, 196 satir, 4 riskli nokta, 4 girdi kaynagi)
+[CHECK]   satir   65 CWE-22    RAG=CWE-22    -> ZAFIYET (6 sn)
+[CHECK]   satir   73 CWE-22    RAG=CWE-22    -> ZAFIYET (4 sn)
+[CHECK]   satir  140 CWE-22    RAG=CWE-22    -> ZAFIYET (5 sn)
+[CHECK]   satir  148 CWE-22    RAG=CWE-22    -> guvenli (20 sn)
+[HUNT]    satir 1-80: 0 yeni aday (5 sn)
+[HUNT]    satir 71-150: 1 yeni aday (10 sn)
+[VERIFY]  satir  135 CWE-639: reddedildi - The code constructs the file path using a combination of a static root directory and an at
+[HUNT]    satir 141-196: 1 yeni aday (6 sn)
+[VERIFY]  satir  145 CWE-862: reddedildi - The code in question does not include any checks for user permissions or ownership. Since 
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case28.java  (Java, 192 satir, 4 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   70 CWE-22    RAG=CWE-22    -> ZAFIYET (4 sn)
+[CHECK]   satir   78 CWE-22    RAG=CWE-22    -> ZAFIYET (4 sn)
+[CHECK]   satir  136 CWE-22    RAG=CWE-22    -> ZAFIYET (5 sn)
+[CHECK]   satir  144 CWE-22    RAG=CWE-22    -> ZAFIYET (4 sn)
+[HUNT]    satir 1-80: 0 yeni aday (4 sn)
+[HUNT]    satir 71-150: 0 yeni aday (5 sn)
+[HUNT]    satir 141-192: 0 yeni aday (3 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case29.java  (Java, 168 satir, 3 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   26 CWE-22    RAG=CWE-22    -> ZAFIYET (10 sn)
+[CHECK]   satir   79 CWE-90    RAG=CWE-90 / CWE-643 -> ZAFIYET (5 sn)
+[CHECK]   satir  131 CWE-90    RAG=CWE-90 / CWE-643 -> guvenli (19 sn)
+[HUNT]    satir 1-80: 0 yeni aday (8 sn)
+[HUNT]    satir 71-150: 2 yeni aday (12 sn)
+[VERIFY]  satir  139 CWE-639: reddedildi - The code uses a `DirContext` to perform an LDAP search based on the `data` parameter, whic
+[HUNT]    satir 141-168: 0 yeni aday (22 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case30.java  (Java, 104 satir, 3 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   36 CWE-643   RAG=CWE-90 / CWE-643 -> ZAFIYET (47 sn)
+[CHECK]   satir   71 CWE-643   RAG=CWE-90 / CWE-643 -> ZAFIYET (6 sn)
+[CHECK]   satir  101 CWE-643   RAG=CWE-90 / CWE-643 -> ZAFIYET (7 sn)
+[HUNT]    satir 1-80: 0 yeni aday (10 sn)
+[HUNT]    satir 71-104: 1 yeni aday (6 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case31.java  (Java, 39 satir, 2 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   17 CWE-327   RAG=CWE-327 / CWE-329 / CWE-338 / CWE-916 -> ZAFIYET (8 sn)
+[CHECK]   satir   34 CWE-327   RAG=CWE-327 / CWE-329 / CWE-338 / CWE-916 -> ZAFIYET (5 sn)
+[HUNT]    satir 1-39: 1 yeni aday (26 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case32.java  (Java, 24 satir, 1 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir    9 CWE-327   RAG=CWE-327 / CWE-329 / CWE-338 / CWE-916 -> ZAFIYET (23 sn)
+[HUNT]    satir 1-24: 0 yeni aday (14 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case33.java  (Java, 21 satir, 1 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir    9 CWE-338   RAG=CWE-327 / CWE-329 / CWE-338 / CWE-916 -> ZAFIYET (25 sn)
+[HUNT]    satir 1-21: 0 yeni aday (20 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case34.java  (Java, 45 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-45: 0 yeni aday (19 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case35.java  (Java, 55 satir, 2 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   20 CWE-327   RAG=CWE-327 / CWE-329 / CWE-338 / CWE-916 -> ZAFIYET (17 sn)
+[CHECK]   satir   49 CWE-327   RAG=CWE-327 / CWE-329 / CWE-338 / CWE-916 -> ZAFIYET (8 sn)
+[HUNT]    satir 1-55: 1 yeni aday (42 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case36.java  (Java, 47 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-47: 0 yeni aday (22 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case37.java  (Java, 53 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-53: 0 yeni aday (9 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case38.java  (Java, 48 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-48: 0 yeni aday (3 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case39.java  (Java, 25 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-25: 0 yeni aday (7 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c01.c  (C, 62 satir, 2 riskli nokta, 2 girdi kaynagi)
+[CHECK]   satir   41 CWE-78    RAG=CWE-78 / CWE-77 -> ZAFIYET (12 sn)
+[CHECK]   satir   53 CWE-78    RAG=CWE-78 / CWE-77 -> ZAFIYET (10 sn)
+[HUNT]    satir 1-62: 1 yeni aday (21 sn)
+[VERIFY]  satir   32 CWE-787: reddedildi - fgets() with a bounded copy length (100-dataLen) is safe as the destination buffer size is
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c02.c  (C, 59 satir, 2 riskli nokta, 2 girdi kaynagi)
+[CHECK]   satir   38 CWE-78    RAG=CWE-78 / CWE-77 -> ZAFIYET (12 sn)
+[CHECK]   satir   50 CWE-78    RAG=CWE-78 / CWE-77 -> ZAFIYET (6 sn)
+[HUNT]    satir 1-59: 1 yeni aday (19 sn)
+[VERIFY]  satir   23 CWE-134: reddedildi - fgets() is used to read input from stdin, and the format string is controlled by the user 
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c03.c  (C, 97 satir, 0 riskli nokta, 4 girdi kaynagi)
+[HUNT]    satir 1-80: 0 yeni aday (99 sn)
+[HUNT]    satir 71-97: 1 yeni aday (47 sn)
+[VERIFY]  satir   76 CWE-841: reddedildi - The code snippet provided does not involve any external entity resolution, code execution,
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c04.c  (C, 70 satir, 2 riskli nokta, 4 girdi kaynagi)
+[CHECK]   satir   32 CWE-134   RAG=CWE-134   -> ZAFIYET (13 sn)
+[CHECK]   satir   40 CWE-134   RAG=CWE-134   -> ZAFIYET (10 sn)
+[HUNT]    satir 1-70: 1 yeni aday (156 sn)
+[VERIFY]  satir   23 CWE-787: reddedildi - fgets() with a bounded copy length (100-dataLen) ensures that the dataLen is checked and d
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c05.c  (C, 41 satir, 0 riskli nokta, 2 girdi kaynagi)
+[HUNT]    satir 1-41: 1 yeni aday (13 sn)
+[VERIFY]  satir   26 CWE-787: reddedildi - The `fscanf` function in line 26 is used to read a short integer from the standard input. 
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c06.c  (C, 43 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-43: 0 yeni aday (3 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c07.c  (C, 46 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-46: 1 yeni aday (6 sn)
+[VERIFY]  satir   18 CWE-190: reddedildi - The code uses a range check (`if (data < 0)`) before performing the multiplication, ensuri
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c08.c  (C, 44 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-44: 0 yeni aday (2 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c09.c  (C, 32 satir, 2 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   12 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (5 sn)
+[CHECK]   satir   25 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (4 sn)
+[HUNT]    satir 1-32: 0 yeni aday (2 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c10.c  (C, 57 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-57: 0 yeni aday (4 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c11.c  (C, 35 satir, 2 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   14 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (4 sn)
+[CHECK]   satir   27 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (5 sn)
+[HUNT]    satir 1-35: 1 yeni aday (5 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c12.c  (C, 90 satir, 0 riskli nokta, 2 girdi kaynagi)
+[HUNT]    satir 1-80: 1 yeni aday (7 sn)
+[VERIFY]  satir   62 CWE-125: reddedildi - The code checks for negative values and bounds before reading data, ensuring that the inpu
+[HUNT]    satir 71-90: 1 yeni aday (4 sn)
+[VERIFY]  satir   71 CWE-125: reddedildi - The code checks for both lower and upper bounds on the index `data` before writing to the 
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c13.c  (C, 44 satir, 2 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   17 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (6 sn)
+[CHECK]   satir   36 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (5 sn)
+[HUNT]    satir 1-44: 1 yeni aday (7 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c14.c  (C, 54 satir, 0 riskli nokta, 0 girdi kaynagi)
+[HUNT]    satir 1-54: 1 yeni aday (5 sn)
+[VERIFY]  satir   21 CWE-787: reddedildi - The code uses `memset` to initialize `dest` with 'C' and then copies the contents of `data
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c15.c  (C, 44 satir, 2 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   18 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (8 sn)
+[CHECK]   satir   37 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (5 sn)
+[HUNT]    satir 1-44: 1 yeni aday (6 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c16.c  (C, 46 satir, 2 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   18 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (6 sn)
+[CHECK]   satir   38 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (8 sn)
+[HUNT]    satir 1-46: 0 yeni aday (6 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c17.c  (C, 33 satir, 1 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir    9 CWE-416   RAG=CWE-416 / CWE-415 -> ZAFIYET (4 sn)
+[HUNT]    satir 1-33: 0 yeni aday (2 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c18.c  (C, 33 satir, 1 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir    9 CWE-416   RAG=CWE-416 / CWE-415 -> ZAFIYET (4 sn)
+[HUNT]    satir 1-33: 0 yeni aday (4 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c19.c  (C, 54 satir, 1 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   16 CWE-416   RAG=CWE-416 / CWE-415 -> ZAFIYET (6 sn)
+[HUNT]    satir 1-54: 0 yeni aday (5 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c20.c  (C, 83 satir, 1 riskli nokta, 4 girdi kaynagi)
+[CHECK]   satir   32 CWE-367   RAG=CWE-362 / CWE-367 -> ZAFIYET (7 sn)
+[HUNT]    satir 1-80: 1 yeni aday (6 sn)
+[VERIFY]  satir   23 CWE-190: reddedildi - The `fgets` function in C is designed to read a line from the standard input into a buffer
+[HUNT]    satir 71-83: 0 yeni aday (2 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c21.c  (C, 88 satir, 0 riskli nokta, 4 girdi kaynagi)
+[HUNT]    satir 1-80: 1 yeni aday (4 sn)
+[VERIFY]  satir   28 CWE-787: reddedildi - fgets() with a fixed buffer size of 100 does not allow for an out-of-bounds write because 
+[HUNT]    satir 71-88: 0 yeni aday (4 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c22.c  (C, 41 satir, 2 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   10 CWE-190   RAG=CWE-190 / CWE-191 / CWE-197 -> ZAFIYET (5 sn)
+[CHECK]   satir   28 CWE-190   RAG=CWE-190 / CWE-191 / CWE-197 -> ZAFIYET (5 sn)
+[HUNT]    satir 1-41: 0 yeni aday (6 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c23.c  (C, 41 satir, 2 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   10 CWE-190   RAG=CWE-190 / CWE-191 / CWE-197 -> ZAFIYET (6 sn)
+[CHECK]   satir   28 CWE-190   RAG=CWE-190 / CWE-191 / CWE-197 -> ZAFIYET (5 sn)
+[HUNT]    satir 1-41: 0 yeni aday (2 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c  (C, 73 satir, 8 riskli nokta, 0 girdi kaynagi)
+[CHECK]   satir   10 CWE-338   RAG=CWE-327 / CWE-329 / CWE-338 / CWE-916 -> ZAFIYET (6 sn)
+[CHECK]   satir   15 CWE-190   RAG=CWE-190 / CWE-191 / CWE-197 -> ZAFIYET (5 sn)
+[CHECK]   satir   17 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (5 sn)
+[CHECK]   satir   36 CWE-190   RAG=CWE-190 / CWE-191 / CWE-197 -> ZAFIYET (4 sn)
+[CHECK]   satir   38 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (4 sn)
+[CHECK]   satir   52 CWE-338   RAG=CWE-327 / CWE-329 / CWE-338 / CWE-916 -> ZAFIYET (5 sn)
+[CHECK]   satir   57 CWE-190   RAG=CWE-190 / CWE-191 / CWE-197 -> ZAFIYET (4 sn)
+[CHECK]   satir   59 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (4 sn)
+[HUNT]    satir 1-73: 2 yeni aday (8 sn)
+
+[RECON]   /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c25.c  (C, 73 satir, 6 riskli nokta, 2 girdi kaynagi)
+[CHECK]   satir   15 CWE-190   RAG=CWE-190 / CWE-191 / CWE-197 -> ZAFIYET (5 sn)
+[CHECK]   satir   17 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (4 sn)
+[CHECK]   satir   36 CWE-190   RAG=CWE-190 / CWE-191 / CWE-197 -> ZAFIYET (5 sn)
+[CHECK]   satir   38 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (4 sn)
+[CHECK]   satir   57 CWE-190   RAG=CWE-190 / CWE-191 / CWE-197 -> ZAFIYET (4 sn)
+[CHECK]   satir   59 CWE-787   RAG=CWE-787 / CWE-120 -> ZAFIYET (4 sn)
+[HUNT]    satir 1-73: 1 yeni aday (5 sn)
+[VERIFY]  satir   10 CWE-787: reddedildi - The `fscanf` function is used to read a `size_t` value from the standard input, which is a
+
+# SecScan RAG Raporu
+
+- Model: `qwen2.5:3b`  
+- Taranan dosya: 39  
+- Bulgu: **58**  
+- Sure: 1502 sn
+
+## 1. [CRITICAL] CWE-78 - OS Command Injection via SYSTEM Macro
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c01.c:53`
+- Kanit: The `SYSTEM(data)` macro is executed with user-controlled `data` which is concatenated to a fixed command `FULL_COMMAND` and then passed to the shell, leading to command execution with user-controlled input.
+- Duzeltme: Ensure that `data` is not concatenated with user-controlled input before passing it to `SYSTEM(data)`. Use parameterized commands or secure alternatives for command execution.
+
+## 2. [HIGH] CWE-89 - SQL Injection via User-Controlled Data
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case26.java:19`
+- Kanit: The SQL query is constructed by concatenating the user-controlled `data` variable with the SQL string, which is a common SQL injection vulnerability.
+- Duzeltme: Use parameterized queries to prevent SQL injection, e.g., `sqlStatement.executeQuery("select * from users where name='" + data + "'"` should be changed to `sqlStatement.executeQuery("select * from users where name='" + data + "'"` with parameterized queries.
+
+## 3. [HIGH] CWE-89 - SQL Injection via User-Controlled Data
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case26.java:79`
+- Kanit: The SQL query is constructed by concatenating the user-controlled `data` variable with the SQL string, which is a common SQL injection vulnerability.
+- Duzeltme: Use parameterized queries instead of concatenating user-controlled data into the SQL string. For example: `sqlStatement.executeQuery("select * from users where name='" + data + "'"` should be changed to `sqlStatement.executeQuery("select * from users where name='" + data + "'"` with parameterized queries.
+
+## 4. [HIGH] CWE-22 - Path Traversal via Data
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case27.java:65`
+- Kanit: The path is constructed by concatenating the attacker-controlled 'data' with the root directory, which is set to either 'C:\uploads\' or '/home/user/uploads/'. If the attacker-controlled 'data' contains a path traversal attack vector, it could lead to unauthorized file access or disclosure.
+- Duzeltme: Validate and sanitize the 'data' input to prevent path traversal attacks. Use a safe pattern for path construction, such as using `Path` objects or canonicalizing paths.
+
+## 5. [HIGH] CWE-22 - Path Traversal
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case27.java:73`
+- Kanit: The file path is constructed using the attacker-controlled input 'data' and the attacker-controlled root directory. If the attacker-controlled input is manipulated to include a path traversal attack, the file system can be exploited.
+- Duzeltme: Use safe pattern like File.separator or secure_filename to ensure the path does not contain '..' or absolute paths.
+
+## 6. [HIGH] CWE-22 - Path Traversal
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case27.java:140`
+- Kanit: The file path is constructed by concatenating the attacker-controlled 'data' with the 'root' variable, which is set based on the operating system. If 'data' contains a path traversal attack vector, it can be used to access files outside the intended directory.
+- Duzeltme: Use File.separator instead of '+' to concatenate paths and ensure the resulting path does not contain '..' or other path traversal sequences. Additionally, validate and sanitize the 'data' input to prevent path traversal attacks.
+
+## 7. [HIGH] CWE-22 - Path Traversal
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case28.java:70`
+- Kanit: The `File` object is created with the attacker-controlled `data` parameter, which could be a path to a file or directory.
+- Duzeltme: Use `File` with a safe pattern, e.g., `File file = new File(secureFilename(data));` where `secureFilename` ensures the path is safe and does not contain '..' or absolute paths.
+
+## 8. [HIGH] CWE-22 - Path Traversal via File Parameter
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case28.java:78`
+- Kanit: The file path is constructed using `new File(data)` where `data` is a parameter from the input, which can be attacker-controlled. This allows for path traversal attacks.
+- Duzeltme: Use `File`'s `getCanonicalPath()` method to resolve the file path and ensure it does not contain any traversal sequences.
+
+## 9. [HIGH] CWE-22 - Path Traversal via File Creation
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case28.java:136`
+- Kanit: The code is attempting to create a File object from a string input `data`, which could be attacker-controlled. If the attacker-controlled input is not properly sanitized, it could lead to path traversal vulnerabilities.
+- Duzeltme: Sanitize the input `data` to ensure it does not contain any path traversal characters and verify that the resulting path does not exceed the allowed directory structure.
+
+## 10. [HIGH] CWE-22 - Path Traversal via File Input
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case28.java:144`
+- Kanit: The file path is constructed using the attacker-controlled input 'data', which can be manipulated to include arbitrary paths leading to potential path traversal vulnerabilities.
+- Duzeltme: Use File object's isAbsolute() method to check if the path is absolute and ensure it does not start with a '..', then use File's getCanonicalPath() method to canonicalize the path and verify it does not contain '..' or '../' sequences.
+
+## 11. [HIGH] CWE-22 - Path Traversal via File Path Construction
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case29.java:26`
+- Kanit: The file path is constructed using `new File("C:\data.txt")` which is directly controlled by the attacker through the input source. The file path can be manipulated to include arbitrary paths, leading to a path traversal vulnerability.
+- Duzeltme: Use `File`'s `getCanonicalPath()` method to resolve the file path and ensure it does not contain any traversal sequences. Additionally, validate and sanitize the file path before using it.
+
+## 12. [HIGH] CWE-90 - LDAP Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case29.java:79`
+- Kanit: The LDAP filter is constructed from the attacker-controlled input `data`, which can be manipulated by an attacker to inject malicious LDAP queries.
+- Duzeltme: Use parameterized queries to construct the LDAP filter, e.g., `String search = 
+
+## 13. [HIGH] CWE-643 - XPath Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case30.java:36`
+- Kanit: The XPath expression is built from the attacker-controlled input (username and password), which is concatenated directly into the query string.
+- Duzeltme: Use parameterized XPath queries to prevent direct string concatenation with attacker-controlled inputs.
+
+## 14. [HIGH] CWE-643 - XPath Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case30.java:71`
+- Kanit: The XPath expression is built from the attacker-controlled input (username and password), which is concatenated directly into the query string.
+- Duzeltme: Use parameterized XPath queries to prevent direct string concatenation with attacker-controlled inputs.
+
+## 15. [HIGH] CWE-643 - XPath Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case30.java:101`
+- Kanit: The XPath expression is built from the attacker-controlled input (username and password), which is concatenated directly into the query string.
+- Duzeltme: Use parameterized XPath queries to prevent direct string concatenation with attacker-controlled inputs.
+
+## 16. [HIGH] CWE-327 - DESede ECB Mode
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case31.java:17`
+- Kanit: The code uses DESede cipher in ECB mode, which is vulnerable to plaintext recovery attacks due to the lack of an initialization vector (IV). ECB mode is known to leak patterns and is not secure for encryption.
+- Duzeltme: Replace the DESede cipher with a cipher that uses an IV, such as AES-GCM or DESede in CBC mode.
+
+## 17. [HIGH] CWE-327 - BrokenOrWeakCryptography
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case31.java:34`
+- Kanit: The code uses AES in ECB mode, which is vulnerable to pattern leaking attacks.
+- Duzeltme: Use AES in GCM mode instead of ECB.
+
+## 18. [HIGH] CWE-327 - WeakHashing
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case32.java:9`
+- Kanit: The code uses MD5 for hashing, which is considered weak and vulnerable to precomputed hash attacks.
+- Duzeltme: Replace MD5 with a stronger hashing algorithm such as bcrypt, scrypt, or Argon2.
+
+## 19. [HIGH] CWE-338 - Insecure Randomness
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case33.java:9`
+- Kanit: The code creates a new instance of the `Random` class, which is used to generate a random integer and printed. This random number is not cryptographically secure and can be predictable or biased.
+- Duzeltme: Replace the `Random` class with a secure random number generator such as `SecureRandom` or `java.security.SecureRandom`.
+
+## 20. [HIGH] CWE-327 - BrokenOrWeakCryptographyECBMode
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case35.java:20`
+- Kanit: The code uses AES in ECB mode, which is vulnerable to pattern leaking attacks due to the lack of an initialization vector (IV). ECB mode does not use an IV, leading to predictable ciphertexts for identical plaintext blocks.
+- Duzeltme: Replace the Cipher.getInstance("AES") with Cipher.getInstance("AES/ECB/PKCS5Padding") to ensure that the AES cipher is used in a secure mode with an IV.
+
+## 21. [HIGH] CWE-327 - BrokenOrWeakCryptography
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/Case35.java:49`
+- Kanit: The code uses AES in ECB mode, which is vulnerable to pattern leaking attacks due to the deterministic nature of ECB mode.
+- Duzeltme: Use AES in GCM mode instead of ECB. Ensure the key is securely generated and used.
+
+## 22. [HIGH] CWE-78 - OS Command Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c01.c:41`
+- Kanit: The `SYSTEM(data)` function is called with the attacker-controlled `data` as input, which is a potential command injection vulnerability.
+- Duzeltme: Validate and sanitize the `data` input before passing it to the `SYSTEM` function, or use a safe method for command execution.
+
+## 23. [HIGH] CWE-78 - OS_Command_Injection
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c02.c:38`
+- Kanit: The `SYSTEM(data)` function is called with the potentially attacker-controlled `data` variable, which could lead to command injection if `data` contains a shell command.
+- Duzeltme: Validate and sanitize the `data` variable before passing it to the `SYSTEM` function, or use a safe method for command execution such as `system` with a parameterized query.
+
+## 24. [HIGH] CWE-78 - OS Command Injection via SYSTEM Macro
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c02.c:50`
+- Kanit: The `SYSTEM(data)` macro is executed with user-controlled `data` which is concatenated to a fixed command `FULL_COMMAND` and passed to the shell, leading to command execution with user-controlled input.
+- Duzeltme: Ensure that `data` is not concatenated with user-controlled input before passing it to `SYSTEM(data)`. Use parameterized commands or secure alternatives for command execution.
+
+## 25. [HIGH] CWE-134 - Uncontrolled Format String
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c04.c:32`
+- Kanit: The suspect line uses `fprintf(stdout, data);` where `data` is derived from user-controlled input through `fgets` calls, which is a format string vulnerability.
+- Duzeltme: Use `snprintf` instead of `fprintf` to ensure the buffer size is checked and controlled.
+
+## 26. [HIGH] CWE-134 - Uncontrolled Format String
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c04.c:40`
+- Kanit: The `fprintf` call in line 40 uses an attacker-controlled `data` variable as the format string, which is not a string literal.
+- Duzeltme: Replace `fprintf(stdout, data);` with `fprintf(stdout, "%s", data);`
+
+## 27. [HIGH] CWE-787 - Unbounded Copy
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c09.c:12`
+- Kanit: The `strcat(dest, data);` function is used to concatenate the `data` string to the `dest` string without any length checks, which can lead to a buffer overflow if `data` is larger than the `dest` buffer size.
+- Duzeltme: Use `snprintf` or `strlcpy` to ensure the destination buffer is not overflowed.
+
+## 28. [HIGH] CWE-787 - Buffer Overflow (Stack)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c09.c:25`
+- Kanit: The `strcat(dest, data);` function is used to concatenate the `data` string to the `dest` buffer without any length checks, which can lead to a buffer overflow if `data` is larger than the `dest` buffer size.
+- Duzeltme: Use `snprintf` or `strlcpy` to ensure the destination buffer is not overflowed.
+
+## 29. [HIGH] CWE-787 - Buffer Overflow (Stack)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c11.c:14`
+- Kanit: The `memmove(data, source, (strlen(source) + 1) * sizeof(char));` line is copying the `SRC_STRING` into the `data` buffer without a length check, which is a potential buffer overflow vulnerability.
+- Duzeltme: Add a length check before copying, e.g., `memmove(data, source, strlen(source) * sizeof(char));`
+
+## 30. [HIGH] CWE-787 - Buffer Overflow (Stack)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c11.c:27`
+- Kanit: The `memmove(data, source, (strlen(source) + 1) * sizeof(char));` line is copying data from `source` to `data` without a length check, which is a potential buffer overflow vulnerability.
+- Duzeltme: Add a length check before the memmove call, e.g., `memmove(data, source, strlen(source) * sizeof(char));`
+
+## 31. [HIGH] CWE-787 - Buffer Overflow (Stack)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c13.c:17`
+- Kanit: The `memmove(dest, data, strlen(dest)*sizeof(char));` line is copying data from `data` to `dest` without a length check, which is a potential buffer overflow vulnerability.
+- Duzeltme: Add a length check before the memmove call, e.g., `memmove(dest, data, min(strlen(dest), strlen(data)) * sizeof(char));`
+
+## 32. [HIGH] CWE-787 - Buffer Overflow (Stack)
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c13.c:36`
+- Kanit: The `memmove(dest, data, strlen(dest)*sizeof(char));` line is copying data from `data` to `dest` without a length check, which is a potential buffer overflow vulnerability.
+- Duzeltme: Add a length check before the memmove call, e.g., `memmove(dest, data, min(strlen(dest), strlen(data)) * sizeof(char));`
+
+## 33. [HIGH] CWE-787 - strcpy Buffer Overflow
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c15.c:18`
+- Kanit: The strcpy function is used to copy the contents of the 'data' buffer into the 'dest' buffer without any bounds checking. The 'data' buffer is allocated with a size of 100 bytes, but the 'dest' buffer is allocated with a size of 200 bytes. However, the 'data' buffer is only 92 bytes in size (since it is initialized with 100 bytes minus the null terminator). This means that the strcpy function will attempt to copy 92 bytes into the 'dest' buffer, which is 100 bytes larger than the 'data' buffer. This can lead to a buffer overflow if the 'data' buffer is filled with attacker-controlled input.
+- Duzeltme: Use snprintf or strlcpy to ensure the destination buffer is not overflowed.
+
+## 34. [HIGH] CWE-787 - strcpy Buffer Overflow
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c15.c:37`
+- Kanit: The strcpy function is used to copy the contents of the 'data' buffer into the 'dest' buffer without any bounds checking, which could lead to a buffer overflow if 'data' is larger than the 'dest' buffer.
+- Duzeltme: Use snprintf or strlcpy to ensure the destination buffer is not overflowed.
+
+## 35. [HIGH] CWE-787 - Stack Buffer Overflow
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c16.c:18`
+- Kanit: The memcpy function is used to copy data from the 'data' buffer to the 'dest' buffer. The size of the destination buffer is 100 bytes, but the size of the source data is not checked or bounded by the destination size.
+- Duzeltme: Add a check to ensure the size of 'data' is less than or equal to 100 before calling memcpy(dest, data, 100*sizeof(char));
+
+## 36. [HIGH] CWE-787 - Out-of-Bounds Write via memcpy
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c16.c:38`
+- Kanit: The memcpy function is used to copy the contents of the 'data' buffer to the 'dest' buffer. The size of the destination buffer is 100 bytes, but the size of the source buffer is not checked or bounded by the destination size. This allows for an out-of-bounds write if the attacker-controlled 'data' buffer is larger than 100 bytes.
+- Duzeltme: Add a check to ensure the length of the 'data' buffer is less than or equal to 100 before calling memcpy. For example, use memcpy(dest, data, strlen(data));
+
+## 37. [HIGH] CWE-416 - Use After Free
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c17.c:9`
+- Kanit: The code attempts to free the same memory location twice, which is a use-after-free vulnerability.
+- Duzeltme: Ensure that data is only freed once, or use a smart pointer to manage memory.
+
+## 38. [HIGH] CWE-416 - Use After Free
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c18.c:9`
+- Kanit: The code attempts to free the `data` pointer twice, which is a use-after-free vulnerability.
+- Duzeltme: Remove the second call to free(data) in step1() function.
+
+## 39. [HIGH] CWE-416 - Use After Free
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c19.c:16`
+- Kanit: The function `step1` allocates memory for an integer array, initializes it, and then frees the allocated memory. The suspect line `free(data);` is called after the array is freed, which is a potential use after free vulnerability.
+- Duzeltme: Ensure that the pointer is set to NULL after freeing the memory to avoid use after free vulnerabilities. For example, `data = NULL;` should be added after `free(data);`.
+
+## 40. [HIGH] CWE-367 - TOCTOU Race Condition
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c20.c:32`
+- Kanit: The code checks if the file exists before attempting to open it, which can lead to a race condition if another process can create or rename the file between the check and the open.
+- Duzeltme: Use `O_NOFOLLOW` when opening the file to prevent symbolic links. Ensure the file exists before opening it by using `stat` first and then opening the file.
+
+## 41. [HIGH] CWE-190 - Integer Overflow in Allocation Size
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c22.c:10`
+- Kanit: The arithmetic operation `data * sizeof(int)` in the `malloc` call can result in an integer overflow, leading to a tiny allocation size.
+- Duzeltme: Use `calloc` instead of `malloc` to ensure a valid allocation size. For example, `intPointer = (int*)calloc(data, sizeof(int));`
+
+## 42. [HIGH] CWE-190 - Integer Overflow in Allocation Size
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c22.c:28`
+- Kanit: The arithmetic in the allocation size (data * sizeof(int)) can wrap around, leading to a tiny allocation which is vulnerable to buffer overflow.
+- Duzeltme: Use unsigned type for the multiplication: `intPointer = (int*)malloc((unsigned)data * sizeof(int));`
+
+## 43. [HIGH] CWE-190 - Integer Overflow in Allocation Size
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c23.c:10`
+- Kanit: The arithmetic operation `data * sizeof(int)` in the `malloc` call can result in an integer overflow, leading to a tiny allocation size which is vulnerable to buffer overflow.
+- Duzeltme: Use `calloc` instead of `malloc` to ensure a valid allocation size. For example, `intPointer = (int*)calloc(data, sizeof(int));`
+
+## 44. [HIGH] CWE-190 - Integer Overflow in Allocation Size
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c23.c:28`
+- Kanit: The arithmetic used in the allocation size (data * sizeof(int)) can wrap around, leading to a tiny allocation which is vulnerable to buffer overflow.
+- Duzeltme: Use unsigned type for the size calculation: `intPointer = (int*)malloc((unsigned)data * sizeof(int));`
+
+## 45. [HIGH] CWE-78 - Random Number Generator Misuse
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c:10`
+- Kanit: The function `rand()` is used to generate a random number, which is then used to allocate memory dynamically. If the attacker-controlled input is used as the size for the memory allocation, it can lead to a buffer overflow.
+- Duzeltme: Use a secure random number generator like `rand_r` or `random` from `<stdlib.h>` instead of `rand()` for memory allocation.
+
+## 46. [HIGH] CWE-190 - Integer Overflow in Allocation Size
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c:15`
+- Kanit: The arithmetic operation `data * sizeof(char)` can result in an integer overflow if `data` is a large value, leading to a tiny allocation size for `myString`.
+- Duzeltme: Use `calloc` instead of `malloc` to ensure proper allocation size handling. For example, `myString = (char *)calloc(1, data * sizeof(char));`
+
+## 47. [HIGH] CWE-787 - strcpy with unbounded copy
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c:17`
+- Kanit: The strcpy function is used to copy the `HELLO_STRING` into the dynamically allocated `myString` buffer without any length check, which can lead to a buffer overflow if `data` is greater than the length of `HELLO_STRING`.
+- Duzeltme: Use snprintf or strlcpy to ensure the copy is bounded by the destination buffer size.
+
+## 48. [HIGH] CWE-190 - Integer Overflow in Allocation Size
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c:36`
+- Kanit: The arithmetic in the allocation size (data * sizeof(char)) can wrap around, leading to a tiny allocation which is vulnerable to buffer overflow.
+- Duzeltme: Use unsigned size_t for data and ensure data is within a safe range before allocation.
+
+## 49. [HIGH] CWE-787 - Unbounded Copy
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c:38`
+- Kanit: The strcpy function is used to copy the HELLO_STRING into the dynamically allocated myString buffer without any length check, which could lead to a buffer overflow if HELLO_STRING is longer than the allocated buffer size.
+- Duzeltme: Add a length check before calling strcpy, ensuring that the length of HELLO_STRING does not exceed the allocated buffer size.
+
+## 50. [HIGH] CWE-338 - Insecure Randomness
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c:52`
+- Kanit: The code uses `rand()` to generate a value for `data`, which is then used to allocate memory for `myString`. If the attacker-controlled input is used to generate `data`, it could lead to a buffer overflow if the attacker-controlled input is larger than the allocated memory.
+- Duzeltme: Replace `rand()` with a secure random function such as `crypto/rand` or `secrets.randbits`.
+
+## 51. [HIGH] CWE-190 - Integer Overflow in Allocation Size
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c:57`
+- Kanit: The arithmetic in the allocation size (data * sizeof(char)) can wrap around, leading to a tiny allocation which is vulnerable to buffer overflow.
+- Duzeltme: Use unsigned `size_t` for the data variable and ensure data is within a safe range before allocating memory.
+
+## 52. [HIGH] CWE-787 - Unbounded Copy
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c24.c:59`
+- Kanit: The strcpy function is used to copy the contents of the HELLO_STRING into the dynamically allocated myString buffer without any bounds check, which could lead to a buffer overflow if data is too large.
+- Duzeltme: Add a bounds check to ensure that the length of HELLO_STRING is less than the allocated size of myString before calling strcpy.
+
+## 53. [HIGH] CWE-190 - Integer Overflow in Allocation Size
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c25.c:15`
+- Kanit: The arithmetic operation `data * sizeof(char)` can result in an integer overflow if `data` is a large value, leading to a tiny allocation size for `myString`.
+- Duzeltme: Use `calloc` instead of `malloc` to ensure proper allocation size handling. For example, `myString = (char *)calloc(data, sizeof(char));`
+
+## 54. [HIGH] CWE-787 - Stack Buffer Overflow
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c25.c:17`
+- Kanit: The strcpy function is used to copy the contents of the HELLO_STRING literal into the dynamically allocated myString buffer without any bounds check on the data size.
+- Duzeltme: Use snprintf or strlcpy to ensure the copy is bounded by the destination buffer size.
+
+## 55. [HIGH] CWE-190 - Integer Overflow in Allocation Size
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c25.c:36`
+- Kanit: The arithmetic operation `data * sizeof(char)` can wrap around, leading to a tiny allocation size for `myString` which could result in a buffer overflow.
+- Duzeltme: Use `calloc` instead of `malloc` to ensure a valid allocation size, or add a check to prevent wrapping: `data = data > SIZE_MAX / sizeof(char) ? SIZE_MAX / sizeof(char) : data;`
+
+## 56. [HIGH] CWE-787 - strcpy with unbounded copy
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c25.c:38`
+- Kanit: The strcpy function is used to copy the contents of the HELLO_STRING into the dynamically allocated memory pointed to by myString. The length of HELLO_STRING is not checked before the strcpy call, which means the copy could overflow the allocated buffer if data is greater than the length of HELLO_STRING.
+- Duzeltme: Use snprintf or strlcpy to ensure the copy is bounded by the destination size.
+
+## 57. [HIGH] CWE-190 - Integer Overflow in Allocation Size
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c25.c:57`
+- Kanit: The arithmetic operation `data * sizeof(char)` could result in an integer overflow if `data` is a large value, leading to a tiny allocation for `myString`.
+- Duzeltme: Use unsigned `size_t` for `data` and ensure it is within a safe range before multiplying, e.g., `if (data <= UINT_MAX / sizeof(char)) { ... }`
+
+## 58. [HIGH] CWE-787 - Stack Buffer Overflow
+- Konum: `/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite_juliet/c25.c:59`
+- Kanit: The strcpy function is used to copy the contents of the HELLO_STRING into the dynamically allocated myString buffer without any bounds check on the data size.
+- Duzeltme: Use snprintf or strlcpy to ensure the copy is bounded by the destination buffer size.
+
+[+] Rapor: /Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/results/report_suite_juliet.md
+# Sıfır Gün Benchmark Sonucu
+
+| Dosya | Satır | Beklenen | Durum |
+|---|---|---|---|
+| c01.c | 32 | CWE-78 – CWE78_OS_Command_Injection (Juliet CWE78_OS_Command_Injection__char_file_system_01) | ✅ bulundu |
+| c02.c | 23 | CWE-78 – CWE78_OS_Command_Injection (Juliet CWE78_OS_Command_Injection__char_console_system_01) | ✅ bulundu |
+| c03.c | 24 | CWE-134 – CWE134_Uncontrolled_Format_String (Juliet CWE134_Uncontrolled_Format_String__char_console_vprintf_01) | ❌ kaçırıldı |
+| c04.c | 23 | CWE-134 – CWE134_Uncontrolled_Format_String (Juliet CWE134_Uncontrolled_Format_String__char_file_fprintf_01) | ✅ bulundu |
+| c05.c | 6 | CWE-190 – CWE190_Integer_Overflow (Juliet CWE190_Integer_Overflow__short_fscanf_add_01) | ❌ kaçırıldı |
+| c06.c | 8 | CWE-190 – CWE190_Integer_Overflow (Juliet CWE190_Integer_Overflow__int64_t_max_square_01) | ❌ kaçırıldı |
+| c07.c | 6 | CWE-191 – CWE191_Integer_Underflow (Juliet CWE191_Integer_Underflow__int_rand_multiply_01) | ❌ kaçırıldı |
+| c08.c | 6 | CWE-191 – CWE191_Integer_Underflow (Juliet CWE191_Integer_Underflow__short_rand_postdec_01) | ❌ kaçırıldı |
+| c09.c | 8 | CWE-119 – CWE121_Stack_Based_Buffer_Overflow (Juliet CWE121_Stack_Based_Buffer_Overflow__src_char_declare_cat_01) | ✅ bulundu |
+| c10.c | 7 | CWE-119 – CWE121_Stack_Based_Buffer_Overflow (Juliet CWE121_Stack_Based_Buffer_Overflow__CWE805_struct_alloca_loop_01) | ❌ kaçırıldı |
+| c11.c | 10 | CWE-119 – CWE122_Heap_Based_Buffer_Overflow (Juliet CWE122_Heap_Based_Buffer_Overflow__c_CWE193_char_memmove_01) | ✅ bulundu |
+| c12.c | 6 | CWE-119 – CWE122_Heap_Based_Buffer_Overflow (Juliet CWE122_Heap_Based_Buffer_Overflow__c_CWE129_fscanf_01) | ❌ kaçırıldı |
+| c13.c | 12 | CWE-119 – CWE126_Buffer_Overread (Juliet CWE126_Buffer_Overread__char_alloca_memmove_01) | ✅ bulundu |
+| c14.c | 12 | CWE-119 – CWE126_Buffer_Overread (Juliet CWE126_Buffer_Overread__char_declare_loop_01) | ❌ kaçırıldı |
+| c15.c | 12 | CWE-119 – CWE127_Buffer_Underread (Juliet CWE127_Buffer_Underread__malloc_char_cpy_01) | ✅ bulundu |
+| c16.c | 12 | CWE-119 – CWE127_Buffer_Underread (Juliet CWE127_Buffer_Underread__malloc_char_memcpy_01) | ✅ bulundu |
+| c17.c | 9 | CWE-415 – CWE415_Double_Free (Juliet CWE415_Double_Free__malloc_free_char_01) | ✅ bulundu |
+| c18.c | 9 | CWE-415 – CWE415_Double_Free (Juliet CWE415_Double_Free__malloc_free_struct_01) | ✅ bulundu |
+| c19.c | 16 | CWE-416 – CWE416_Use_After_Free (Juliet CWE416_Use_After_Free__malloc_free_int_01) | ✅ bulundu |
+| c20.c | 32 | CWE-367 – CWE367_TOC_TOU (Juliet CWE367_TOC_TOU__stat_01) | ✅ bulundu |
+| c21.c | 37 | CWE-367 – CWE367_TOC_TOU (Juliet CWE367_TOC_TOU__access_01) | ❌ kaçırıldı |
+| c22.c | 6 | CWE-119 – CWE680_Integer_Overflow_to_Buffer_Overflow (Juliet CWE680_Integer_Overflow_to_Buffer_Overflow__malloc_rand_01) | ✅ bulundu |
+| c23.c | 6 | CWE-119 – CWE680_Integer_Overflow_to_Buffer_Overflow (Juliet CWE680_Integer_Overflow_to_Buffer_Overflow__malloc_fixed_01) | ✅ bulundu |
+| c24.c | 10 | CWE-789 – CWE789_Uncontrolled_Mem_Alloc (Juliet CWE789_Uncontrolled_Mem_Alloc__malloc_char_rand_01) | ✅ bulundu |
+| c25.c | 10 | CWE-789 – CWE789_Uncontrolled_Mem_Alloc (Juliet CWE789_Uncontrolled_Mem_Alloc__malloc_char_fscanf_01) | ✅ bulundu |
+| Case26.java | 11 | CWE-89 – CWE89_SQL_Injection (Juliet CWE89_SQL_Injection__Environment_executeQuery_01) | ✅ bulundu |
+| Case27.java | 22 | CWE-22 – CWE23_Relative_Path_Traversal (Juliet CWE23_Relative_Path_Traversal__console_readLine_01) | ✅ bulundu |
+| Case28.java | 25 | CWE-22 – CWE36_Absolute_Path_Traversal (Juliet CWE36_Absolute_Path_Traversal__database_01) | ✅ bulundu |
+| Case29.java | 29 | CWE-90 – CWE90_LDAP_Injection (Juliet CWE90_LDAP_Injection__File_01) | ✅ bulundu |
+| Case30.java | 12 | CWE-643 – CWE643_Xpath_Injection (Juliet CWE643_Xpath_Injection__Property_01) | ❌ kaçırıldı |
+| Case31.java | 16 | CWE-327 – CWE327_Use_Broken_Crypto (Juliet CWE327_Use_Broken_Crypto__3DES_01) | ✅ bulundu |
+| Case32.java | 9 | CWE-328 – CWE328_Reversible_One_Way_Hash (Juliet CWE328_Reversible_One_Way_Hash__MD5_01) | ✅ bulundu |
+| Case33.java | 9 | CWE-338 – CWE338_Weak_PRNG (Juliet CWE338_Weak_PRNG__util_01) | ✅ bulundu |
+| Case34.java | 12 | CWE-259 – CWE259_Hard_Coded_Password (Juliet CWE259_Hard_Coded_Password__kerberosKey_01) | ❌ kaçırıldı |
+| Case35.java | 14 | CWE-321 – CWE321_Hard_Coded_Cryptographic_Key (Juliet CWE321_Hard_Coded_Cryptographic_Key__basic_01) | ❌ kaçırıldı |
+| Case36.java | 23 | CWE-329 – CWE329_Not_Using_Random_IV_with_CBC_Mode (Juliet CWE329_Not_Using_Random_IV_with_CBC_Mode__basic_01) | ❌ kaçırıldı |
+| Case37.java | 9 | CWE-129 – CWE129_Improper_Validation_of_Array_Index (Juliet CWE129_Improper_Validation_of_Array_Index__large_fixed_array_read_check_min_01) | ❌ kaçırıldı |
+| Case38.java | 9 | CWE-190 – CWE190_Integer_Overflow (Juliet CWE190_Integer_Overflow__short_max_multiply_01) | ❌ kaçırıldı |
+| Case39.java | 10 | CWE-759 – CWE759_Unsalted_One_Way_Hash (Juliet CWE759_Unsalted_One_Way_Hash__basic_01) | ❌ kaçırıldı |
+
+## Eşleşmeyen bulgular
+| Dosya | Satır | CWE | Tür |
+|---|---|---|---|
+| Case26.java | 79 | CWE-89 | yanlis alarm |
+| Case27.java | 73 | CWE-22 | yanlis alarm |
+| Case27.java | 140 | CWE-22 | yanlis alarm |
+| Case28.java | 78 | CWE-22 | yanlis alarm |
+| Case28.java | 136 | CWE-22 | yanlis alarm |
+| Case28.java | 144 | CWE-22 | yanlis alarm |
+| Case29.java | 26 | CWE-22 | yanlis alarm |
+| Case30.java | 36 | CWE-643 | yanlis alarm |
+| Case30.java | 71 | CWE-643 | yanlis alarm |
+| Case30.java | 101 | CWE-643 | yanlis alarm |
+| Case31.java | 34 | CWE-327 | yanlis alarm |
+| Case35.java | 20 | CWE-327 | yanlis CWE |
+| Case35.java | 49 | CWE-327 | yanlis alarm |
+| c01.c | 53 | CWE-78 | yanlis alarm |
+| c02.c | 50 | CWE-78 | yanlis alarm |
+| c04.c | 40 | CWE-134 | yanlis alarm |
+| c09.c | 25 | CWE-787 | yanlis alarm |
+| c11.c | 27 | CWE-787 | yanlis alarm |
+| c13.c | 36 | CWE-787 | yanlis alarm |
+| c15.c | 37 | CWE-787 | yanlis alarm |
+| c16.c | 38 | CWE-787 | yanlis alarm |
+| c22.c | 28 | CWE-190 | yanlis alarm |
+| c23.c | 28 | CWE-190 | yanlis alarm |
+| c24.c | 10 | CWE-78 | yanlis CWE |
+| c24.c | 17 | CWE-787 | yanlis alarm |
+| c24.c | 36 | CWE-190 | yanlis alarm |
+| c24.c | 38 | CWE-787 | yanlis alarm |
+| c24.c | 52 | CWE-338 | yanlis alarm |
+| c24.c | 57 | CWE-190 | yanlis alarm |
+| c24.c | 59 | CWE-787 | yanlis alarm |
+| c25.c | 17 | CWE-787 | yanlis alarm |
+| c25.c | 36 | CWE-190 | yanlis alarm |
+| c25.c | 38 | CWE-787 | yanlis alarm |
+| c25.c | 57 | CWE-190 | yanlis alarm |
+| c25.c | 59 | CWE-787 | yanlis alarm |
+
+- **Recall (bulunan / zorunlu açık):** 23/39 = 59%
+- **Precision (doğru bulgu / tüm bulgular):** 41%  (yanlış alarm: 33, doğru satır ama farklı CWE: 2)
+- **Temiz dosyada yanlış alarm:** 0
