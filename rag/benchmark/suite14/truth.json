@@ -1,0 +1,19 @@
+{
+  "_doc": "Suite 14: HELD-OUT for scanner v19, written blind (author did not read the scanner or other suites).",
+  "bugs": [
+    {"file": "orders_views.py", "match": ["direction = params.get(\"dir\", \"ASC\")", "ORDER BY \" + clause"], "cwe": ["CWE-89", "CWE-564", "CWE-943"], "desc": "Django raw SQL: user-controlled sort direction concatenated into ORDER BY"},
+    {"file": "orders_views.py", "match": "Order.objects.select_related(\"shipping\").get(pk=order_id)", "cwe": ["CWE-639", "CWE-862", "CWE-863", "CWE-284"], "desc": "IDOR: order fetched by id without checking it belongs to request.user"},
+    {"file": "avatar_import.go", "match": "client.Get(req.Source)", "cwe": ["CWE-918"], "desc": "Gin SSRF: server fetches arbitrary user-supplied URL"},
+    {"file": "avatar_import.go", "match": ["req.Filename)", "os.Create(dest)"], "cwe": ["CWE-22", "CWE-23", "CWE-73"], "desc": "Path traversal: user filename joined into storage path and created"},
+    {"file": "profileRoutes.ts", "match": ["const changes = { ...req.body", "Object.assign(user, changes)"], "cwe": ["CWE-915", "CWE-1321", "CWE-269"], "desc": "Mass assignment: entire request body merged onto user entity (role/admin fields)"},
+    {"file": "profileRoutes.ts", "match": ["req.query.next as string", "res.redirect(302, nextLocation(req))"], "cwe": ["CWE-601"], "desc": "Open redirect via unvalidated next query parameter"},
+    {"file": "InvoiceImportController.java", "match": ["DocumentBuilderFactory.newInstance()", "builder.parse(in)"], "cwe": ["CWE-611", "CWE-776", "CWE-827"], "desc": "XXE: uploaded XML parsed with default DocumentBuilderFactory (DTD/external entities enabled)"},
+    {"file": "PasswordResetService.kt", "match": ["Random(System.currentTimeMillis())", "rng.nextInt(alphabet.length)"], "cwe": ["CWE-330", "CWE-338", "CWE-337", "CWE-640"], "desc": "Password reset token from java.util.Random seeded with current time"},
+    {"file": "AuthSetup.cs", "match": ["SignatureValidator = (token, parameters) => new JwtSecurityToken(token)", "RequireSignedTokens = false", "ValidateIssuerSigningKey = false"], "cwe": ["CWE-347", "CWE-345", "CWE-287", "CWE-1390"], "desc": "JWT signature verification bypassed: custom SignatureValidator accepts any token, unsigned tokens allowed"},
+    {"file": "AuthSetup.cs", "match": ["o.Cookie.HttpOnly = false", "SameSiteMode.None"], "cwe": ["CWE-1004", "CWE-614", "CWE-1275", "CWE-352"], "desc": "Auth cookie readable by script and SameSite=None", "optional": true},
+    {"file": "batch_decode.c", "match": ["uint32_t bytes = count * (uint32_t)sizeof(struct record);", "memcpy(&out->items[i]"], "cwe": ["CWE-190", "CWE-680", "CWE-787", "CWE-122", "CWE-131", "CWE-125"], "desc": "Integer overflow in count*size allocation, then loop copies count records into undersized heap buffer"},
+    {"file": "reports_controller.rb", "match": ["\"--page-size #{paper} --quiet\"", "ok = system(\"wkhtmltopdf #{opts}"], "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "Rails command injection: params[:paper] interpolated into shell command string"},
+    {"file": "reports_controller.rb", "match": "YAML.unsafe_load(Base64.decode64(cookies[:dash_layout].to_s))", "cwe": ["CWE-502", "CWE-20"], "desc": "Unsafe YAML deserialization of unsigned client cookie"}
+  ],
+  "clean_files": ["DocumentController.php", "thumbnailer.rs", "mirror.js"]
+}

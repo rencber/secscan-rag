@@ -39,6 +39,8 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"\.objects\b[^\n]*\.get\s*\(\s*(pk|id)\s*=\s*\w+\s*\)", "Django object fetched by id without an owner filter", "CWE-639"),
+    (r"RequireSignedTokens\s*=\s*false|ValidateIssuerSigningKey\s*=\s*false|SignatureValidator\s*=\s*\(|ValidateIssuer\w*\s*=\s*false[^\n]*ValidateAudience\s*=\s*false", "JWT signature validation disabled", "CWE-347"),
     (r"\brand\.(New|Seed)\s*\(\s*(rand\.NewSource\s*\(\s*)?time\.Now\(\)|\bsrand\s*\(\s*time\s*\(", "math/rand seeded with the clock (predictable)", "CWE-338"),
     (r"(?i)\b\w*(key|secret|iv|salt)\w*\s*=\s*(Encoding\.\w+\.GetBytes|\"[^\"]*\"\.(getBytes|toByteArray|encode)|bytes\.fromhex|b)\s*\(?\s*[\"'][^\"']{8,}[\"']", "encryption key/secret written into the source", "CWE-798"),
     (r"<\?=\s*\$(?!\w*(esc|safe|clean|html))\w+(\[[^\]]+\])*\s*\?>|<\?php\s+echo\s+\$\w+(\[[^\]]+\])*\s*;?\s*\?>", "value echoed into HTML without escaping", "CWE-79"),
@@ -46,7 +48,7 @@ SINKS = [
     (r"(?i)\b(md5|sha1)\w*\.(ComputeHash|digest|update|hexdigest)\s*\([^)]*\b(pw|pwd|pass\w*|password\w*)\b|\b(hashlib\.(md5|sha1)|md5|sha1)\s*\(\s*(pw|pwd|pass\w*|password\w*)\b", "password hashed with a fast unsalted hash", "CWE-916"),
     (r"(?i)\b(order\s+by|group\s+by|limit|offset)\s+\$[a-z_]\w*", "SQL fragment taken from a PHP/shell variable", "CWE-89"),
     (r"\b\w+\.(Find|Get|Load|Fetch)\w*\(\s*(r\.Context\(\)|ctx|c\.Request\.Context\(\))\s*,\s*\w*[iI][dD]\s*\)", "object loaded by id from the URL (ownership checked?)", "CWE-639"),
-    (r"\.(Post|Get|Do|PostForm|Head|post|get|request)\s*\(\s*(req|body|input|payload|params|data|dto)\.\w*(url|URL|Url|callback|Callback|webhook|Webhook|endpoint|Endpoint|target|Target)\b", "server-side request to a URL taken from the request", "CWE-918"),
+    (r"\.(Post|Get|Do|PostForm|Head|post|get|request)\s*\(\s*(req|body|input|payload|params|data|dto)\.\w*(url|URL|Url|callback|Callback|webhook|Webhook|endpoint|Endpoint|target|Target|Source|source|Src|src|Link|link|Feed|feed|Image|image|Avatar|avatar)\b", "server-side request to a URL taken from the request", "CWE-918"),
     (r"(?<![\w.])Random\s*\(\s*(System\.(currentTimeMillis|nanoTime)|time|Date|DateTime|Environment\.TickCount|\d)", "non-cryptographic random generator with a guessable seed", "CWE-338"),
     (r"\.(set|assign|update|merge|fill|patch|updateAttributes|setAttributes)\s*\(\s*(req|request|ctx\.request)\.body\s*\)", "model updated directly from the request body (mass assignment)", "CWE-915"),
     (r"\$\"[^\"]*\(\w+=\*?\{[A-Za-z_]|\(\w+=\*?\"\s*\+\s*[a-z_]", "LDAP filter built from a variable", "CWE-90"),
@@ -223,6 +225,13 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
         return True   # allow-listed target
     if cwe in ("CWE-22", "CWE-23") and not re.search(r"(?i)path|file|open|read|write|dir|join|fs\.|File", code):
         return True   # no file-system operation on this line
+    if cwe == "CWE-89":
+        mm = re.findall(r"(?i)(?:order\s+by|group\s+by|limit|offset)\s+\$(\w+)(?:\s+\$(\w+))?", code)
+        if mm:
+            prev = "\n".join(lines[max(0, n - 12):n - 1])
+            names = [x for t in mm for x in t if x]
+            if names and all(re.search(r"\$" + v + r"\s*=\s*(self::|static::)?[A-Z_]+\[|\$" + v + r"\s*=[^;\n]*\?\s*['\"][\w ]*['\"]\s*:\s*['\"]|in_array\s*\(\s*\$" + v, prev) for v in names):
+                return True   # every SQL fragment comes from an allow-list
     if cwe == "CWE-129":
         m = re.search(r"\[\s*(\w+)\s*\(", code)
         if m and re.search(r"\b(unsigned(\s+(int|long|char))?|size_t|uint\d*_t)\s+\*?" + re.escape(m.group(1)) + r"\s*\(", "\n".join(lines)):
