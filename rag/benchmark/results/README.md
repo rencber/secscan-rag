@@ -32,3 +32,4 @@ python benchmark/evaluate.py --suite suite4 --report benchmark/results/report_su
 | `run_all_v16.log`, `run_suite10_v16.log`, `report_all_v16.json` | **Son sürüm (v16)**, 10 set: 179/179 |
 | `run_suite11_heldout.log`, `report_suite11_heldout.json` | suite11 ilk görüş (kör, hold-out, v16): 6/12 |
 | `run_s9_s11_v17.log`, `report_all_v17.json` | **Son sürüm (v17)**: 11 set 191/191 (1–8 v16 model ölçümü + statik kontrol, 9–11 v17 model ölçümü) |
+| `run_suite12_heldout.log`, `report_suite12_heldout.json` | suite12 ilk görüş (kör, hold-out, v17): 8/12 (teslim zip'inden sonra eklendi) |
