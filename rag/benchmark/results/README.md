@@ -7,7 +7,10 @@
 | `run_suite4_heldout.log` | suite4 ilk görüş (hold-out) |
 | `run_suite5_heldout.log` | suite5 ilk görüş (hold-out) |
 | `run_suite6_heldout.log`, `report_suite6_heldout.json` | suite6 ilk görüş (hold-out) |
-| `run_all_v9.log`, `report_all_v9.json`, `score_all_v9.md`, `report_suiteN_v9.json` | Son sürüm, suite1–5 hepsi birlikte |
+| `run_all_v9.log`, `report_all_v9.json`, `score_all_v9.md`, `report_suiteN_v9.json` | v9, suite1–5 |
+| `run_suite6_kb05.log` | suite6, 05_safe_vs_vulnerable eklendikten sonra (değişim yok: %36) |
+| `run_all_v10.log`, `report_all_v10.json`, `score_all_v10.md` | **Son sürüm (v10)**, suite1–5: 106/108 |
+| `run_suite6_v10.log`, `report_suite6_v10.json`, `score_suite6_v10.md` | **Son sürüm (v10)**, suite6: 14/14 |
 
 Var olan bir raporu yeniden puanlamak için (Ollama gerekmez):
 

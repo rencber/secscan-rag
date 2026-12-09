@@ -309,14 +309,16 @@ python benchmark/evaluate.py --suite suite6
 
 | Set | Zorunlu açık | İlk görüş (hold-out) | Son sürüm (ayarlanmış) |
 |---|---|---|---|
-| suite1 | 20 | %45 | %100 |
-| suite2 | 26 | – (ilk çalıştırmadan önce RECON kuralları bu sete bakılarak eklendi) | %100 |
-| suite3 | 25 | %32 | %88 |
-| suite4 (zor) | 23 | %70 | %91 |
-| suite5 (çok zor) | 14 | %50 | %93 |
-| suite6 | 14 | %36 | – (henüz ayarlanmadı) |
+| suite1 | 20 | %45 | 20/20 (%100) |
+| suite2 | 26 | – (RECON kuralları bu sete bakılarak yazıldı) | 26/26 (%100) |
+| suite3 | 25 | %32 | 24/25 (%96) |
+| suite4 (zor) | 23 | %70 | 22/23 (%96) |
+| suite5 (çok zor) | 14 | %50 | 14/14 (%100) |
+| suite6 (çok zor) | 14 | %36 | 14/14 (%100) |
+| **Toplam** | **122** | | **120/122 (%98)** |
 
-Temiz kontrol dosyalarında son sürümün yanlış alarm sayısı suite1–5'te 0'dır.
+Son sürümde: bulguların %96'sı doğru (precision), 19 temiz kontrol dosyasında toplam 2 yanlış alarm, 6 set bir arada yaklaşık 70 dakika (M2, 8 GB RAM).
+Kaçırılan 2 açık: `log_format.c` (strncat'e kalan alan yerine buffer boyutu verilmesi) ve `OrderReport.kt` (Kotlin `$` şablonuyla SQL).
 
 **Dürüst değerlendirme.** Bilinen açık sınıflarının bilinen kalıplarında (SQLi, komut enjeksiyonu, path traversal, deserialization, XXE, SSRF, zayıf kripto) tarayıcı güvenilirdir. Daha önce hiç görmediği kalıplarda başarı %30–70 arasındadır.
 Kaçırılan açıkların neredeyse tamamı RECON'un hiç aday çıkarmadığı satırlardır: 3B model aday satırı doğru değerlendiriyor ama açık uçlu HUNT turunda yeni açık bulması nadirdir.

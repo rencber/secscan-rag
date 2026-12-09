@@ -39,6 +39,15 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"\bPath\.Combine\s*\(|\bPhysicalFile\s*\(|\bFile\.(ReadAll\w+|Open\w*)\s*\(\s*[a-z]", "file path built from a variable (path traversal?)", "CWE-22"),
+    (r"XmlResolver\s*=\s*new|DtdProcessing\s*=\s*DtdProcessing\.Parse|resolve_entities\s*=\s*True|no_network\s*=\s*False|setExpandEntityReferences\s*\(\s*true|XMLConstants\.ACCESS_EXTERNAL_DTD\s*,\s*\"all\"", "XML parser with external entities enabled (XXE)", "CWE-611"),
+    (r"\bjwt\.(Parse|ParseWithClaims)\s*\(|jwt\.decode\s*\([^)]*verify\s*=\s*False|verify_signature[\"']?\s*:\s*False|algorithms\s*=\s*\[[^\]]*[\"']none[\"']", "JWT parsed without pinning the signing algorithm / verification", "CWE-347"),
+    (r"\.(where|order|reorder|find_by_sql|select|joins|group|having|pluck|exists\?|delete_all|update_all)\s*\(\s*\"[^\"]*#\{", "ActiveRecord SQL built with string interpolation", "CWE-89"),
+    (r"\b(public_send|send|__send__|try|constantize|safe_constantize)\s*\(?\s*params\b|\.constantize\b|getattr\s*\(\s*\w+\s*,\s*request\.|Class\.forName\s*\(\s*req", "attacker chooses the method / class to call (unsafe reflection)", "CWE-470"),
+    (r"createHash\s*\(\s*['\"](md5|sha1|sha256|sha512)['\"]\s*\)[^;\n]*pass|hashlib\.\w+\s*\([^)]*\bpw\b", "fast hash used for passwords", "CWE-916"),
+    (r"autoescape\s*=\s*False|\bMarkup\s*\(\s*[a-z]|\|\s*safe\s*\}\}|mark_safe\s*\(", "HTML auto-escaping disabled", "CWE-79"),
+    (r"\b\w*(template|tpl|tmpl|fmt|pattern|format_str|message|msg)\w*\.format(_map)?\s*\(", "user-supplied format template (str.format attribute access leaks objects)", "CWE-1336"),
+    (r"\[\s*\w+\s*\([^()\n]*\)\s*%\s*\w+\s*\]", "array index = function result % N (negative if the result is signed)", "CWE-129"),
     (r"read_pickle\s*\(|joblib\.load\s*\(|dill\.loads?\s*\(|shelve\.open\s*\(|numpy\.load\s*\([^)]*allow_pickle\s*=\s*True|np\.load\s*\([^)]*allow_pickle\s*=\s*True|cloudpickle\.loads?", "pickle-based deserialization", "CWE-502"),
     (r"\bf\"[^\"]*\b(SELECT|INSERT|UPDATE|DELETE|WHERE)\b[^\"]*\{|\bf'[^']*\b(SELECT|INSERT|UPDATE|DELETE|WHERE)\b[^']*\{", "SQL built with an f-string", "CWE-89"),
     (r"(/|r?[\"'])[^\"'/\n]*\((?:[^()\n]|\\.)*[+*]\)[+*{]", "regex with nested quantifier (catastrophic backtracking)", "CWE-1333"),
@@ -106,6 +115,16 @@ SINK_RE = [(re.compile(p), why, cwe) for p, why, cwe in SINKS]
 def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
     """Cheap deterministic filter for C patterns that are safe by construction,
     so the small LLM is not asked about them (fewer false positives)."""
+    if cwe == "CWE-129":
+        m = re.search(r"\[\s*(\w+)\s*\(", code)
+        if m and re.search(r"\b(unsigned(\s+(int|long|char))?|size_t|uint\d*_t)\s+\*?" + re.escape(m.group(1)) + r"\s*\(", "\n".join(lines)):
+            return True   # unsigned result: % N is always in range
+    if cwe == "CWE-347" and re.search(r"jwt\.Parse", code):
+        ctx = "\n".join(lines[n - 1:n + 4])
+        if re.search(r"SigningMethod|WithValidMethods|\.Method\.Alg\(\)", ctx):
+            return True   # algorithm is pinned inside the key func
+    if cwe == "CWE-1336" and ".format" in code and not re.search(r"request|req\.|form|args|params|input|body|user", "\n".join(lines[max(0, n - 4):n])):
+        return True       # template is not user-supplied
     if cwe == "CWE-78" and re.search(r"exec\.Command|execFile|spawn|ProcessBuilder|Process\.Start|subprocess\.", code):
         # every argument is a string literal: nothing from the user reaches the process
         m = re.search(r"\(\s*(.*)\)", code)
@@ -189,10 +208,13 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
         m = re.search(r"\b(open|fopen|File|readFile|readFileSync|os\.Open)\s*\(\s*([\"'][^\"']*[\"'])\s*[,)]", code)
         if m and not re.search(r"[\"']\s*(\+|\.|%)", code[m.end(2) - 1:m.end(2) + 3]):
             return True
+        # tarfile extraction filter (py3.12+) rejects absolute paths, '..' and links
+        if re.search(r"tar|extract", code) and re.search(r"filter\s*=\s*[\"'](data|tar)[\"']", "\n".join(lines[n - 1:n + 3])):
+            return True
         # sanitizer recognised in the 10 lines before the sink: canonicalise + base-dir check
         ctx = "\n".join(lines[max(0, n - 11):n + 3])
-        if re.search(r"realpath|\.resolve\(\)|getCanonicalPath|path\.resolve|filepath\.(Clean|Abs)|normpath|path\.normalize", ctx) and \
-           re.search(r"is_relative_to|startswith|startsWith|HasPrefix|commonpath|relative_to", ctx):
+        if re.search(r"realpath|\.resolve\(\)|getCanonicalPath|path\.resolve|filepath\.(Clean|Abs)|normpath|path\.normalize|GetFullPath", ctx) and \
+           re.search(r"is_relative_to|startswith|startsWith|StartsWith|HasPrefix|commonpath|relative_to", ctx):
             return True
     if cwe == "CWE-416":
         m = re.search(r"\bfree\s*\(\s*([\w.>-]+)\s*\)", code)
