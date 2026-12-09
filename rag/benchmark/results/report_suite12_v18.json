@@ -1,0 +1,172 @@
+[
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/InvoiceController.java",
+  "line": 22,
+  "cwe": "CWE-639",
+  "title": "IDOR via URL ID",
+  "severity": "high",
+  "evidence": "The invoice is fetched by its ID from the URL, and the ownership check is performed on the findById method. However, the ownership check is not enforced on the get method, which is a potential IDOR vulnerability.",
+  "fix": "Enforce ownership checks on every object access, such as adding a check for the user's ownership in the get method.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/InvoiceController.java",
+  "line": 29,
+  "cwe": "CWE-611",
+  "title": "XML External Entity (XXE) XXE",
+  "severity": "high",
+  "evidence": "The DocumentBuilderFactory.newInstance() call enables external entity resolution, which can lead to XML External Entity (XXE) attacks if not properly mitigated.",
+  "fix": "Disable external entity resolution by setting DocumentBuilderFactory.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true) before creating the DocumentBuilderFactory instance.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/InvoiceController.java",
+  "line": 31,
+  "cwe": "CWE-611",
+  "title": "XML External Entity (XXE)",
+  "severity": "high",
+  "evidence": "The XML parser is enabled to resolve external entities, which is a security risk if the input is not controlled or sanitized.",
+  "fix": "Disable external entity resolution by setting `dbf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\"` before creating the DocumentBuilder.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/PasswordResetController.cs",
+  "line": 22,
+  "cwe": "CWE-338",
+  "title": "Insecure Randomness",
+  "severity": "high",
+  "evidence": "The code uses a predictable random number generator by using the current Unix timestamp as seed, which is not secure.",
+  "fix": "Use a secure random number generator like `System.Security.Cryptography.RandomNumberGenerator.GetBytes()` instead of `Random`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/PasswordResetController.cs",
+  "line": 47,
+  "cwe": "CWE-916",
+  "title": "WeakPasswordHashing",
+  "severity": "high",
+  "evidence": "The password is hashed using MD5 without any salt or additional security measures, which is a vulnerable practice.",
+  "fix": "Use a secure hashing algorithm like bcrypt or PBKDF2 with a salt and multiple iterations.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/avatar_service.py",
+  "line": 21,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The request is made to an attacker-controlled URL which could potentially reach internal or unintended systems.",
+  "fix": "Validate and allow-list the hostnames in the request URL before making the request.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/avatar_service.py",
+  "line": 37,
+  "cwe": "CWE-502",
+  "title": "Insecure Deserialization",
+  "severity": "high",
+  "evidence": "The code deserializes the `raw` data from the request, which is attacker-controlled, without using a safe pattern (no SafeLoader is used).",
+  "fix": "Use `yaml.safe_load` instead of `yaml.load` to prevent deserialization of untrusted data.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/cart.php",
+  "line": 26,
+  "cwe": "CWE-89",
+  "title": "SQL Injection via User-Controlled Sort and Direction Parameters",
+  "severity": "high",
+  "evidence": "The SQL query includes user-controlled input ($sort and $dir) without parameterization, which can lead to SQL injection.",
+  "fix": "Parameterize the SQL query by using placeholders for $sort and $dir, e.g., `WHERE c.user_id = :uid ORDER BY :sort :dir` and bind the values using `$stmt->execute([':uid' => $uid, ':sort' => $sort, ':dir' => $dir]);`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/comments.ts",
+  "line": 15,
+  "cwe": "CWE-79",
+  "title": "XSS via Raw HTML",
+  "severity": "high",
+  "evidence": "The function `escapeText` is used to escape the text before setting it as innerHTML of a div, which is then returned and used in the `renderComment` function. However, the function `escapeText` only escapes the text and returns it as `innerHTML` of a div, which is not a safe pattern for XSS as it directly uses the input without any additional checks or escaping.",
+  "fix": "Replace the `escapeText` function with a safer method such as using a template literal or a safer escaping function that includes additional checks and escaping mechanisms.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/comments.ts",
+  "line": 22,
+  "cwe": "CWE-79",
+  "title": "Cross-Site Scripting (XSS) via HTML Injection",
+  "severity": "high",
+  "evidence": "The `escapeText` function is used to escape the `c.author` and `c.body` values before they are inserted into the HTML. However, the `escapeText` function itself is not a safe pattern for escaping HTML content, as it simply returns the innerHTML of a created div element, which is not parameterized and thus not safe.",
+  "fix": "Replace the `escapeText` function with a parameterized HTML escaping function, such as `html.escape` from `html-entities` package, to ensure that the values are properly escaped before being inserted into the HTML.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/documents_controller.rb",
+  "line": 13,
+  "cwe": "CWE-78",
+  "title": "OS Command Injection via User-Controlled Format String",
+  "severity": "high",
+  "evidence": "The command is constructed using user-controlled input (params[:format_to]) and the output of the command is used without any checks or sanitization.",
+  "fix": "Use `subprocess.run` with a list of arguments instead of a single string to prevent shell execution. Validate and sanitize the format string to prevent injection attacks.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/documents_controller.rb",
+  "line": 15,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via send_file",
+  "severity": "high",
+  "evidence": "The `send_file` method uses the `dest` variable which is derived from the `doc` object and `params[:format_to]` parameter. If `params[:format_to]` is manipulated by an attacker, it could lead to a path traversal vulnerability.",
+  "fix": "Resolve the `dest` path using `File.realpath` and ensure it does not exceed the base directory. Additionally, validate and sanitize the `params[:format_to]` input.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/documents_controller.rb",
+  "line": 23,
+  "cwe": "CWE-639",
+  "title": "IDOR (Insecure Direct Object Reference)",
+  "severity": "high",
+  "evidence": "The code fetches a document by a client-supplied ID without any checks to ensure the document belongs to the current user, allowing any authenticated user to access any document.",
+  "fix": "Add a check to ensure the document belongs to the current user before fetching it, e.g., `doc = Document.find(params[:id]).where(user_id: current_user.id).first`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/hello_proto.c",
+  "line": 27,
+  "cwe": "CWE-787",
+  "title": "Stack Buffer Overflow",
+  "severity": "high",
+  "evidence": "The `memcpy` function is used to copy `name_len` bytes from `payload + 4` to `s->name`, which is a fixed-size array. The length `name_len` is derived from the `payload` which is attacker-controlled.",
+  "fix": "Use `snprintf` or `strlcpy` to copy the string, ensuring the destination size is checked and bounded.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/plugin_install.go",
+  "line": 35,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via Form Value",
+  "severity": "high",
+  "evidence": "The code uses the `filepath.Base` function on attacker-controlled input (`r.FormValue(\"name\")`), which can lead to path traversal vulnerabilities if not properly sanitized.",
+  "fix": "Sanitize the input by ensuring it does not contain '..' or other traversal characters. Use `filepath.Clean` or `filepath.Join` with a safe base directory to prevent path traversal attacks.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/plugin_install.go",
+  "line": 37,
+  "cwe": "CWE-22",
+  "title": "Path Traversal",
+  "severity": "high",
+  "evidence": "The `filepath.Join(dest, entry.Name)` operation can result in a path traversal vulnerability if the `entry.Name` is manipulated by an attacker to include a path that leads outside the controlled directory.",
+  "fix": "Verify that `entry.Name` does not contain '..' or other traversal characters before joining with `dest`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite12/plugin_install.go",
+  "line": 47,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via Form Value",
+  "severity": "high",
+  "evidence": "The path to the file being written is constructed from the attacker-controlled input 'name' via `filepath.Base(r.FormValue(\"name\")).` and then combined with the `dest` directory. If the attacker-controlled input contains a path traversal sequence, the resulting path could lead outside the intended directory.",
+  "fix": "Ensure that the `dest` directory is properly sanitized and does not allow path traversal. For example, ensure that the `dest` directory is a subdirectory of a trusted directory and that the `name` form value is checked for path traversal sequences.",
+  "stage": "check"
+ }
+]

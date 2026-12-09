@@ -39,6 +39,9 @@ SKIP_DIRS = {".git", "node_modules", "venv", ".venv", "__pycache__", "dist", "bu
 
 # ----------------------------------------------------------------- step 1: recon tool
 SINKS = [
+    (r"\.(innerHTML|outerHTML)\s*\+?=\s*`[^`]*\$\{(?!\s*(escape\w*|esc\w*|sanitize\w*|DOMPurify\.\w+|encode\w*|String\(\w+\.id\))\s*\()", "HTML built from a template literal with unescaped values", "CWE-79"),
+    (r"(?i)\b(md5|sha1)\w*\.(ComputeHash|digest|update|hexdigest)\s*\([^)]*\b(pw|pwd|pass\w*|password\w*)\b|\b(hashlib\.(md5|sha1)|md5|sha1)\s*\(\s*(pw|pwd|pass\w*|password\w*)\b", "password hashed with a fast unsalted hash", "CWE-916"),
+    (r"(?i)\b(order\s+by|group\s+by|limit|offset)\s+\$[a-z_]\w*", "SQL fragment taken from a PHP/shell variable", "CWE-89"),
     (r"\b\w+\.(Find|Get|Load|Fetch)\w*\(\s*(r\.Context\(\)|ctx|c\.Request\.Context\(\))\s*,\s*\w*[iI][dD]\s*\)", "object loaded by id from the URL (ownership checked?)", "CWE-639"),
     (r"\.(Post|Get|Do|PostForm|Head|post|get|request)\s*\(\s*(req|body|input|payload|params|data|dto)\.\w*(url|URL|Url|callback|Callback|webhook|Webhook|endpoint|Endpoint|target|Target)\b", "server-side request to a URL taken from the request", "CWE-918"),
     (r"(?<![\w.])Random\s*\(\s*(System\.(currentTimeMillis|nanoTime)|time|Date|DateTime|Environment\.TickCount|\d)", "non-cryptographic random generator with a guessable seed", "CWE-338"),
@@ -46,7 +49,7 @@ SINKS = [
     (r"\$\"[^\"]*\(\w+=\*?\{[A-Za-z_]|\(\w+=\*?\"\s*\+\s*[a-z_]", "LDAP filter built from a variable", "CWE-90"),
     (r"(?i)\b(SECRET_KEY|secret_key|JWT_SECRET|jwt_secret|SESSION_SECRET|session_secret|signing_key|SIGNING_KEY)[\"']?\]?\s*[=:]\s*[\"'][^\"'\s]{8,}[\"']", "signing/session secret written into the source", "CWE-798"),
     (r"(?i)\bf[\"']\s*(order\s+by|group\s+by|limit|offset|where|and|or)\b[^\"'\n]*\{|[\"']\s*(order\s+by|group\s+by|limit)\s*[\"']\s*\+\s*[a-z_]|`[^`]*\b(order\s+by|group\s+by|limit)\s*\$\{", "SQL fragment (ORDER BY / WHERE / LIMIT) built from a variable", "CWE-89"),
-    (r"\b\w*(repo|Repo|repository|Repository|dao|Dao)\w*\.(findById|getById|findOne|getOne|get)\s*\(\s*\w+\s*\)", "object loaded by id from the URL (ownership checked?)", "CWE-639"),
+    (r"\b\w*(repo|Repo|repository|Repository|dao|Dao)\w*\.(findById|getById|findOne|getOne|get)\s*\(\s*\w+\s*\)|\b\w+\.(findById|getById|findByIdOrNull)\s*\(\s*\w*[iI]d\s*\)", "object loaded by id from the URL (ownership checked?)", "CWE-639"),
     (r"NetworkCredential\s*\(\s*\"[^\"]*\"\s*,\s*\"[^\"]{4,}\"|PasswordAuthentication\s*\(\s*\"[^\"]*\"\s*,\s*\"[^\"]{4,}\"|\.(setPassword|set_password)\s*\(\s*[\"'][^\"']{4,}[\"']|\bauth\s*=\s*\(\s*[\"'][^\"']+[\"']\s*,\s*[\"'][^\"']{4,}[\"']\s*\)", "credentials written into the source", "CWE-798"),
     (r"Access-Control-Allow-Origin[\"']?\s*[,:=]\s*\$?\w*(origin|Origin|ORIGIN)\b|Access-Control-Allow-Origin[^\n]*(req\.headers\.origin|request\.headers\[|HTTP_ORIGIN|Header\.Get\(\"Origin\"\))", "CORS: request Origin reflected (dangerous together with credentials)", "CWE-942"),
     (r"\bJWT\.decode\s*\([^)]*,\s*(nil|null|None|false|''|\"\")\s*,\s*false|\bjwt\.decode\s*\([^)]*verify\s*[:=]\s*(false|False)|\bjwt\.decode\s*\(\s*\w+\s*\)(?!\s*\.)|\bdecode_token\s*\([^)]*verify\s*=\s*False", "JWT decoded without signature verification", "CWE-347"),
@@ -183,7 +186,7 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
         return True   # Express path params are always strings: no operator injection
     if cwe == "CWE-639" and re.search(r"(?i)(user_?id|owner_?id|userID|ownerID)\b", code):
         return True   # query already constrained by the user
-    if cwe == "CWE-639" and re.search(r"(repo|Repo|repository|Repository|dao|Dao)\w*\.(findById|getById|findOne|getOne|get)\s*\(", code):
+    if cwe == "CWE-639" and re.search(r"(repo|Repo|repository|Repository|dao|Dao)\w*\.(findById|getById|findOne|getOne|get)\s*\(|\.(findById|getById|findByIdOrNull)\s*\(", code):
         ctx = "\n".join(lines[n - 1:n + 5])
         if re.search(r"(?i)owner|user\.get\w*Id\(\)|getUserId|userId\s*[!=]=|\.equals\(\s*user|forbidden|403|AccessDenied", ctx) or \
            not re.search(r"@(Get|Put|Delete|Patch|Post)Mapping|@(app|router)\.|\b(app|router)\.(get|put|delete|patch)|HttpGet|HttpPut|HttpDelete", "\n".join(lines[max(0, n - 4):n])):
@@ -205,6 +208,8 @@ def provably_safe(cwe: str, code: str, lines: list[str], n: int) -> bool:
         return True   # SQL parameter binding, no file access
     if cwe in ("CWE-416", "CWE-415") and re.search(r"\bfree\s*\(\s*\w+\s*\)\s*;\s*return\b", code):
         return True   # freed right before returning
+    if cwe in ("CWE-22", "CWE-23", "CWE-73") and re.search(r"BytesIO|StringIO|secure_filename\s*\(", code):
+        return True   # in-memory buffer / sanitised file name
     if cwe == "CWE-129":
         m = re.search(r"\[\s*(\w+)\s*\(", code)
         if m and re.search(r"\b(unsigned(\s+(int|long|char))?|size_t|uint\d*_t)\s+\*?" + re.escape(m.group(1)) + r"\s*\(", "\n".join(lines)):
