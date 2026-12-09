@@ -1,0 +1,522 @@
+[
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/CommentList.tsx",
+  "line": 33,
+  "cwe": "CWE-79",
+  "title": "Cross-Site Scripting (XSS) via Raw HTML",
+  "severity": "high",
+  "evidence": "The `formatBody` function is not specified in the provided code snippet, but the `dangerouslySetInnerHTML` method is used to insert raw HTML content into the DOM, which is a known XSS vulnerability if the input is not properly sanitized.",
+  "fix": "Sanitize the `c.body` content before using it with `dangerouslySetInnerHTML` or use a trusted `formatBody` function that ensures the input is safe.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/PasswordResetService.kt",
+  "line": 15,
+  "cwe": "CWE-798",
+  "title": "Hard-coded Credentials",
+  "severity": "critical",
+  "evidence": "The database credentials are hard-coded in the `connect` method, which is a direct sink for the attacker-controlled input.",
+  "fix": "Use environment variables or a secret manager to store the database credentials.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/PasswordResetService.kt",
+  "line": 19,
+  "cwe": "CWE-338",
+  "title": "Non-Cryptographic Random Generator",
+  "severity": "high",
+  "evidence": "The `Random` object is used to generate a token, which is not cryptographically secure and can be predictable or biased.",
+  "fix": "Replace `Random` with a secure random generator such as `java.security.SecureRandom` or `java.util.concurrent.ThreadLocalRandom`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/ReportController.java",
+  "line": 17,
+  "cwe": "CWE-611",
+  "title": "XML External Entity (XXE) Injection",
+  "severity": "high",
+  "evidence": "The DocumentBuilderFactory is being used to create a DocumentBuilder, which will then parse the input stream from the MultipartFile. This parsing could potentially enable external entity attacks if not properly sanitized.",
+  "fix": "Disable external entity resolution by setting the feature to false: `DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance(); dbf.setFeature('http://apache.org/xml/features/disallow-doctype-decl', true); DocumentBuilder builder = dbf.newDocumentBuilder();`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/ReportController.java",
+  "line": 20,
+  "cwe": "CWE-611",
+  "title": "XML External Entity (XXE)",
+  "severity": "high",
+  "evidence": "The XML parser is enabled by default, allowing external entities to be processed, which is a security risk.",
+  "fix": "Disable external entity resolution by setting `DocumentBuilderFactory.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true)` before creating the DocumentBuilder.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/ReportController.java",
+  "line": 32,
+  "cwe": "CWE-78",
+  "title": "Command Injection via Runtime.exec",
+  "severity": "high",
+  "evidence": "The code is executing a shell command with user-controlled input, which is a potential command injection vulnerability.",
+  "fix": "Use ProcessBuilder with an argument list instead of a single string command. For example: `Process p = new ProcessBuilder(\"sh\", \"-c\", \"wkhtmltopdf --page-size $paper $src $dst\").inheritIO().start();`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/admin_routes.ts",
+  "line": 34,
+  "cwe": "CWE-601",
+  "title": "OpenRedirect",
+  "severity": "high",
+  "evidence": "The redirect target is set based on the attacker-controlled `next` query parameter. If the attacker-controlled `next` parameter is a redirect to an external site, it could be exploited to perform an open redirect attack.",
+  "fix": "Validate and allow only relative paths for the `next` parameter, ensuring it does not start with a double slash or contain an external origin.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/api_controllers.rb",
+  "line": 10,
+  "cwe": "CWE-347",
+  "title": "JWT Signature Verification",
+  "severity": "high",
+  "evidence": "The JWT is decoded without verifying the signature, allowing the attacker to manipulate the token and bypass authentication.",
+  "fix": "Pin the algorithm server-side: `JWT.decode(token, key, algorithms=['RS256'])`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/invoice_export.py",
+  "line": 19,
+  "cwe": "CWE-89",
+  "title": "SQL Injection via User-Controlled Inputs",
+  "severity": "high",
+  "evidence": "The SQL query is constructed by concatenating user-controlled inputs (sort and direction) with fixed strings, which can lead to SQL injection if the inputs are manipulated by an attacker.",
+  "fix": "Use parameterized queries to prevent SQL injection. For example: `text('SELECT * FROM users WHERE id = :id')` instead of concatenating user inputs.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/invoice_export.py",
+  "line": 31,
+  "cwe": "CWE-367",
+  "title": "TOCTOU Race Condition",
+  "severity": "high",
+  "evidence": "The code checks if the file exists before attempting to read it, which can lead to a race condition where a file could be created between the check and the read, potentially leading to a race condition.",
+  "fix": "Use a lock or a file lock to ensure that the file is not modified between the check and the read.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/invoice_export.py",
+  "line": 33,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via send_file",
+  "severity": "high",
+  "evidence": "The path to the file being returned is constructed from the attacker-controlled `name` parameter, which can be manipulated to include arbitrary paths.",
+  "fix": "Use `os.path.abspath(full)` to ensure the full path is absolute and does not allow path traversal. Additionally, validate the `name` parameter to ensure it does not contain any malicious paths.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/notes.php",
+  "line": 13,
+  "cwe": "CWE-502",
+  "title": "Insecure Deserialization",
+  "severity": "high",
+  "evidence": "The code is deserializing a string that comes from the `$_COOKIE` superglobal, which is attacker-controlled input.",
+  "fix": "Replace `unserialize` with `json_decode` and ensure the data is validated and sanitized.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/rawimg.c",
+  "line": 26,
+  "cwe": "CWE-134",
+  "title": "Uncontrolled Format String",
+  "severity": "high",
+  "evidence": "The `syslog(LOG_INFO, hdr.label);` call uses the `hdr.label` variable as the format string, which is not a string literal. This means the format string is derived from user-controlled input (since `hdr.label` is set in line 25 with user data).",
+  "fix": "Replace `syslog(LOG_INFO, hdr.label);` with `syslog(LOG_INFO, \"%s\", hdr.label);`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/rawimg.c",
+  "line": 28,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Image Header Calculation",
+  "severity": "high",
+  "evidence": "The multiplication of hdr.width and hdr.height can result in an overflow, leading to a size that is too small for the allocation in line 33, resulting in a buffer overflow.",
+  "fix": "Use unsigned types for width and height, and ensure that the multiplication does not overflow by checking for overflow conditions.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/rawimg.c",
+  "line": 35,
+  "cwe": "CWE-416",
+  "title": "Use After Free",
+  "severity": "high",
+  "evidence": "The function `free(pixels);` is called inside a loop where `fread` is used to read data into `pixels`. If the loop is not properly controlled and the data is read correctly, the `free` call might be vulnerable to a use-after-free if the loop is not properly guarded against the possibility of `fread` failing or not reading the expected amount of data.",
+  "fix": "Ensure that the loop is properly guarded against the possibility of `fread` failing or not reading the expected amount of data, and consider using a safe pattern like bounds checking or parameterized queries if applicable.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/transfer.go",
+  "line": 26,
+  "cwe": "CWE-639",
+  "title": "IDOR via Request Body",
+  "severity": "high",
+  "evidence": "The object/account id is taken directly from the request body and used in a query without an ownership check, allowing any user to read any account balance.",
+  "fix": "Add an ownership check to ensure the account ID belongs to the current user before querying the balance.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/transfer.go",
+  "line": 31,
+  "cwe": "CWE-1284",
+  "title": "Unchecked Client-Supplied Amount",
+  "severity": "high",
+  "evidence": "The client-supplied `req.Amount` is used as an index to access the `balance` variable without a positive value check, which could lead to negative balance updates and potential account manipulation.",
+  "fix": "Add a check to ensure `balance` is greater than `req.Amount` before accessing it, e.g., `if balance > req.Amount { ... }`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/transfer.go",
+  "line": 36,
+  "cwe": "CWE-639",
+  "title": "IDOR via Attacker-Controlled Account ID",
+  "severity": "high",
+  "evidence": "The account ID is taken directly from the request body, which is attacker-controlled, and no ownership check is performed before the query execution.",
+  "fix": "Add an ownership check before using the account ID in the SQL query, ensuring the account belongs to the current user.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/transfer.go",
+  "line": 36,
+  "cwe": "CWE-1284",
+  "title": "Unchecked Client-Supplied Amount in SQL Query",
+  "severity": "high",
+  "evidence": "The client-supplied `req.Amount` is used in the SQL query without a positive value check, which is a potential risk for SQL injection and negative value issues.",
+  "fix": "Add a positive value check before using `req.Amount` in the SQL query, e.g., `if req.Amount > 0 { ... }`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/transfer.go",
+  "line": 40,
+  "cwe": "CWE-1284",
+  "title": "Unchecked Amount in SQL Query",
+  "severity": "high",
+  "evidence": "The amount is used in the SQL query without a positive value check, which could allow the attacker to provide a negative amount, leading to incorrect balance updates.",
+  "fix": "Add a positive value check before using the amount in the SQL query, e.g., `if req.Amount > 0 { ... }`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/transfer.go",
+  "line": 42,
+  "cwe": "CWE-1284",
+  "title": "Unchecked Input Amount and Account IDs",
+  "severity": "high",
+  "evidence": "The amount and account IDs are used directly from the request without a positive value check, which could allow an attacker to provide negative amounts or account IDs, leading to invalid database operations.",
+  "fix": "Add a check to ensure that the amount is greater than zero and that the account IDs are valid and non-negative.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/webhooks.js",
+  "line": 12,
+  "cwe": "CWE-942",
+  "title": "CORS-Allow-Origin-Reflecting",
+  "severity": "high",
+  "evidence": "The request origin is being set in the response headers, which can be manipulated by the attacker if they control the request.",
+  "fix": "Do not set 'Access-Control-Allow-Origin' based on the request header. Use an allow-list of trusted origins or a wildcard (*) if necessary.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite9/webhooks.js",
+  "line": 35,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The `axios.post` call in line 35 sends an HTTP request to the `hook.url` which is provided by the user (`req.body.url` in line 25). This URL can be manipulated by an attacker to perform unintended actions.",
+  "fix": "Validate and allow-list the `hook.url` to ensure it does not contain internal or malicious URLs.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/PasswordResetService.cs",
+  "line": 11,
+  "cwe": "CWE-338",
+  "title": "InsecureRandomness",
+  "severity": "high",
+  "evidence": "The random generator is used to create a token or session ID, which is a potential security risk if not properly secured.",
+  "fix": "Use a CSPRNG like `System.Security.Cryptography.RandomNumberGenerator` instead of `Random` for generating tokens and session IDs.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/PasswordResetService.cs",
+  "line": 29,
+  "cwe": "CWE-798",
+  "title": "Hard-coded Credentials",
+  "severity": "low",
+  "evidence": "The static tool flagged the line where the SMTP credentials are set. The attacker-controlled input sources in the file are not provided, so we assume no attacker-controlled input affects this line.",
+  "fix": "Use environment variables or a secure vault to store the SMTP credentials.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/ReportController.java",
+  "line": 21,
+  "cwe": "CWE-611",
+  "title": "XML External Entity (XXE) Vulnerability",
+  "severity": "high",
+  "evidence": "The DocumentBuilderFactory is being used to create a DocumentBuilder, which will then parse the input file. This parsing process is vulnerable to XML External Entity (XXE) attacks if external entities are not disabled.",
+  "fix": "Disable external entities by setting the feature to false, e.g., `DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance(); dbf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/ReportController.java",
+  "line": 23,
+  "cwe": "CWE-611",
+  "title": "XML External Entity (XXE) Attack",
+  "severity": "high",
+  "evidence": "The XML parser is enabled to resolve external entities, which can lead to XML External Entity (XXE) attacks if the input is not properly sanitized.",
+  "fix": "Disable external entity resolution by setting `dbf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true)` before creating the DocumentBuilder.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/ReportController.java",
+  "line": 25,
+  "cwe": "CWE-434",
+  "title": "Unrestricted File Upload",
+  "severity": "critical",
+  "evidence": "The file uploaded by the user is saved with the user's filename in the web root directory without any checks, which is a security risk.",
+  "fix": "Validate and sanitize the uploaded file before saving it, ensure it has a valid extension and is not executable, and save it in a non-web-root directory.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/ReportController.java",
+  "line": 31,
+  "cwe": "CWE-639",
+  "title": "IDOR (Insecure Direct Object Reference)",
+  "severity": "high",
+  "evidence": "The object is fetched by an ID from the URL without checking if it belongs to the current user.",
+  "fix": "Enforce ownership checks on every object access; server-side role checks; deny by default.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/avatarProxy.js",
+  "line": 8,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The `axios.get` request is made with the attacker-controlled `src` parameter, which can be manipulated to reach internal or external resources.",
+  "fix": "Validate and allow-list the `src` parameter to ensure it does not contain internal or external IP addresses or URLs.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/avatarProxy.js",
+  "line": 26,
+  "cwe": "CWE-79",
+  "title": "Cross-Site Scripting (XSS) via Unescaped URL",
+  "severity": "high",
+  "evidence": "The `src` variable is used in an HTML string that will be sent to the client, which is a potential XSS vulnerability if `src` is not properly sanitized.",
+  "fix": "Sanitize the `src` variable before using it in the HTML string. For example, use a library like DOMPurify to sanitize the HTML content.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/cart_controller.rb",
+  "line": 27,
+  "cwe": "CWE-502",
+  "title": "Insecure Deserialization",
+  "severity": "high",
+  "evidence": "The code deserializes a string that is Base64 decoded and passed in from the cookie, which is considered attacker-controlled input.",
+  "fix": "Replace the `Marshal.load` call with a JSON-based deserialization, such as `JSON.parse(Base64.decode64(raw))`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/invoice_export.py",
+  "line": 24,
+  "cwe": "CWE-89",
+  "title": "SQL built by string interpolation",
+  "severity": "high",
+  "evidence": "",
+  "fix": "",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/restore.go",
+  "line": 20,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via File Name",
+  "severity": "high",
+  "evidence": "The `filepath.Join(dest, f.Name)` function concatenates the destination directory with the file name from the archive, which could lead to path traversal if the file name contains a path component that is not controlled by the application.",
+  "fix": "Use `filepath.Clean(f.Name)` to ensure the file name does not contain any path components before joining with the destination directory.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/restore.go",
+  "line": 26,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via Label Parameter",
+  "severity": "high",
+  "evidence": "The file path used in the `os.Create(target)` call is derived from the attacker-controlled input `r.URL.Query().Get(\"label\")` combined with the `dest` directory, which can lead to path traversal if the `label` contains a path component.",
+  "fix": "Validate and sanitize the `label` parameter to ensure it does not contain any path components before using it in the file path.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/restore.go",
+  "line": 32,
+  "cwe": "CWE-78",
+  "title": "OS_Command_Injection",
+  "severity": "high",
+  "evidence": "The command string includes user-controlled input (`label`), which is concatenated directly into the command without any validation or escaping.",
+  "fix": "Use a parameterized command string, e.g., `cmd := exec.Command(\"sh\", \"-c\", fmt.Sprintf(\"tar czf /var/backups/snap.tgz -C %s . && logger restored %s\", dest, label))`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/telemetry.c",
+  "line": 29,
+  "cwe": "CWE-787",
+  "title": "Stack Buffer Overflow",
+  "severity": "high",
+  "evidence": "The `memcpy` function is used to copy `total` bytes from `buf` to `out->body`, but the length `total` is determined by the `recv` call which may be controlled by the attacker.",
+  "fix": "Use `strlcpy` or `snprintf` to ensure the copy does not overflow the destination buffer.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite10/webhookAuth.ts",
+  "line": 18,
+  "cwe": "CWE-347",
+  "title": "Unverified JWT Decoding",
+  "severity": "high",
+  "evidence": "The JWT is decoded without verifying the signature, allowing an attacker to manipulate the token and bypass authentication.",
+  "fix": "Pin the algorithm server-side: `jwt.decode(token, key, algorithms=['RS256'])`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/DirectoryController.cs",
+  "line": 20,
+  "cwe": "CWE-90",
+  "title": "LDAP Injection",
+  "severity": "high",
+  "evidence": "The LDAP filter is constructed using a variable `dept` and `q` which are attacker-controlled inputs. This construction is vulnerable to LDAP Injection (CWE-90).",
+  "fix": "Use parameterized queries for the LDAP filter construction. For example, use `DirectorySearcher.Filter` with parameterized queries or use a library that supports parameterized LDAP queries.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/PasswordResetService.kt",
+  "line": 12,
+  "cwe": "CWE-338",
+  "title": "Predictable Random Generator",
+  "severity": "high",
+  "evidence": "The `Random(System.currentTimeMillis())` function uses the current time as a seed, which is predictable and thus can be guessed by an attacker, leading to predictable reset codes.",
+  "fix": "Replace `Random(System.currentTimeMillis())` with a secure random generator such as `java.security.SecureRandom` or `java.util.concurrent.ThreadLocalRandom`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/account.ts",
+  "line": 17,
+  "cwe": "CWE-915",
+  "title": "Mass Assignment and Prototype Pollution",
+  "severity": "high",
+  "evidence": "The `user.set(req.body)` call directly updates the user object with properties from the request body, bypassing any validation or sanitization, which can lead to prototype pollution and mass assignment vulnerabilities.",
+  "fix": "Restrict the properties that can be set on the user object, for example by using a whitelist of allowed fields or implementing a custom set method that only accepts whitelisted properties.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/cards.py",
+  "line": 4,
+  "cwe": "CWE-798",
+  "title": "Hard-coded Secret",
+  "severity": "low",
+  "evidence": "The SECRET_KEY is set to a hardcoded value which is used for session signing and encryption. This value is not derived from any attacker-controlled input and is not a secret as per the CWE-798 definition.",
+  "fix": "Use an environment variable or a secret management service to store and retrieve the SECRET_KEY.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/cards.py",
+  "line": 24,
+  "cwe": "CWE-1336",
+  "title": "Server-Side Template Injection (SSTI)",
+  "severity": "high",
+  "evidence": "The template string is built at runtime using user-supplied input (note), which is a potential SSTI vulnerability.",
+  "fix": "Pass user data as variables: `return render_template_string(body, note=note)`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/cards.py",
+  "line": 31,
+  "cwe": "CWE-1336",
+  "title": "Server-Side Template Injection (SSTI)",
+  "severity": "high",
+  "evidence": "The template string is built at runtime using user-controlled input (csrf), which can lead to Server-Side Template Injection (SSTI).",
+  "fix": "Ensure that user-supplied data is not used to build template strings. Use a fixed template for rendering.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/feed_import.php",
+  "line": 11,
+  "cwe": "CWE-611",
+  "title": "XML External Entity (XXE)",
+  "severity": "high",
+  "evidence": "The XML parser is loading the XML data with external entities enabled, which is a security risk.",
+  "fix": "Disable external entities by setting `LIBXML_NOENT` flag, e.g., `if (!$doc->loadXML($xml, LIBXML_NOENT)) {`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/invoices.go",
+  "line": 32,
+  "cwe": "CWE-639",
+  "title": "IDOR via URL Query Parameter",
+  "severity": "high",
+  "evidence": "The `FindInvoice` method in the `store` struct is called with the `id` parameter, which is obtained from the URL query. Since the `id` is obtained from the URL, it is attacker-controlled. The `FindInvoice` method does not appear to have any additional checks to ensure that the `id` belongs to the current user, making it vulnerable to IDOR (Insecure Direct Object Reference).",
+  "fix": "Add a check to ensure that the `id` belongs to the current user before calling `FindInvoice`. For example, `if !currentUserID(r) { return }` before calling `FindInvoice`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/invoices.go",
+  "line": 55,
+  "cwe": "CWE-918",
+  "title": "Server-Side Request Forgery (SSRF)",
+  "severity": "high",
+  "evidence": "The URL in `req.Callback` is set by the user and can be manipulated to make a request to any URL controlled by the attacker.",
+  "fix": "Validate and allow-list the `req.Callback` to ensure it only points to trusted endpoints.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/records.c",
+  "line": 17,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Buffer Allocation",
+  "severity": "high",
+  "evidence": "The multiplication of `count` (which is attacker-controlled) with the fixed-width integer `sizeof(struct record)` can result in an overflow, leading to a buffer overflow if `count` is large enough to cause the multiplication to wrap around.",
+  "fix": "Use unsigned `size_t` for the multiplication, and ensure that the result is checked against the maximum value of `size_t` to prevent overflow. For example, `uint32_t bytes = (uint32_t)count * (uint32_t)sizeof(struct record); if (bytes > UINT32_MAX / sizeof(struct record)) return; bytes = (uint32_t)count * (uint32_t)sizeof(struct record);`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/records.c",
+  "line": 28,
+  "cwe": "CWE-787",
+  "title": "Out-of-bounds Write",
+  "severity": "high",
+  "evidence": "The memcpy function is used to copy a portion of the buffer `buf` to the `name` field of the `recs` array. The length of the copy is determined by the variable `copy`, which is set to the minimum of `nlen` (the length of the name field) and the length of the data in `buf` at the `off` offset. However, the length of the data in `buf` is not checked against the buffer size of `recs[i].name`.",
+  "fix": "Add a check to ensure that the length of the data to be copied (`copy`) does not exceed the size of the `name` field in `recs[i]`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/reports_controller.rb",
+  "line": 12,
+  "cwe": "CWE-78",
+  "title": "OS_Command_Injection",
+  "severity": "high",
+  "evidence": "The shell command execution is directly passed the user-controlled `params[:title]` and `report_url(report)` without any validation or escaping, which can lead to an OS Command Injection attack.",
+  "fix": "Use `subprocess.run` with a list of arguments instead of a single string to prevent shell execution. Validate and sanitize `params[:title]` and `report_url(report)` before constructing the command.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/reports_controller.rb",
+  "line": 14,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via report_url",
+  "severity": "high",
+  "evidence": "The file path `out` is constructed using `report_url(report)` and `report.id`, which could potentially be manipulated by an attacker to include arbitrary paths.",
+  "fix": "Validate and sanitize the `report_url(report)` and ensure it does not include relative paths or directory traversal characters.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/reports_controller.rb",
+  "line": 22,
+  "cwe": "CWE-601",
+  "title": "Open Redirect",
+  "severity": "high",
+  "evidence": "The redirect target is derived from the attacker-controlled `params[:return_to]` which can be manipulated by an attacker to redirect to an arbitrary URL.",
+  "fix": "Validate and allow only relative paths for `params[:return_to]` and ensure the redirect target matches the allowed hosts.",
+  "stage": "check"
+ }
+]

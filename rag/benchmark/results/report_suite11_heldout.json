@@ -1,0 +1,122 @@
+[
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/DocumentController.java",
+  "line": 27,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via SQL Injection",
+  "severity": "high",
+  "evidence": "The attacker-controlled input 'principal.getName()' is used as a parameter in the SQL query, which can lead to path traversal if the input is not properly sanitized or validated.",
+  "fix": "Sanitize and validate the input 'principal.getName()' before using it in the SQL query to prevent path traversal attacks.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/cards.py",
+  "line": 14,
+  "cwe": "CWE-601",
+  "title": "OpenRedirect",
+  "severity": "high",
+  "evidence": "The redirect target is taken from user input without any allow-listing of relative paths, making it vulnerable to Open Redirect.",
+  "fix": "Implement an allow-list of trusted origins for redirect destinations, e.g., `ALLOWED_REDIRECTS = [url_for('compose')]` and ensure the redirect target is checked against this list.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/cards.py",
+  "line": 24,
+  "cwe": "CWE-1336",
+  "title": "Server-Side Template Injection (SSTI)",
+  "severity": "high",
+  "evidence": "The template string is built at runtime using user-supplied input (note), which is a potential SSTI vulnerability.",
+  "fix": "Pass user data as variables: `return render_template_string(body, note=note)`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/cards.py",
+  "line": 31,
+  "cwe": "CWE-1336",
+  "title": "Server-Side Template Injection (SSTI)",
+  "severity": "high",
+  "evidence": "The template string is built at runtime using user-controlled input (csrf), which can lead to Server-Side Template Injection (SSTI).",
+  "fix": "Ensure that user-supplied data is not used to build template strings. Use a fixed template for rendering.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/feed_import.php",
+  "line": 11,
+  "cwe": "CWE-611",
+  "title": "XML External Entity (XXE)",
+  "severity": "high",
+  "evidence": "The XML parser is loading the XML data with external entities enabled, which is a security risk.",
+  "fix": "Disable external entities by setting `LIBXML_NOENT` flag, e.g., `if (!$doc->loadXML($xml, LIBXML_NOENT)) {`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/records.c",
+  "line": 17,
+  "cwe": "CWE-190",
+  "title": "Integer Overflow in Buffer Allocation",
+  "severity": "high",
+  "evidence": "The multiplication of `count` (which is attacker-controlled) with the fixed-width integer `sizeof(struct record)` can result in an overflow, leading to a buffer overflow if `count` is large enough to cause the multiplication to wrap around.",
+  "fix": "Use unsigned `size_t` for the multiplication, and ensure that the result is checked against the maximum value of `size_t` to prevent overflow. For example, `uint32_t bytes = (uint32_t)count * (uint32_t)sizeof(struct record); if (bytes > UINT32_MAX / sizeof(struct record)) return; bytes = (uint32_t)count * (uint32_t)sizeof(struct record);`",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/records.c",
+  "line": 22,
+  "cwe": "CWE-416",
+  "title": "Use After Free in Records Parsing",
+  "severity": "high",
+  "evidence": "The function `free(recs);` is called if the offset `off` exceeds the buffer length `len` on line 22. This could lead to a use-after-free vulnerability if the `recs` array is freed again after the check.",
+  "fix": "Ensure that `recs` is not freed again after the check on line 22. For example, by setting `recs` to NULL or returning NULL instead of freeing it.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/records.c",
+  "line": 26,
+  "cwe": "CWE-416",
+  "title": "Use After Free in Records Parsing",
+  "severity": "high",
+  "evidence": "The function `parse_records` allocates memory for `recs` and then iterates over the input buffer to read and copy data into `recs`. If the input buffer is corrupted or manipulated by an attacker, the function may attempt to access memory that has already been freed, leading to a use-after-free vulnerability.",
+  "fix": "Ensure that `recs` is only freed once and only after all data has been copied into it. Add a check to ensure that the input buffer is not corrupted before attempting to access the freed memory.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/records.c",
+  "line": 28,
+  "cwe": "CWE-787",
+  "title": "Out-of-bounds Write",
+  "severity": "high",
+  "evidence": "The memcpy function is used to copy a portion of the buffer `buf` to the `name` field of the `recs` array. The length of the copy is determined by the variable `copy`, which is set to the minimum of `nlen` (the length of the name field) and the length of the data in `buf` at the `off` offset. However, the length of the data in `buf` is not checked against the buffer size of `recs[i].name`.",
+  "fix": "Add a check to ensure that the length of the data to be copied (`copy`) does not exceed the size of the `name` field in `recs[i]`.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/reports_controller.rb",
+  "line": 12,
+  "cwe": "CWE-78",
+  "title": "OS_Command_Injection",
+  "severity": "high",
+  "evidence": "The shell command execution is directly passed the user-controlled `params[:title]` and `report_url(report)` without any validation or escaping, which can lead to an OS Command Injection attack.",
+  "fix": "Use `subprocess.run` with a list of arguments instead of a single string to prevent shell execution. Validate and sanitize `params[:title]` and `report_url(report)` before constructing the command.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/reports_controller.rb",
+  "line": 14,
+  "cwe": "CWE-22",
+  "title": "Path Traversal via report_url",
+  "severity": "high",
+  "evidence": "The file path `out` is constructed using `report_url(report)` and `report.id`, which could potentially be manipulated by an attacker to include arbitrary paths.",
+  "fix": "Validate and sanitize the `report_url(report)` and ensure it does not include relative paths or directory traversal characters.",
+  "stage": "check"
+ },
+ {
+  "file": "/Users/yigitakcay/Library/Application Support/Claude/scratch-workspaces/095c9a85-b455-440e-a93d-47c560c12e19/d7b2d22f-fd18-4968-9c20-5768dad15d89/scratch-2026-12-08-d66a00/secscan-rag/rag/benchmark/suite11/reports_controller.rb",
+  "line": 22,
+  "cwe": "CWE-601",
+  "title": "Open Redirect",
+  "severity": "high",
+  "evidence": "The redirect target is derived from the attacker-controlled `params[:return_to]` which can be manipulated by an attacker to redirect to an arbitrary URL.",
+  "fix": "Validate and allow only relative paths for `params[:return_to]` and ensure the redirect target matches the allowed hosts.",
+  "stage": "check"
+ }
+]

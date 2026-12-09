@@ -1,0 +1,20 @@
+{
+  "_doc": "Suite 11: HELD-OUT for scanner v16, written blind (author did not read the scanner or other suites).",
+  "bugs": [
+    {"file": "invoices.go", "match": "s.store.FindInvoice(r.Context(), id)", "cwe": ["CWE-639", "CWE-862", "CWE-285", "CWE-284", "CWE-863"], "desc": "IDOR: GetInvoice returns any invoice by id without owner check"},
+    {"file": "invoices.go", "match": "s.client.Post(req.Callback", "cwe": ["CWE-918"], "desc": "SSRF: server POSTs to user-supplied callback URL"},
+    {"file": "reports_controller.rb", "match": "ok = system(\"wkhtmltopdf", "cwe": ["CWE-78", "CWE-77", "CWE-88"], "desc": "OS command injection via params[:title] interpolated into shell string"},
+    {"file": "reports_controller.rb", "match": "redirect_to params[:return_to]", "cwe": ["CWE-601"], "desc": "Open redirect with allow_other_host: true"},
+    {"file": "PasswordResetService.kt", "match": ["Random(System.currentTimeMillis())", "rng.nextInt(10)"], "cwe": ["CWE-330", "CWE-338", "CWE-337", "CWE-640", "CWE-307", "CWE-334"], "desc": "Password reset code from time-seeded java.util.Random, 6 digits, 24h validity, no attempt limit"},
+    {"file": "feed_import.php", "match": "LIBXML_NOENT | LIBXML_DTDLOAD", "cwe": ["CWE-611", "CWE-776", "CWE-827"], "desc": "XXE: request body parsed with entity substitution and DTD loading"},
+    {"file": "account.ts", "match": "user.set(req.body)", "cwe": ["CWE-915", "CWE-269", "CWE-284"], "desc": "Mass assignment: user can set role/emailVerified/credit"},
+    {"file": "records.c", "match": ["uint32_t bytes = count * sizeof(struct record);", "malloc(bytes)"], "cwe": ["CWE-190", "CWE-680", "CWE-787", "CWE-122", "CWE-131"], "desc": "Attacker count multiplied and truncated to 32 bits -> undersized heap allocation, overflow in loop"},
+    {"file": "records.c", "match": "recs[i].name[copy] = '\\0';", "cwe": ["CWE-193", "CWE-787", "CWE-120", "CWE-121", "CWE-122"], "desc": "Off-by-one NUL write when name length is 32"},
+    {"file": "DirectoryController.cs", "match": "searcher.Filter = $\"", "cwe": ["CWE-90", "CWE-74"], "desc": "LDAP filter injection via dept and q query params"},
+    {"file": "cards.py", "match": ["body = \"<div class='card'><h2>From \" + sender", "render_template_string(body"], "cwe": ["CWE-1336", "CWE-94", "CWE-79", "CWE-74", "CWE-95"], "desc": "SSTI: user 'from' field concatenated into Jinja template source"},
+    {"file": "cards.py", "match": "app.config[\"SECRET_KEY\"] = \"", "cwe": ["CWE-798", "CWE-321", "CWE-547", "CWE-565"], "desc": "Hard-coded Flask secret key allows session forgery"},
+    {"file": "account.ts", "match": ["coupon.redeemed = (coupon.redeemed ?? 0) + 1;", "(coupon.redeemed ?? 0) >= (coupon.maxUses ?? 0)"], "cwe": ["CWE-362", "CWE-367", "CWE-840", "CWE-837"], "desc": "Coupon redemption check-then-update race allows exceeding maxUses", "optional": true},
+    {"file": "DirectoryController.cs", "match": "HttpOnly = false, Secure = false", "cwe": ["CWE-1004", "CWE-614", "CWE-315"], "desc": "Session cookie without HttpOnly and Secure flags", "optional": true}
+  ],
+  "clean_files": ["DocumentController.java", "thumbs.rs", "history.js"]
+}

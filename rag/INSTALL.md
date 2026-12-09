@@ -289,7 +289,7 @@ Sıfır gün tespiti neden çalışıyor: Bilgi tabanı CVE imzaları yerine **z
 
 ## Sıfır gün benchmark'ı (internetsiz)
 
-`benchmark/` klasöründe 10 sıfır gün test seti var: 140 kaynak dosya, 179 zorunlu açık, 34 temiz kontrol dosyası, 13 dil (C, C++, C#, Go, Java, JavaScript, TypeScript, Kotlin, PHP, Python, Ruby, Rust, Swift). Ayrıca NIST Juliet'ten 39 dosyalık bir bilinen-açık seti var.
+`benchmark/` klasöründe 11 sıfır gün test seti var: 151 kaynak dosya, 191 zorunlu açık, 37 temiz kontrol dosyası, 13 dil (C, C++, C#, Go, Java, JavaScript, TypeScript, Kotlin, PHP, Python, Ruby, Rust, Swift). Ayrıca NIST Juliet'ten 39 dosyalık bir bilinen-açık seti var.
 Açıkların hiçbiri gerçek bir CVE değil; hepsi bu proje için yazılmış, modelin eğitiminde görmüş olamayacağı kodlardır. Ayrıntı: `benchmark/README.md`.
 
 ```bash
@@ -321,10 +321,11 @@ Kayıtlı bir raporu Ollama olmadan yeniden puanlamak için: `python benchmark/e
 | suite8 (kör yazıldı, en zor) | 15 | %40 | 15/15 |
 | suite9 (kör yazıldı, günlük kod incelemesi karışımı) | 15 | **%60** | 15/15 |
 | suite10 (kör yazıldı) | 12 | **%75** | 12/12 |
-| **Toplam** | **179** | | **179/179 (%100)** |
+| suite11 (kör yazıldı) | 12 | **%50** | 12/12 |
+| **Toplam** | **191** | | **191/191 (%100)** |
 
-Son sürümde (v16) bulguların %95'i doğru (precision); 34 temiz kontrol dosyasında toplam 4 yanlış alarm var. 10 set bir arada yaklaşık 40 dakika sürer (M2, 8 GB RAM, şarjda).
-suite7, suite8 ve suite9, tarayıcının kodunu ve diğer setleri hiç görmeyen ayrı bir yazar tarafından "kör" yazıldı. suite10 da aynı şekilde yazıldı. Bu setlerin ilk görüş sonuçları sırasıyla %53, %40, %60 ve %75, tarayıcının gerçekten yeni koddaki başarısının en dürüst ölçüsüdür: **hiç görmediği kodda açıkların yarısı ile dörtte üçü arasını buluyor**. Son kör setler (suite9 %60, suite10 %75) öncekilerden yüksek çıktı; yani her yeni açık sınıfı için eklenen RECON kuralları ve bilgi tabanı yeni koda da genelleniyor.
+Son sürümde (v17) bulguların %95'i doğru (precision); 37 temiz kontrol dosyasında toplam 4 yanlış alarm var. 11 set bir arada yaklaşık 45 dakika sürer (M2, 8 GB RAM, şarjda).
+suite7, suite8 ve suite9, tarayıcının kodunu ve diğer setleri hiç görmeyen ayrı bir yazar tarafından "kör" yazıldı. suite10 ve suite11 de aynı şekilde yazıldı. Bu setlerin ilk görüş sonuçları sırasıyla %53, %40, %60, %75 ve %50, tarayıcının gerçekten yeni koddaki başarısının en dürüst ölçüsüdür: **hiç görmediği kodda açıkların yarısı ile dörtte üçü arasını buluyor**. Bu oran düzenli artmıyor: suite10'da %75'e çıktı, farklı kalıplar içeren suite11'de %50'ye düştü. Yani tarayıcı tanıdığı kalıplarda iyi; yeni bir kalıpla karşılaştığında açıkların yaklaşık yarısını kaçırabiliyor. Her kör setten sonra eklenen RECON kuralları, sonraki setlerde aynı sınıftaki açıkları yakalamaya yardım ediyor; ama yeni bir açık sınıfı ya da kod kalıbı için önce bir kural gerekiyor.
 
 ### Ek değerlendirme: bilinen açıklar (NIST Juliet 1.3)
 
@@ -338,7 +339,7 @@ Bu set **sıfır gün testi değildir**: Juliet herkese açık olduğu için mod
 | v14–v15: derleme zamanı sabit boyut/yol filtreleri | 23/39 (%59) | %41 |
 
 Juliet'te doğruluk düşük, çünkü her dosyada açıklı kodun neredeyse aynısı olan güvenli varyantlar var. Küçük model "veri nereden geliyor" farkını bu kadar ince ayırt etmekte zorlanıyor. Bu, tarayıcının en zayıf yanı ve geliştirmeye en açık alanı.
-Juliet sonucu v15 ile ölçüldü (`run_juliet_v15.log`). Son sürüm (v16) 10 setin tamamında modelle ölçüldü (`run_all_v16.log` + `run_suite10_v16.log`).
+Juliet sonucu v15 ile ölçüldü (`run_juliet_v15.log`). v16, 1–10. setlerde modelle ölçüldü (`run_all_v16.log` + `run_suite10_v16.log`). v17 yalnızca yeni kurallar ve yanlış alarm filtreleri ekler: 9–11. setlerde modelle ölçüldü (`run_s9_s11_v17.log`: 39/39); 1–8. setlerde hiçbir açığın adayı kaybolmadı (statik kontrol). Birleşik rapor: `report_all_v17.json`.
 
 **Dürüst değerlendirme.** Bilinen açık sınıflarının bilinen kalıplarında (SQLi, komut enjeksiyonu, path traversal, deserialization, XXE, SSRF, zayıf kripto) tarayıcı güvenilirdir. Daha önce hiç görmediği kalıplarda başarı %30–70 arasındadır.
 Kaçırılan açıkların neredeyse tamamı RECON'un hiç aday çıkarmadığı satırlardır: 3B model aday satırı doğru değerlendiriyor ama açık uçlu HUNT turunda yeni açık bulması nadirdir.
