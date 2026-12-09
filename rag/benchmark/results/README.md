@@ -29,3 +29,4 @@ python benchmark/evaluate.py --suite suite4 --report benchmark/results/report_su
 | `run_all_v15.log`, `report_all_v15.json` | **Son sürüm (v15)**, 9 set: 167/167 |
 | `run_juliet_v15.log`, `report_juliet_v15.json` | **Son sürüm (v15)**, NIST Juliet: 23/39, %41 doğruluk |
 | `run_suite10_heldout.log`, `report_suite10_heldout.json` | suite10 ilk görüş (kör, hold-out, v15): 9/12 |
+| `run_all_v16.log`, `run_suite10_v16.log`, `report_all_v16.json` | **Son sürüm (v16)**, 10 set: 179/179 |
